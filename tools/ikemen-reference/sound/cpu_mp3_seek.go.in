@@ -1,0 +1,83 @@
+// Offline T50 reference: only the project's fixed go-mp3. No music mixer or audio devices.
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"fmt"
+	"github.com/hajimehoshi/go-mp3"
+	"io"
+	"os"
+	"path/filepath"
+)
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func main() {
+	in, out := os.Args[1], os.Args[2]
+	for _, name := range []string{"archive", "reservoir", "independent"} {
+		b, e := os.ReadFile(filepath.Join(in, name+".mp3"))
+		check(e)
+		fresh := func() *mp3.Decoder { d, e := mp3.NewDecoder(bytes.NewReader(b)); check(e); return d }
+		d := fresh()
+		full, e := io.ReadAll(d)
+		check(e)
+		if d.Length() != int64(len(full)) || d.SampleRate() != 48000 {
+			panic("decode length/rate")
+		}
+		fmt.Printf("file,%s,%x,%d,%x\n", name, sha256.Sum256(b), len(full)/4, sha256.Sum256(full))
+		check(os.WriteFile(filepath.Join(out, name+"-from-zero.s16"), full, 0600))
+		reused := fresh()
+		positions := []int{0, 8063, 8064, 8065, 8447, 8448, 8449, 9215, 9216, 9217, 9599, 9600, 9601, 10367, 10368, 10369, 10751, 10752, 10753, 11519, 11520, 11521, 13824, 18000, 23552, 27777}
+		for _, target := range positions {
+			func() {
+				defer func() {
+					if x := recover(); x != nil {
+						fmt.Printf("decode-error,%s,%d,%v\n", name, target, x)
+					}
+				}()
+				reference := fresh()
+				a := make([]byte, 4800*4)
+				b := make([]byte, len(a))
+				seek := func(x *mp3.Decoder, p []byte) {
+					n, e := x.Seek(int64(target)*4, io.SeekStart)
+					check(e)
+					if n != int64(target)*4 {
+						panic("wrong nominal seek")
+					}
+					got, e := io.ReadFull(x, p)
+					check(e)
+					if got != len(p) {
+						panic("short")
+					}
+					n, e = x.Seek(0, io.SeekCurrent)
+					check(e)
+					if n != int64(target*4+len(p)) {
+						panic("read drift")
+					}
+				}
+				seek(reference, a)
+				seek(reused, b)
+				if !bytes.Equal(a, b) {
+					panic("same-reader seek is not repeatable")
+				}
+				pos := target * 4
+				different, first, last := 0, -1, -1
+				for k := 0; k < len(a); k += 4 {
+					if !bytes.Equal(a[k:k+4], full[pos+k:pos+k+4]) {
+						if first < 0 {
+							first = k / 4
+						}
+						last = k / 4
+						different++
+					}
+				}
+				fmt.Printf("seek,%s,%d,%d,%d,%d,%x\n", name, target, different, first, last, sha256.Sum256(a))
+				check(os.WriteFile(filepath.Join(out, fmt.Sprintf("%s-%d.s16", name, target)), a, 0600))
+			}()
+		}
+	}
+}

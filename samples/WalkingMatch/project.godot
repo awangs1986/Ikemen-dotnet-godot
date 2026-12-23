@@ -1,0 +1,23 @@
+config_version=5
+
+[application]
+config/name="Ikemen Walking Match"
+run/main_scene="res://WalkingMatch.tscn"
+run/main_scene.hit_confirm="res://HitConfirmPractice.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=620
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="WalkingMatch"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.039,0.055,0.071,1)

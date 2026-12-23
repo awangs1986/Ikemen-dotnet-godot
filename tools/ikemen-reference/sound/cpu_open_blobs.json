@@ -1,0 +1,22 @@
+{
+  "github.com/gopxl/beep/v2/LICENSE": "b497e83ab17ff455dc090010a8b48d0a294abf31",
+  "github.com/gopxl/beep/v2/buffer.go": "3a26677c3ba1e7caefbb4b8a4ebe3268779476e5",
+  "github.com/gopxl/beep/v2/compositors.go": "34c54719ab1268f8b50961f68006198f1df217e7",
+  "github.com/gopxl/beep/v2/ctrl.go": "bda50e985620f996579568950f0d3e68e4c69f38",
+  "github.com/gopxl/beep/v2/effects/volume.go": "b9bbb51c8cee8f3010d998ac9728602841e5c236",
+  "github.com/gopxl/beep/v2/flac/decode.go": "af32d2bf11aa1d92487355610a5d8ebba4b66c6b",
+  "github.com/gopxl/beep/v2/go.mod": "1a28405758e38ec71af9caffac1ff7f278aa249e",
+  "github.com/gopxl/beep/v2/interface.go": "93ab4f1f559649248996888dfe1cf759166f14c2",
+  "github.com/gopxl/beep/v2/internal/util/math.go": "b988d0274e69ad2970c68f563045a806adb65b21",
+  "github.com/gopxl/beep/v2/midi/decode.go": "f7b999f12644d4f8bd8782a3d11e3c9ed7762314",
+  "github.com/gopxl/beep/v2/mixer.go": "06c045f8858d038a15995e2acafb644c7120f487",
+  "github.com/gopxl/beep/v2/mp3/decode.go": "b384da8b639a893eea2500ebe1f2fec56b9ca693",
+  "github.com/gopxl/beep/v2/resample.go": "5bda09cc66d0be58a136b04a1ebd9f4fbda1d3ca",
+  "github.com/gopxl/beep/v2/streamers.go": "5cb5e86ea6fa19173dd7b3993d5b2670aef37fff",
+  "github.com/gopxl/beep/v2/vorbis/decode.go": "2f25108645863f521bceb5806523c2668cd70b54",
+  "github.com/gopxl/beep/v2/wav/decode.go": "b6e820159bf183c813c37b48a1adf9950ac23ae4",
+  "github.com/pkg/errors/LICENSE": "835ba3e755cef8c0dde475f1ebfd41e4ba0c79bf",
+  "github.com/pkg/errors/errors.go": "161aea258296917e31752cda8d7f5aaf4f691f38",
+  "github.com/pkg/errors/go113.go": "be0d10d0c793dd8c2962300be806becfed3af273",
+  "github.com/pkg/errors/stack.go": "779a8348fb9c2cd08f4bcb1d3915ba7755eb187c"
+}

@@ -1,0 +1,51 @@
+{
+  "kfm": {
+    "author": "Elecbyte",
+    "name": "Kung Fu Man (classic)",
+    "mugenversion": "1.0",
+    "versiondate": "09,30,2009",
+    "archive": {
+      "name": "Ikemen_GO-v1.0.0-windows.zip",
+      "url": "https://github.com/ikemen-engine/Ikemen-GO/releases/download/v1.0.0/Ikemen_GO-v1.0.0-windows.zip",
+      "sha256": "9338eaeb68599ceb13b0867819a091ea3f92eba58077e800b4540b7a1f9c3731"
+    },
+    "license_source": "chars/kfm/readme.txt",
+    "files": {
+      "chars/kfm/ending.def": "7a61119695005495bcf31ae5da84daedbf6d7cdb5df21c6685ec6ba974bb74ad",
+      "chars/kfm/ending.sff": "abd3b10e42d3518a86c214ee38a394c8e2f08984e165387c47fa7a1153a37484",
+      "chars/kfm/intro.def": "dfa6964fe91c32fa0addf742bb1b70c641d6ab899602460e778716b5a206225b",
+      "chars/kfm/intro.sff": "ea90366a6f85fd60e4940de3c37636c7b4c80a96c61e72edd02fd07e0d18229d",
+      "chars/kfm/kfm.air": "a9ed7aae299fe25e79b7ccf2fe66c36dbe8d42063f430600cd38127c3250f825",
+      "chars/kfm/kfm.cmd": "f20d365f68944b12f69839e8756432ce36c57dde9fd1ec5a5496360382922fac",
+      "chars/kfm/kfm.cns": "af4c90afdfc664dcff9108185ff80ece9cafa31f3bbc15b4bbea9c9d481a97c2",
+      "chars/kfm/kfm.def": "3a5639da2cff5ad7c0de710ddd8a70c085a6a25553bed657dca9c70f4a161a8b",
+      "chars/kfm/kfm.sff": "d838a37e81ad32969799d18e00fda239441727b29b80c05970550ab546ddcca0",
+      "chars/kfm/kfm.snd": "daae16a39cc22b5eaf7b40c09a20076ee2278c1fb34ab40af4caa3f3b4db669a",
+      "chars/kfm/movelist.dat": "204f2d8fa23048a2f01e6dd7a8e2ce4e433db6ea87500f9601703011bc3167c1",
+      "chars/kfm/readme.txt": "86646b5ae8f5a2d00a94e863c78023f1cb8a9168cb79021af714640a78e7fc5d",
+      "data/common.snd": "f2fb74fe35eef606f2fcaadeb498956deda9be3b2e888c2c8f30a38732152efa",
+      "data/common1.cns.zss": "57c9841096b29c39d1f7489ad14a7c094c5ac21adcd31c3f5a36a619ebb98f0a",
+      "data/fightfx.air": "a6f337cc251d32e88aedfe87e7b22ca0a92a39e9463da7eda1185e204e7048fe",
+      "data/fightfx.sff": "951ade9e89347a83ff2f8d6f3a6acc6c2026cb623a0d17708139a89b34f3367c"
+    }
+  },
+  "trainingdummy": {
+    "author": "Sekou Doumbouya (Fighters Paradise)",
+    "name": "Training Dummy",
+    "mugenversion": "1.0",
+    "versiondate": "06,14,2026",
+    "repository": "https://github.com/fakoli/FightersParadise",
+    "commit": "4f67007bfa4448e2e254b69a386b61407360ec3c",
+    "license": "MIT",
+    "files": {
+      "LICENSE": "bf815f61a46cccb514edd59c7bf7ec3ca34d04be7e9ebcefc427aaa0d017fa49",
+      "assets/data/common1.cns": "99ffc9924cf61da5f558f635f84af53e1288a96bd451b191ac26ffaf911f328a",
+      "assets/trainingdummy/trainingdummy.air": "7c7c8943847d6bf83b2480d2189b4d84563ff2d9f822c0c7f215f7ff5a433e85",
+      "assets/trainingdummy/trainingdummy.cmd": "a38ac183c8a7345f6a9955d78c3b215c2930cb70481582225eb80bab8a11073b",
+      "assets/trainingdummy/trainingdummy.cns": "a4fd9e0af73515dabebf6aba2536ccbdae5cd14ad5a1bae4c04e542002ffb53d",
+      "assets/trainingdummy/trainingdummy.def": "78c1eb251f3fede86fbf8694ab439d6d60e17ea6f8fc3a05f316ca78659f3863",
+      "assets/trainingdummy/trainingdummy.sff": "118e91c0dabe155f26239c897f3212d53d67cfd26c27f114c02c391a5d017615",
+      "assets/trainingdummy/trainingdummy.snd": "709f5261a62fb9cea1ff9ba6b94954c85e583023e3eb8be7e086576ce0fe8651"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+--- a/src/reference_headless.go
++++ b/src/reference_headless.go
+@@ -922,8 +922,20 @@
+ 	if !ok {
+ 		return nil
+ 	}
+-	active, ok := menu.RawGetString("_lastMenuTbl").(*lua.LTable)
+-	if !ok {
++	current, hasCurrent := menu.RawGetString("currentMenu").(*lua.LTable)
++	rootID, hasRootID := menu.RawGetString("currentMenuId").(lua.LString)
++	if !hasCurrent || !hasRootID {
++		return nil
++	}
++	loop, hasLoop := current.RawGetInt(1).(*lua.LFunction)
++	root, hasRoot := menu.RawGetString(string(rootID)).(*lua.LTable)
++	if !hasLoop || !hasRoot {
++		return nil
++	}
++	// menu.f_run dispatches currentMenu[1]. The last rendered table changes
++	// only when that loop runs, after this input sample has been recorded.
++	active := headlessPauseMenuForLoop(root, loop)
++	if active == nil {
+ 		return nil
+ 	}
+ 	items, hasItems := active.RawGetString("items").(*lua.LTable)
+@@ -936,6 +948,23 @@
+ 		}
+ 	}
+ 	return nil
++}
++
++func headlessPauseMenuForLoop(page *lua.LTable, loop *lua.LFunction) *lua.LTable {
++	if page.RawGetString("loop") == loop {
++		return page
++	}
++	submenus, ok := page.RawGetString("submenu").(*lua.LTable)
++	if !ok {
++		return nil
++	}
++	var active *lua.LTable
++	submenus.ForEach(func(_, value lua.LValue) {
++		if child, ok := value.(*lua.LTable); ok && active == nil {
++			active = headlessPauseMenuForLoop(child, loop)
++		}
++	})
++	return active
+ }
+ 
+ func headlessPauseEnd(s *System) {

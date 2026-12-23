@@ -1,0 +1,40 @@
+[Statedef -2]
+
+[State -2, first tone]
+type = PlaySnd
+triggerall = RoundState = 2
+triggerall = SoundVar(1,group) = -1
+trigger1 = Time = 6
+value = 3,0
+channel = 1
+volumescale = 75
+loop = 1
+
+[State -2, lower priority request]
+type = PlaySnd
+triggerall = RoundState = 2
+trigger1 = Time = 6
+value = 3,1
+channel = 1
+lowpriority = 1
+volumescale = 25
+loop = 1
+
+[State -2, replace channel]
+type = PlaySnd
+triggerall = RoundState = 2
+triggerall = SoundVar(1,isplaying)
+triggerall = SoundVar(1,length) = 800
+triggerall = SoundVar(1,volumescale) = 75
+trigger1 = Time = 8
+value = SoundVar(1,group),1
+channel = 1
+volumescale = 50
+loop = 1
+
+[State -2, stop]
+type = StopSnd
+triggerall = RoundState = 2
+triggerall = SoundVar(1,number) = 1
+trigger1 = Time = 10
+channel = 1

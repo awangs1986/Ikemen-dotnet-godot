@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Ikemen.Godot/Ikemen.Godot.csproj" />
+    <ProjectReference Include="../../extensions/Ikemen.Skeletal3D/Ikemen.Skeletal3D.csproj" />
+    <Compile Include="../Shared/ReferenceMatchContent.cs" Link="ReferenceMatchContent.cs" />
+    <EmbeddedResource Include="../../tools/ikemen-reference/fixture/**/*">
+      <LogicalName>fixture/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../../tools/ikemen-reference/movement/jump.air;../../tools/ikemen-reference/movement/jump.cns">
+      <LogicalName>movement/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

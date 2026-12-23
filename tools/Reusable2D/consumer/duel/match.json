@@ -1,0 +1,7 @@
+{
+  "player1": "chars/hit-confirm/robot.def",
+  "player2": "chars/hit-confirm/robot.def",
+  "stage": "stages/robot-duel.def",
+  "fight": "reference/fight.def",
+  "matchWins": 2
+}

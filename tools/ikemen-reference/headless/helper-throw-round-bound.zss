@@ -1,0 +1,5 @@
+[Statedef -4]
+if TeamSide = 1 && RoundState = 2 && !IsHelper && GameTime = 7 {
+    let victim = P2,ID;
+    LifeSet { redirectid: $victim; value: 0 }
+}

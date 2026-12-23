@@ -1,0 +1,147 @@
+[gd_resource type="Resource" script_class="FighterMovesResource" format=3]
+
+[ext_resource type="Script" path="res://addons/ikemen_authoring/FighterMovesResource.cs" id="fighter"]
+[ext_resource type="Script" path="res://addons/ikemen_authoring/FighterMoveResource.cs" id="move"]
+[ext_resource type="Script" path="res://addons/ikemen_authoring/FighterInputCommand.cs" id="cmd"]
+[ext_resource type="Script" path="res://addons/ikemen_authoring/FighterActionResource.cs" id="action"]
+[ext_resource type="Script" path="res://addons/ikemen_authoring/FighterActionElement.cs" id="elem"]
+
+[sub_resource type="Resource" id="qcf_x"]
+script = ExtResource("cmd")
+CommandName = "qcf_x"
+Sequence = "D, DF, F+x"
+Time = 9
+BufferTime = 1
+EnterStateOnControl = -1
+BufferHitPause = true
+
+[sub_resource type="Resource" id="tap_a"]
+script = ExtResource("cmd")
+CommandName = "tap_a"
+Sequence = "a"
+Time = 1
+BufferTime = 1
+EnterStateOnControl = 200
+BufferHitPause = true
+
+[sub_resource type="Resource" id="holdfwd"]
+script = ExtResource("cmd")
+CommandName = "holdfwd"
+Sequence = "/F"
+Time = 1
+BufferTime = 1
+EnterStateOnControl = -1
+BufferHitPause = true
+
+[sub_resource type="Resource" id="holdback"]
+script = ExtResource("cmd")
+CommandName = "holdback"
+Sequence = "/B"
+Time = 1
+BufferTime = 1
+EnterStateOnControl = -1
+BufferHitPause = true
+
+[sub_resource type="Resource" id="neutral_followup"]
+script = ExtResource("cmd")
+CommandName = "neutral_followup"
+Sequence = "b"
+Time = 1
+BufferTime = 1
+EnterStateOnControl = 210
+BufferHitPause = false
+
+[sub_resource type="Resource" id="e200_0"]
+script = ExtResource("elem")
+Sprite = Vector2i(0, 0)
+Ticks = 2
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+
+[sub_resource type="Resource" id="e200_1"]
+script = ExtResource("elem")
+Sprite = Vector2i(200, 0)
+Ticks = 1
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+AttackBoxes = Array[Vector4i]([Vector4i(12, -20, 32, -5)])
+
+[sub_resource type="Resource" id="e200_2"]
+script = ExtResource("elem")
+Sprite = Vector2i(200, 0)
+Ticks = 1
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+AttackBoxes = Array[Vector4i]([Vector4i(12, -20, 32, -5)])
+
+[sub_resource type="Resource" id="e200_3"]
+script = ExtResource("elem")
+Sprite = Vector2i(0, 0)
+Ticks = 3
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+
+[sub_resource type="Resource" id="a200"]
+script = ExtResource("action")
+ActionNumber = 200
+Elements = Array[ExtResource("elem")]([SubResource("e200_0"), SubResource("e200_1"), SubResource("e200_2"), SubResource("e200_3")])
+
+[sub_resource type="Resource" id="m200"]
+script = ExtResource("move")
+StateNumber = 200
+ActionNumber = 200
+AttackAttribute = "S, NA"
+Damage = Vector2i(45, 7)
+HitPause = Vector2i(3, 5)
+GuardPause = Vector2i(2, 3)
+HitStun = 9
+GuardStun = 6
+OtherHitParameters = "animtype = Light\nhitflag = MAF\nguardflag = MA\nground.type = High\nground.slidetime = 0\nground.velocity = 0,0\nguard.velocity = -2\nsparkno = -1\nguard.sparkno = -1\nhitsound = -1\nguardsound = -1"
+CancelToState = 220
+CancelCommand = "qcf_x"
+CancelWindow = Vector2i(2, 4)
+
+[sub_resource type="Resource" id="e220_0"]
+script = ExtResource("elem")
+Sprite = Vector2i(0, 0)
+Ticks = 2
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+
+[sub_resource type="Resource" id="e220_1"]
+script = ExtResource("elem")
+Sprite = Vector2i(200, 0)
+Ticks = 1
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+AttackBoxes = Array[Vector4i]([Vector4i(12, -20, 32, -5)])
+
+[sub_resource type="Resource" id="e220_2"]
+script = ExtResource("elem")
+Sprite = Vector2i(200, 0)
+Ticks = 1
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+AttackBoxes = Array[Vector4i]([Vector4i(12, -20, 32, -5)])
+
+[sub_resource type="Resource" id="e220_3"]
+script = ExtResource("elem")
+Sprite = Vector2i(0, 0)
+Ticks = 3
+HurtBoxes = Array[Vector4i]([Vector4i(-10, -22, 10, 0)])
+
+[sub_resource type="Resource" id="a220"]
+script = ExtResource("action")
+ActionNumber = 220
+Elements = Array[ExtResource("elem")]([SubResource("e220_0"), SubResource("e220_1"), SubResource("e220_2"), SubResource("e220_3")])
+
+[sub_resource type="Resource" id="m220"]
+script = ExtResource("move")
+StateNumber = 220
+ActionNumber = 220
+AttackAttribute = "S, SA"
+Damage = Vector2i(68, 0)
+HitPause = Vector2i(3, 5)
+GuardPause = Vector2i(2, 3)
+HitStun = 9
+GuardStun = 6
+OtherHitParameters = "animtype = Light\nhitflag = MAF\nguardflag = MA\nground.type = High\nground.slidetime = 0\nground.velocity = 0,0\nguard.velocity = -2\nsparkno = -1\nguard.sparkno = -1\nhitsound = -1\nguardsound = -1"
+
+[resource]
+script = ExtResource("fighter")
+Commands = Array[ExtResource("cmd")]([SubResource("qcf_x"), SubResource("tap_a"), SubResource("holdfwd"), SubResource("holdback"), SubResource("neutral_followup")])
+Actions = Array[ExtResource("action")]([SubResource("a200"), SubResource("a220")])
+Moves = Array[ExtResource("move")]([SubResource("m200"), SubResource("m220")])

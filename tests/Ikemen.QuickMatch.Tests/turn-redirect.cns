@@ -1,0 +1,24 @@
+[Statedef -3]
+[State -3, disable automatic turning for both players]
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State -3, set the caller's motion]
+type = VelSet
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 12
+x = 0.5
+
+[State -3, set receiver's motion]
+type = VelSet
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 12
+redirectid = EnemyNear, ID
+x = 0.75
+
+CONTROL
+
+[State -3, inspect both facing directions and local velocities after Turn]
+type = PrintToConsole
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 12
+text = "turn-read %d %d %f %f"
+params = Facing, EnemyNear, Facing, Vel X, EnemyNear, Vel X

@@ -1,0 +1,82 @@
+// In-memory original input dispatch. No window or OS keyboard calls.
+type hotInput struct {
+    Label, Key string
+    Ctrl, Alt, Shift bool
+}
+var hotKeys = []hotInput{
+    {"start","",false,false,false},
+    {"wrong","1",true,false,true},
+    {"off1","1",true,true,false},
+    {"held1","",false,false,false},
+    {"off2","2",true,true,false},
+    {"both","",false,false,false},
+    {"on1","1",true,true,false},
+    {"only1","",false,false,false},
+    {"on2","2",true,true,false},
+    {"both-live","",false,false,false},
+    {"absent3","3",true,true,false},
+    {"absent4","4",true,true,false},
+    {"absent5","5",true,true,false},
+    {"absent6","6",true,true,false},
+    {"absent7","7",true,true,false},
+    {"absent8","8",true,true,false},
+    {"absent9","9",true,true,false},
+    {"pause","PAUSE",false,false,false},
+    {"paused-off2","2",true,true,false},
+    {"one","SCROLLLOCK",false,false,false},
+    {"paused-on2","2",true,true,false},
+    {"resume","PAUSE",false,false,false},
+    {"finish","",false,false,false},
+}
+var hotIndex int
+var hotPending *hotInput
+var hotValues = []map[string]any{}
+var hotBefore map[string]any
+
+func readShortcutState() map[string]any {
+    instances:=[]map[string]any{}
+    for i,slot:=range sys.chars {
+        for _,c:=range slot {
+            if c==nil || c.helperIndex<0 {continue}
+            instances=append(instances,map[string]any{
+                "slot":i+1, "id":c.id, "helper":c.helperIndex!=0, "state":c.ss.no,
+                "time":c.ss.time, "disabled":c.scf(SCF_disabled),
+            })
+        }
+    }
+    return map[string]any{"gt":sys.gameTime(),"tick":sys.tickCount,"frame":sys.frameCounter,
+        "rng":sys.randseed,"paused":sys.paused,"actors":instances}
+}
+func memoryDebugInput() {
+    hotPending=nil
+    h:=referenceHeadless
+    if h==nil || h.ticks["battle"]<1 { return }
+    if hotIndex>=len(hotKeys) {
+        if sys.paused {headlessAbort("unexpected persistent pause")}
+        return
+    }
+    hotPending=&hotKeys[hotIndex]
+    hotIndex++
+    hotBefore=readShortcutState()
+    if hotPending.Key!=""{
+        key:=StringToKey(hotPending.Key)
+        if key==KeyUnknown || key==KeyEnter || key==KeyF12 {headlessAbort("invalid virtual shortcut")}
+        m:=NewModifierKey(hotPending.Ctrl,hotPending.Alt,hotPending.Shift)
+        OnKeyPressed(key,m)
+        OnKeyReleased(key,m)
+    }
+}
+func memoryDebugReadback() {
+    if hotPending==nil || !fightEnabled{return}
+    count:=0
+    for _,v:= range sys.shortcutScripts {if v.Activate {count++}}
+    hotValues=append(hotValues,map[string]any{"index":hotIndex-1,"label":hotPending.Label,
+        "keys":sys.cfg.Debug.AllowDebugKeys,"display":sys.cfg.Debug.AllowDebugMode,
+        "activated":count,"before":hotBefore,"command":readShortcutState()})
+}
+func memoryDebugConsumed() {
+    if hotPending!=nil && fightEnabled {
+        hotValues[len(hotValues)-1]["after"]=readShortcutState()
+        hotValues[len(hotValues)-1]["frozen"]=sys.debugPaused()
+    }
+}

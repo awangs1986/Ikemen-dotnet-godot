@@ -1,0 +1,52 @@
+{
+  "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+  "upstream_executable_sha256": "e6f34f09253a3711f675fafc684e3f4ca7e681607b686c376f35a8d0536bccb2",
+  "theme_sha256": "bc2414d4c358ba07dde555ba9e0e3843dae96666b4fbca2dbdfceed376e114b0",
+  "cases": [
+    {
+      "language": "en",
+      "rows": [
+        "title\troot\t\tHARBOR",
+        "title\troot\tharborpractice\tPractice room",
+        "title\tharborpractice\t\tPRACTICE ROOM",
+        "title\tharborpractice\tharborpractice_single\tBasic practice",
+        "title\tharborpractice\tharborpractice_settings\tSettings",
+        "title\tharborpractice_settings\t\tSETTINGS",
+        "title\tharborpractice_settings\tharborpractice_settings_view\tView instruments",
+        "title\tharborpractice\tharborpractice_back\tGo to harbor",
+        "title\troot\tharborwharf\tWharf",
+        "title\troot\tharborlookout\tLookout",
+        "options\troot\t\tAdjustable controls",
+        "options\troot\tquaydisplay\tDisplay",
+        "options\tquaydisplay\t\tDisplay",
+        "options\tquaydisplay\tquaydisplay_back\tClose display",
+        "options\troot\tquayinput\tInput",
+        "options\tquayinput\t\tInput",
+        "options\tquayinput\tquayinput_back\tClose input"
+      ]
+    },
+    {
+      "language": "fr",
+      "rows": [
+        "title\troot\t\tQUAI",
+        "title\troot\tharborpractice\tPractice room",
+        "title\tharborpractice\t\tPRACTICE ROOM",
+        "title\tharborpractice\tharborpractice_single\tEntraînement",
+        "title\tharborpractice\tharborpractice_settings\tSettings",
+        "title\tharborpractice_settings\t\tSETTINGS",
+        "title\tharborpractice_settings\tharborpractice_settings_view\tView instruments",
+        "title\tharborpractice\tharborpractice_back\tGo to harbor",
+        "title\troot\tharborwharf\tWharf",
+        "title\troot\tharborbalcony\tBalcon",
+        "options\troot\t\tCommandes réglables",
+        "options\troot\tquaydisplay\tAffichage",
+        "options\tquaydisplay\t\tAffichage",
+        "options\tquaydisplay\tquaydisplay_back\tClose display",
+        "options\troot\tquayinput\tInput",
+        "options\tquayinput\t\tInput",
+        "options\tquayinput\tquayinput_back\tClose input"
+      ]
+    }
+  ],
+  "reference": "Linux x64 fixed Ikemen GO loadMotif and upstream title/options hierarchy functions with display drawing disabled; includes only author-defined harbor/quay items."
+}

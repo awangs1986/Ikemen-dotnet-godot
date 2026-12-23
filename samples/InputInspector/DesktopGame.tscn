@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://DesktopGame.cs" id="1"]
+
+[node name="DesktopGame" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,10 @@
+[Statedef -4]
+if TeamSide = 2 && RoundState = 2 && !IsHelper && InputTime(x) = 1 {
+    Helper { id: 81; stateno: 390; postype: none; pos: 26,0; facing: -1 }
+}
+[Statedef 390; type: S; movetype: A; physics: N; anim: 200;]
+if Time = 0 {
+    HitDef { attr: S, NA; damage: 12,0; hitflag: MAF; hitonce: 1; pausetime: 0,0;
+        ground.type: High; ground.hittime: 5; ground.velocity: 0,0; sparkno: -1; hitsound: -1 }
+}
+ChangeAnim { value: 200; elem: 2 }

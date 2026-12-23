@@ -1,0 +1,13 @@
+[Info]
+name = "Port37 beta"
+mugenversion = 1.0
+localcoord = 320,240
+
+[Files]
+spr =
+snd =
+fight = fight.def
+font0 =
+font1 =
+font2 =
+font3 =

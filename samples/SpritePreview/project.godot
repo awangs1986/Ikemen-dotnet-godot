@@ -1,0 +1,19 @@
+config_version=5
+
+[application]
+config/name="Ikemen Sprite Preview"
+run/main_scene="res://SpritePreview.tscn"
+config/features=PackedStringArray("4.7","C#","GL Compatibility")
+
+[display]
+window/size/viewport_width=720
+window/size/viewport_height=570
+
+[dotnet]
+project/assembly_name="SpritePreview"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.0784314,0.109804,0.141176,1)

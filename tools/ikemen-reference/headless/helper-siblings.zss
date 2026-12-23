@@ -1,0 +1,23 @@
+# Both defenders belong to slot 2 and have the same authored Helper ID.
+[Statedef -3]
+if RoundState = 2 && !IsHelper && var(55) = 0 {
+    var(55) := 1;
+    if TeamSide = 1 {
+        Helper { id: 80; stateno: 380; postype: none; pos: 0,-80; facing: 1 }
+    } else {
+        Helper { id: 81; stateno: 381; postype: none; pos: 23,-80 }
+        Helper { id: 81; stateno: 382; postype: none; pos: 90,-80 }
+    }
+}
+
+[Statedef 380; type: S; movetype: A; physics: N; anim: 200;]
+if Time = 0 {
+    HitDef { attr: S, NA; damage: 30,0; hitflag: MAF; hitonce: 0; pausetime: 0,0;
+        ground.type: High; ground.hittime: 8; ground.velocity: 0,0; sparkno: -1; hitsound: -1 }
+}
+ChangeAnim { value: 200; elem: 2 }
+
+[Statedef 381; type: S; movetype: I; physics: N; anim: 0;]
+
+[Statedef 382; type: S; movetype: I; physics: N; anim: 0;]
+if Time = 3 { PosSet { x: 23 } }

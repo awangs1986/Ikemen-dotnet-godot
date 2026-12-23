@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="base-consumer/**/*.cs" />
+    <ProjectReference Include="../../extensions/Ikemen.Skeletal3D/Ikemen.Skeletal3D.csproj" />
+  </ItemGroup>
+</Project>

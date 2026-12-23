@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "environment-color-tick-lifetime",
+  "entry": "engine",
+  "seed": 1729,
+  "arguments": ["-windowed", "-nojoy", "-config", "reference/config.ini"],
+  "input": [],
+  "limits": {"battle": 10, "ui": 0},
+  "prevent_frame_skip": true,
+  "observe_environment_color": true
+}

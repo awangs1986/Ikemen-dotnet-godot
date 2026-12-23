@@ -1,0 +1,176 @@
+// CPU-only host shortcut reference. Tagged selections are exact line selections from locked sources.
+// Session clocks start at the observed candidate origin; counters are fixture inputs.
+// GameState projection is limited to time fields, save/load disposition and messages.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "runtime"
+    "sort"
+    "strings"
+    lua "github.com/yuin/gopher-lua"
+    "k51/sdl"
+)
+@@system:28-32@@
+@@char:16-28@@
+type Char struct { systemFlag SystemCharFlag; helperIndex int; helperType int32 }
+type Session struct { preMatchTime int32 }
+type SystemStateVars struct {
+@@system:39-39@@
+@@system:71-71@@
+@@system:93-98@@
+@@system:150-150@@
+}
+type GameState struct { SystemStateVars; frame int32; saved bool }
+type System struct {
+    SystemStateVars
+    cfg struct {Debug struct{AllowDebugKeys, MacOSUseCommandKey bool}}
+    motif struct{me struct{active bool};ch struct{active bool;counter int};ChallengerInfo struct{Pause struct{Time int}}}
+    charList struct{enemyNearChanged bool}
+    shortcutScripts map[ShortcutKey]*ShortcutScript
+    keyState map[Key]bool
+    keyInput Key
+    keyString string
+    gameRunning,esc,escPending bool
+    replayFile,netConnection *Session
+    rollback struct{session *Session}
+    logs []string
+    calls []string
+@@system:247-247@@
+@@system:301-301@@
+@@system:325-327@@
+}
+var sys System
+var ModAlt, ModCtrlAlt, ModCtrlAltShift ModifierKey
+const(KeyUnknown=sdl.K_UNKNOWN; KeyEscape=27)
+var StringToKeyLUT=map[string]sdl.Keycode{"F7":7,"F9":9,"F10":10,"F2":2,"PAUSE":20,"SCROLLLOCK":21,"1":51,"9":59}
+func (s *System) appendToConsole(line string) {s.logs=append(s.logs,line)}
+@@char:4809-4827@@
+@@char:5573-5575@@
+@@input_sdl:25-26@@
+@@input_sdl:229-234@@
+@@input_sdl:243-259@@
+@@input:70-141@@
+    }
+}
+@@script:51-76@@
+@@system:1806-1818@@
+@@system:2568-2587@@
+@@system:2597-2606@@
+@@system:2626-2644@@
+@@state:77-77@@
+    sys.calls=append(sys.calls,fmt.Sprintf("load:%d",stateID))
+@@state:78-82@@
+@@state:95-96@@
+@@state:192-196@@
+@@state:198-198@@
+    sys.calls=append(sys.calls,fmt.Sprintf("save:%d",stateID))
+@@state:208-209@@
+@@state:211-211@@
+@@state:293-297@@
+func register(l *lua.LState) {
+@@script:993-1016@@
+@@script:2982-2988@@
+@@script:5018-5024@@
+@@script:6140-6146@@
+@@script:7696-7725@@
+}
+type Binding struct { Key, Script string; Ctrl,Alt,Shift,Pause,Debug bool }
+type Edge struct { Key,Action string; Control, Alt, Shift bool }
+type Run struct { Id string; Seed string; Enable,Net,Replay,Menu bool; Frames [][]Edge }
+type Request struct { Bindings []Binding; Runs []Run }
+type Row struct {
+    Step int
+    BeforeGT,AtActionGT,AfterGT,BeforeFrame,AtActionFrame int32
+    BeforeTick,AtActionTick int
+    Activate,Calls,Log []string
+    Save,Load,Clear,Disabled,EnemyChange,Paused,Single,Tick,Advance bool
+}
+func run(r Run,bindings []Binding)[]Row{
+    sys=System{gameRunning:true,keyState:make(map[Key]bool),shortcutScripts:make(map[ShortcutKey]*ShortcutScript),saveState:&GameState{}}
+    s:=&sys
+@@system:2647-2648@@
+    s.tickCount=4;s.oldTickCount=3;s.tickCountF=4;s.lastTick=4
+    s.matchTime=4;s.preMatchTime=6;s.frameCounter=10
+    s.chars[0]=[]*Char{{}, {helperIndex:1}}
+    s.cfg.Debug.AllowDebugKeys=r.Enable
+    if r.Net {s.netConnection=&Session{6}}
+    if r.Replay {s.replayFile=&Session{6}}
+    s.motif.me.active=r.Menu
+    l:=lua.NewState(lua.Options{SkipOpenLibs:true})
+    defer l.Close()
+    register(l)
+    call:=func(name string,returns int,args ...lua.LValue) {
+        if err:=l.CallByParam(lua.P{Fn:l.GetGlobal(name),NRet:returns,Protect:true},args...);err!=nil{panic(err)}
+    }
+    for _,b:=range bindings{
+        call("addHotkey",1,lua.LString(b.Key),lua.LBool(b.Ctrl),lua.LBool(b.Alt),lua.LBool(b.Shift),lua.LBool(b.Pause),lua.LBool(b.Debug),lua.LString(b.Script))
+        if !l.ToBool(-1){panic("bad binding")};l.Pop(1)
+    }
+    // Bound only to the script controller flag writes, not to a full CNS execution.
+    if r.Seed=="load"{
+@@bytecode:12288-12288@@
+    }else if r.Seed=="save"{
+@@bytecode:12833-12833@@
+    }
+    out:=[]Row{}
+    for k,events:=range r.Frames{
+        s.calls=[]string{};s.logs=[]string{};s.charList.enemyNearChanged=false
+        row:=Row{Step:k,BeforeGT:s.gameTime(), BeforeFrame:s.frameCounter,BeforeTick:s.tickCount,Activate:[]string{}}
+@@system:800-803@@
+        for _,e:=range events {
+            key:=StringToKey(strings.TrimPrefix(strings.ToUpper(e.Key),"KEY"))
+            if key==KeyUnknown{panic(e.Key)}
+            mod:=NewModifierKey(e.Control,e.Alt,e.Shift)
+            switch e.Action {
+            case "down","echo":OnKeyPressed(key,mod)
+            case "up":OnKeyReleased(key,mod)
+            default:panic(e.Action)
+            }
+        }
+@@system:4077-4077@@
+        for _,v:=range s.shortcutScripts{
+            if !v.Activate{continue}
+            row.Activate=append(row.Activate,v.Script)
+            // Never evaluate script text. Only the named, compiled closures above may run.
+            switch v.Script {
+            case "togglePause(); closeMenu()":call("togglePause",0) // menu already closed
+            case "frameStep()":call("frameStep",0)
+            case "saveState()":call("saveState",0)
+            case "loadState()":call("loadState",0)
+            case "togglePlayer(1)":call("togglePlayer",0,lua.LNumber(1))
+            case "togglePlayer(9)":call("togglePlayer",0,lua.LNumber(9))
+            default:if !strings.HasPrefix(v.Script,"kill(1,1);"){panic(v.Script)} // F2 gate only
+            }
+        }
+        sort.Strings(row.Activate) // not the callback order
+        row.Save=s.saveStateFlag;row.Load=s.loadStateFlag
+@@system:4089-4095@@
+        row.Calls=s.calls;row.Log=s.logs;row.Clear=!s.loadStateFlag&&!s.saveStateFlag
+        row.AtActionGT=s.gameTime();row.AtActionFrame=s.frameCounter;row.AtActionTick=s.tickCount
+        row.Disabled=s.chars[0][0].scf(SCF_disabled)
+        if row.Disabled!=s.chars[0][1].scf(SCF_disabled){panic("helper mismatched")}
+        row.EnemyChange=s.charList.enemyNearChanged
+        row.Paused=s.paused;row.Single=s.frameStepFlag;row.Tick=s.tickFrame()
+        row.Advance=!s.matchPaused()&&s.tickNextFrame()
+        if row.Advance {
+@@system:3190-3190@@
+        }
+        s.addFrameTime(1)
+@@system:956-956@@
+        row.AfterGT=s.gameTime()
+        out=append(out,row)
+    }
+    return out
+}
+func main(){
+    b,e:=os.ReadFile("events.json");if e!=nil{panic(e)}
+    var req Request
+    if err:=json.Unmarshal(b,&req);err!=nil{panic(err)}
+    res:=map[string][]Row{}
+    for _,r:=range req.Runs{res[r.Id]=run(r,req.Bindings)}
+    a,e:=json.Marshal(res);if e!=nil{panic(e)}
+    if e=os.WriteFile("reference.json",a,0600);e!=nil{panic(e)}
+}

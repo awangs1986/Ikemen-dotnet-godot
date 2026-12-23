@@ -1,0 +1,42 @@
+[Statedef 40]
+type = S
+movetype = I
+physics = N
+anim = 40
+ctrl = 0
+
+[State 40, jump]
+type = VelSet
+trigger1 = Time = 1
+x = 4
+y = -6
+
+[State 40, air]
+type = ChangeState
+trigger1 = Time = 1
+value = 50
+
+[Statedef 50]
+type = A
+movetype = I
+physics = A
+anim = 50
+ctrl = 0
+
+[Statedef 52]
+type = S
+movetype = I
+physics = N
+anim = 52
+velset = 0,0
+ctrl = 0
+
+[State 52, floor]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 52, idle]
+type = ChangeState
+trigger1 = Time = 2
+value = 0

@@ -1,0 +1,332 @@
+--- a/src/main.go
++++ b/src/main.go
+@@ -27,7 +27,9 @@
+ // Checks if error is not null, if there is an error it displays a error dialogue box and crashes the program.
+ func chk(err error) {
+ 	if err != nil {
+-		ShowErrorDialog(err.Error())
++		if referenceHeadless == nil {
++			ShowErrorDialog(err.Error())
++		}
+ 		panic(err)
+ 	}
+ }
+@@ -60,6 +62,7 @@
+ }
+ 
+ func realMain() {
++	headlessInit()
+ 	// Crash path
+ 	defer func() {
+ 		if r := recover(); r != nil {
+@@ -196,6 +199,7 @@
+ 	// This is where the window is born!
+ 	sys.luaLState = sys.init(int32(sys.gameWidth), int32(sys.gameHeight))
+ 	//defer sys.shutdown()
++	headlessSeed(sys.luaLState)
+ 
+ 	// Begin processing game using its lua scripts
+ 	if err := sys.luaLState.DoFile(sys.cfg.Config.System); err != nil {
+@@ -333,12 +337,17 @@
+ 
+ // Exit program without any errors
+ func handleExit() {
++	code := headlessFinish()
+ 	sys.shutdown()
+-	os.Exit(0)
++	os.Exit(code)
+ }
+ 
+ // Always attempt to show and log error messages when crashing
+ func handlePanic(r interface{}) {
++	if referenceHeadless != nil {
++		headlessFinish()
++		headlessAbort(fmt.Sprint(r))
++	}
+ 	// System snapshot
+ 	now := time.Now()
+ 	var mem runtime.MemStats
+--- a/src/system_sdl.go
++++ b/src/system_sdl.go
+@@ -114,6 +114,11 @@
+ 			}
+ 		}
+ 
++		if referenceHeadless != nil {
++			windowFlags = (windowFlags &^ (sdl.WINDOW_SHOWN | sdl.WINDOW_FULLSCREEN_DESKTOP)) | sdl.WINDOW_HIDDEN
++			fullscreen = false
++		}
++
+ 		// On Android, use 0,0 for pos and allow SDL to resize w2/h2 to match the device screen
+ 		posX, posY := x, y
+ 		if runtime.GOOS == "android" {
+--- a/src/system.go
++++ b/src/system.go
+@@ -395,7 +395,7 @@
+ 
+ 	// Check if it's actually fullscreen. For some reason the constructor doesn't handle this properly.
+ 	_, forceWindowed := s.cmdFlags["-windowed"]
+-	s.window.fullscreen = s.cfg.Video.Fullscreen && !forceWindowed
++	s.window.fullscreen = s.cfg.Video.Fullscreen && !forceWindowed && referenceHeadless == nil
+ 
+ 	if strings.HasPrefix(renderName, "OpenGL") {
+ 		if ctx, err := s.window.GLCreateContext(); err != nil {
+@@ -802,7 +802,7 @@
+ 		v.Activate = false
+ 	}
+ 	s.window.pollEvents()
+-	s.gameEnd = s.window.shouldClose()
++	s.gameEnd = s.window.shouldClose() || referenceHeadless != nil && referenceHeadless.stopRequested
+ 	return !s.gameEnd
+ }
+ 
+@@ -902,7 +902,7 @@
+ 		if diff < -150*time.Millisecond {
+ 			s.redrawWait.nextTime = now.Add(waitDuration)
+ 		}
+-		s.frameSkip = true
++		s.frameSkip = referenceHeadless == nil || !referenceHeadless.scenario.PreventFrameSkip
+ 	}
+ 
+ 	s.eventUpdate()
+@@ -1246,6 +1246,9 @@ func (s *System) anyButton() bool {
+ 	if s.rollback.session != nil {
+ 		return s.rollback.anyButton()
+ 	}
++	if pressed, scripted := headlessAnyBattleButton(); scripted {
++		return pressed
++	}
+ 	return s.anyHardButton()
+ }
+ 
+@@ -2864,6 +2867,7 @@
+ 		}
+ 
+ 		// Run the main character logic
++		headlessBattleBegin(s)
+ 		s.charList.action()
+ 
+ 		// The following must be placed after char action or they will lag behind 1 frame
+@@ -2975,6 +2976,7 @@
+ 		}
+ 	}
+ 
++	headlessBattleEnd(s)
+ 	return
+ }
+ 
+@@ -2991,10 +2993,15 @@
+ 	// Step motif
+ 	// Needs to happen at the very end or pause toggles will get out of sync
+ 	// https://github.com/ikemen-engine/Ikemen-GO/issues/3080
++	headlessPostmatchBegin(&s.motif)
++	headlessPauseBegin(s)
+ 	s.motif.step()
+ 
+ 	// Run motif
+ 	s.motif.act()
++	headlessPauseEnd(s)
++	headlessBattleMotifEnd(s)
++	headlessPostmatchEnd()
+ 
+ 	// Common Lua calls
+ 	// Needs to happen after motif update or motif inputs will lag 1 frame
+@@ -4413,6 +4418,7 @@
+ 			}
+ 
+ 			// Otherwise match is over
++			headlessMatchResolved(s)
+ 			s.postMatchFlg = true
+ 			s.fightLoopEnd = true
+ 			s.resetMatchData(false)
+--- a/src/input.go
++++ b/src/input.go
+@@ -2687,6 +2687,7 @@
+ 		buttons = sys.replayFile.readReplayInput(controller)
+ 		rawAxes := sys.replayFile.readReplayInputAnalog(controller)
+ 		axes = NormalizeAxes(&rawAxes)
++		headlessBattleReplayAnalog(char, sys.replayFile, rawAxes)
+ 	} else if sys.netConnection != nil {
+ 		buttons = sys.netConnection.readNetInput(controller)
+ 		rawAxes := sys.netConnection.readNetInputAnalog(controller)
+@@ -2695,6 +2696,8 @@
+ 		buttons = sys.rollback.readRollbackInput(controller)
+ 		rawAxes := sys.rollback.readRollbackInputAnalog(controller)
+ 		axes = NormalizeAxes(&rawAxes)
++	} else if scripted, active := headlessLocalButtons(controller, char != nil); active {
++		buttons = scripted
+ 	} else {
+ 		// If not AI, replay, or network, then it's a local human player
+ 		if controller >= 0 {
+@@ -2713,6 +2716,7 @@
+ 			}
+ 		}
+ 	}
++	headlessBattleButtons(char, buttons, isAI)
+ 
+ 	// Convert bool slice back to named inputs
+ 	U, D, L, R := buttons[0], buttons[1], buttons[2], buttons[3]
+@@ -2895,6 +2899,7 @@
+ 		for j := range cl.Commands[i] {
+ 			cl.Commands[i][j].Step(cl.Buffer, ai, isHelper, hpbuf, pausebuf, extratime)
+ 			if cl.Commands[i][j].completeframe {
++				headlessCommandCompleted(cl, cl.Commands[i][j].name)
+ 				cl.Commands[i][j].Clear(false)           // Clear this specific command
+ 				completed[cl.Commands[i][j].name] = true // Track completed names
+ 				cl.Commands[i][j].completeframe = false
+--- a/src/char.go
++++ b/src/char.go
+@@ -11923,6 +11923,7 @@
+ 	if c.minus != 3 || c.csf(CSF_destroy) || c.scf(SCF_disabled) {
+ 		return
+ 	}
++	headlessObserveScriptStart(c)
+ 	// Run state -4
+ 	c.minus = -4
+ 	if sb, ok := c.gi().states[-4]; ok {
+@@ -13534,6 +13535,7 @@
+ 				// If collision OK then get the hit type and act accordingly
+ 				if zok && c.clsnCheck(getter, 1, c.hitdef.p2clsncheck, true) {
+ 					if hitResult := c.hitResultCheck(getter, nil); hitResult != 0 {
++						headlessHitContact(c, getter, nil, hitResult)
+ 						// Check if MoveContact should be updated
+ 						// Hit type None should also set MoveHit here
+ 						mvc := hitResult >= -1 || c.hitdef.reversal_attr > 0
+@@ -13815,6 +13817,7 @@
+ 						getter.pos[2], getter.sizeDepth[0], getter.sizeDepth[1], getter.localscl) {
+ 
+ 					if hitResult := c.hitResultCheck(getter, p); hitResult != 0 {
++						headlessHitContact(c, getter, p, hitResult)
+ 
+ 						p.contactflag = true
+ 						if Abs(hitResult) == 1 {
+@@ -14156,6 +14159,7 @@
+ }
+ 
+ func (cl *CharList) collisionDetection() {
++	headlessObserveBoxes(&sys, "collision")
+ 	// Temp slice for sorting
+ 	sortedOrder := make([]int, len(cl.runOrder))
+ 	for i := range sortedOrder {
+@@ -14201,6 +14205,7 @@
+ 
+ 	// Rebind players if necessary
+ 	cl.rebindIfPushed()
++	headlessObserveBoxes(&sys, "hit-check")
+ 
+ 	// Player hit detection
+ 	for _, idx := range sortedOrder {
+--- a/src/script.go
++++ b/src/script.go
+@@ -3256,6 +3256,7 @@
+ 				} else {
+ 					sys.statsLog.finalizeMatch()
+ 				}
++				headlessMatchEnd(winp)
+ 				// Cleanup
+ 				sys.restorePauseVolume()
+ 				sys.timerStart = 0
+@@ -5854,8 +5855,10 @@
+ 		} else if sys.motif.fadeIn.isActive() {
+ 			sys.motif.fadeIn.step()
+ 		}
++		headlessUIBegin()
+ 		sys.stepCommandLists()
+ 		sys.uiFrameCounter++
++		headlessUIEnd(l)
+ 		if !sys.update() {
+ 			l.RaiseError("<game end>")
+ 		}
+--- a/src/netplay.go
++++ b/src/netplay.go
+@@ -145,8 +145,14 @@
+ // Convert local player's key inputs into input bits for sending
+ func (nb *NetBuffer) writeNetBuffer(in int) {
+ 	if nb.inpT-nb.curT < NETBUF_NUM_FRAMES {
+-		nb.buf[nb.inpT&(NETBUF_NUM_FRAMES-1)].KeysToBits(nb.InputReader.LocalInput(in))
+-		nb.axisBuf[nb.inpT&(NETBUF_NUM_FRAMES-1)] = nb.InputReader.LocalAnalogInput(in)
++		slot := nb.inpT & (NETBUF_NUM_FRAMES - 1)
++		if buttons, scripted := headlessDelayButtons(nb.inpT); scripted {
++			nb.buf[slot] = buttons
++			nb.axisBuf[slot] = [6]int8{}
++		} else {
++			nb.buf[slot].KeysToBits(nb.InputReader.LocalInput(in))
++			nb.axisBuf[slot] = nb.InputReader.LocalAnalogInput(in)
++		}
+ 		nb.inpT++
+ 	}
+ }
+@@ -624,6 +630,7 @@
+ 	// Reset local and remote input buffers for the current time
+ 	nc.buf[nc.locIn].reset(nc.time)
+ 	nc.buf[nc.remIn].reset(nc.time)
++	headlessDelayStart(nc, seed)
+ 	nc.st = NS_Playing
+ 
+ 	// Start sending inputs to remote peer in a goroutine
+@@ -1176,6 +1176,9 @@
+ 
+ 			for i := 0; i < len(rf.ibit); i++ {
+ 				if err := readReplayInput(rf.file, &rf.ibit[i], &rf.iaxes[i]); err != nil {
++					if i == 0 && err == io.EOF {
++						headlessReplayEnd()
++					}
+ 					if err == io.EOF || err == io.ErrUnexpectedEOF {
+ 						log.Printf("Closing replay file")
+ 					} else {
+--- a/src/rollback.go
++++ b/src/rollback.go
+@@ -134,6 +134,7 @@
+ 
+ func (rs *RollbackSystem) postMatchSetup() {
+ 	rs.session.SaveReplay()
++	headlessPublishRollback(rs.session)
+ 
+ 	// sys.esc = true
+ 
+@@ -211,7 +212,7 @@
+ 				}
+ 			}()
+ 
+-			err := rs.session.backend.AdvanceFrame(rs.session.LiveChecksum())
++			err := rs.session.backend.AdvanceFrame(headlessRollbackChecksum(rs.session, rs.session.LiveChecksum()))
+ 			if err != nil {
+ 				panic(err)
+ 			}
+@@ -343,6 +344,9 @@
+ }
+ 
+ func (rs *RollbackSystem) getInputs(player int) []byte {
++	if scripted, ok := headlessRollbackButtons(rs); ok {
++		return scripted
++	}
+ 	// Digital inputs
+ 	var ib InputBits
+ 	ib.KeysToBits(rs.netConnection.buf[player].InputReader.LocalInput(0))
+@@ -770,7 +774,7 @@
+ 		}()
+ 
+ 		// Notify GGPO that frame has advanced
+-		err := r.backend.AdvanceFrame(r.LiveChecksum())
++		err := r.backend.AdvanceFrame(headlessRollbackChecksum(r, r.LiveChecksum()))
+ 		if err != nil {
+ 			panic(err)
+ 		}
+--- a/src/netplay.go
++++ b/src/netplay.go
+@@ -1165,6 +1165,7 @@
+ 	} else {
+ 		if sys.oldNextAddTime > 0 {
+ 			if rf.atReplaySyncMarker() {
++				headlessReplayAnalogFrame(rf, false)
+ 				rf.ibit = [REPLAY_NUM_INPUTS]InputBits{}
+ 				rf.iaxes = [REPLAY_NUM_INPUTS][6]int8{}
+ 				return !sys.gameEnd
+@@ -1183,6 +1184,7 @@
+ 					break
+ 				}
+ 			}
++			headlessReplayAnalogFrame(rf, !sys.esc)
+ 		}
+ 
+ 		if sys.esc {

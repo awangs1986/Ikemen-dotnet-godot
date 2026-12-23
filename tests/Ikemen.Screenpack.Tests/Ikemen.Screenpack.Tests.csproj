@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="neutral-motif.def" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="upstream-menu-rows.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="roster-navigation.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="upstream-roster-navigation.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="menu-motion.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="upstream-menu-motion.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Ikemen.Core/Ikemen.Core.csproj" />
+  </ItemGroup>
+</Project>

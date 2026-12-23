@@ -1,0 +1,285 @@
+package main
+
+// Literal arguments and one explicit NumProjID query. Keep the stock allocator, projectile.Run,
+// two-pass controller decoding, projectile finalization and the original trade order.
+const (
+	PT_Front = 201 + iota
+	PT_Back
+	PT_None
+	Projection_Orthographic
+	Projection_Perspective
+)
+
+type birthActor struct {
+	pos                    [3]float32
+	minus, layerNo, animNo int32
+	localcoord             float32
+	anim                   *Animation
+	clsnBaseScale          [2]float32
+	attackMul              [4]float32
+	seen                   int32
+	ghv                    struct{ projid int32 }
+}
+
+func (c *Char) p2() *Char                                                { panic("P2 anchor") }
+func (c *Char) leftEdge() float32                                        { panic("left anchor") }
+func (c *Char) rightEdge() float32                                       { panic("right anchor") }
+func newPalFX() *PalFX                                                   { panic("ownpal") }
+func (c *Char) forceRemapPal(*PalFX, [2]int32)                           { panic("remap") }
+func (a *Animation) Reset()                                              { panic("shader texture") }
+func (*AfterImage) setup(*Char)                                          { panic("afterimage") }
+func (afterImage) runSub(*Char, *Char, *AfterImage, byte, []BytecodeExp) { panic("afterimage") }
+
+func (hd *HitDef) reset(c *Char, p *Projectile) {
+	hd.affectteam = 1
+	hd.teamside = int32(c.playerNo + 1)
+	hd.attack_depth = [2]float32{4, 4}
+}
+func (hd *HitDef) finalizeParams(_ *Char, proj *Projectile) {
+	// __SOURCE__
+}
+func receive(getter *Char, hd *HitDef) {
+	// __RECEIVE__
+}
+func (sc hitDef) runSub(c *Char, hd *HitDef, paramID byte, exp []BytecodeExp) {
+	switch paramID {
+	// __PAUSES__
+	default:
+		panic("unexpected HitDef parameter")
+	}
+}
+func lit(n int32) BytecodeExp {
+	var b [4]byte
+	binary.LittleEndian.PutUint32(b[:], uint32(n))
+	return BytecodeExp{OpCode(b[0]), OpCode(b[1]), OpCode(b[2]), OpCode(b[3])}
+}
+func (v BytecodeExp) evalI(*Char) int32 {
+	if len(v) != 4 {
+		panic("integer literal required")
+	}
+	return int32(binary.LittleEndian.Uint32([]byte{byte(v[0]), byte(v[1]), byte(v[2]), byte(v[3])}))
+}
+func (v BytecodeExp) evalF(c *Char) float32 {
+	// One non-literal sentinel executes the corresponding fixture query.
+	if len(v) == 1 && v[0] == 1 {
+		c.seen = 7 + int32(c.numProjID(0))
+		return float32(c.seen)
+	}
+	return float32(v.evalI(c))
+}
+func (v BytecodeExp) evalB(c *Char) bool { return v.evalI(c) != 0 }
+func (v BytecodeExp) evalS() string {
+	if len(v) != 0 {
+		panic("nonempty prefix")
+	}
+	return ""
+}
+
+type Shot struct {
+	Who                                                            string
+	Shader                                                         bool
+	T, Id, Anim, Time, Priority, Hits, X, Y, Vx, Vy, Ax, Ay, Pause int32
+	Hit, Rem, Cancel, Edge, Stage, Low, High, Redirect             *int32
+}
+type Scenario struct {
+	Name, Owner, Strike string
+	Shader              bool
+	Limit, Rows         int
+	Query, Corner       bool
+	Shots               []Shot
+}
+type Sample struct {
+	T         int32
+	P1, P2, H string
+	History   []string
+	Shots     [][]int32
+}
+
+func emit(c *Char, shot Shot) {
+	var sc StateControllerBase
+	n := func(key byte, values ...int32) {
+		args := []BytecodeExp{}
+		for _, v := range values {
+			args = append(args, lit(v))
+		}
+		sc.add(key, args)
+	}
+	a := func(key byte, value *int32) {
+		if value != nil {
+			sc.add(key, []BytecodeExp{nil, lit(*value)})
+		}
+	}
+	if shot.Redirect != nil {
+		n(projectile_redirectid, *shot.Redirect)
+	}
+	n(projectile_projid, shot.Id)
+	a(projectile_projanim, &shot.Anim)
+	a(projectile_projhitanim, shot.Hit)
+	a(projectile_projremanim, shot.Rem)
+	a(projectile_projcancelanim, shot.Cancel)
+	n(projectile_offset, shot.X, shot.Y)
+	n(projectile_velocity, shot.Vx, shot.Vy)
+	n(projectile_accel, shot.Ax, shot.Ay)
+	n(projectile_projhits, shot.Hits)
+	n(projectile_projpriority, shot.Priority)
+	n(projectile_projremovetime, shot.Time)
+	n(hitDef_pausetime, shot.Pause, 0)
+	if shot.Edge != nil {
+		n(projectile_projedgebound, *shot.Edge)
+	}
+	if shot.Stage != nil {
+		n(projectile_projstagebound, *shot.Stage)
+	}
+	if shot.Low != nil {
+		n(projectile_projheightbound, *shot.Low, *shot.High)
+	}
+	if shot.Shader {
+		sc.add(projectile_shaderparam, []BytecodeExp{lit(1), lit(0), {1}})
+	}
+	projectile(sc).Run(c, nil)
+}
+
+// These values are the matched expressions the script reads before movement.
+// This bypasses the Go VM for the query arguments, not its object lookup.
+func lookup(c *Char, t int32, q bool) string {
+	s := fmt.Sprintf("%d:%d:%d:%d:%d:%d", t, c.id, c.numProj(), c.numProjID(72), c.numProjID(0), c.projCancelTime(72))
+	if q && t == 6 {
+		s += fmt.Sprintf(":%d", c.numProjID(-8))
+	}
+	for i := 0; i < 2; i++ {
+		p := c.getSingleProj(72, i, false)
+		if p == nil {
+			break
+		}
+		s += fmt.Sprintf(":%d:%d:%d:%d:%d:%d:%d:%d:%d", int32(p.pos[0]), int32(p.pos[1]), p.hits, p.priority, p.time, p.removetime, p.hitanim, p.remanim, p.cancelanim)
+	}
+	return s
+}
+
+func runBirth(sc Scenario) []Sample {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -320, 320, 1
+	sys.gameWidth = 320
+	sys.cfg.Debug.ConsoleRows = sc.Rows
+	sys.cfg.Config.ProjectileMax = sc.Limit
+	actor := func(slot int, id int32, facing float32) *Char {
+		c := &Char{}
+		c.id, c.name, c.localscl, c.playerNo = id, "Robot Duelist", 1, slot
+		c.localcoord, c.facing, c.pos[0], c.pctime = 320, facing, -52*facing, -1
+		c.anim = c.getSelfAnimSprite(0, "", true)
+		c.clsnBaseScale = [2]float32{1, 1}
+		return c
+	}
+	root, other, h := actor(0, 56, 1), actor(1, 57, -1), actor(0, 58, 1)
+	point := float32(52)
+	if sc.Corner {
+		root.pos[0], other.pos[0] = 0, 160
+		point = 160
+		sys.cam.XMin, sys.cam.XMax = -160, 160
+	}
+	h.name, h.ss.no, h.helperIndex, h.ownProjectile = "ShotMaker", 4738, 1, sc.Owner == "helper" || sc.Owner == "orphan"
+	sys.chars[0], sys.chars[1] = []*Char{root}, []*Char{other}
+	sys.charList.idMap = map[int32]*Char{56: root, 57: other}
+	if sc.Owner != "root" {
+		sys.chars[0] = append(sys.chars[0], h)
+		sys.charList.idMap[58] = h
+	}
+	counts := [2]int32{}
+	ordinal := map[*Projectile]int32{}
+	var result []Sample
+	for t := int32(6); t <= 17; t++ {
+		sys.tickCount = t
+		row := Sample{T: t, Shots: [][]int32{}}
+		fire := func(c *Char, who string) {
+			for _, shot := range sc.Shots {
+				if shot.Who != who || shot.T != t {
+					continue
+				}
+				was := [2]int{len(sys.projs[0]), len(sys.projs[1])}
+				emit(c, shot)
+				for slot, g := range sys.projs {
+					if len(g) > was[slot] {
+						ordinal[g[len(g)-1]] = counts[slot]
+						counts[slot]++
+					}
+				}
+			}
+		}
+		fire(root, "root")
+		row.P1 = lookup(root, t, sc.Query)
+		fire(other, "p2")
+		row.P2 = lookup(other, t, false)
+		if sc.Owner != "root" && !h.dead {
+			fire(h, "helper")
+			if t == 7 && (sc.Owner == "orphan" || sc.Owner == "borrow-dead") {
+				h.dead = true
+			}
+			if !h.dead {
+				row.H = lookup(h, t, false)
+			}
+		}
+		if t == 8 && sc.Strike != "" {
+			row.P2 = fmt.Sprintf("Source:%d", other.ghv.projid)
+		}
+		if t == 6 && sc.Shader {
+			row.P1 = fmt.Sprintf("Seen:%d", root.seen)
+		}
+		advance(root)
+		advance(other)
+		if !h.dead && sc.Owner != "root" {
+			advance(h)
+		}
+		sys.projectileUpdate()
+		for slot, g := range sys.projs {
+			for i, p := range g {
+				p.tradeDetection(slot, i)
+			}
+		}
+		if sc.Strike != "" {
+			for _, p := range sys.projs[0] {
+				if p.hits <= 0 || p.owner() == nil {
+					continue
+				}
+				if sys.clsnOverlap(p.anim.CurrentFrame().Clsn1, p.clsnScale, [2]float32{p.pos[0], p.pos[1]}, p.facing, 0,
+					[][4]float32{{-10, -22, 10, 0}}, [2]float32{1, 1}, [2]float32{point, 0}, -1, 0) {
+					result := int32(1)
+					if sc.Strike == "guard" {
+						result = 2
+					}
+					contact(p.owner(), p, result)
+					receive(other, &p.hitdef)
+				}
+			}
+		}
+		for slot, g := range sys.projs {
+			for _, p := range g {
+				p.tick()
+				sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+				p.cueDraw()
+				draw := submissions(true, slot, 0, p.id, p.time)
+				row.Shots = append(row.Shots, []int32{int32(slot + 1), ordinal[p], p.id, int32(p.status), p.time, p.hits, p.anim.number,
+					draw.Element, int32(p.pos[0]), int32(p.pos[1]), int32(p.velocity[0]), int32(p.velocity[1]), int32(p.facing)})
+			}
+		}
+		row.History = append([]string{}, sys.consoleText...)
+		result = append(result, row)
+	}
+	return result
+}
+func main() {
+	raw, err := os.ReadFile("scenarios.json")
+	if err != nil {
+		panic(err)
+	}
+	var cases []Scenario
+	if err = json.Unmarshal(raw, &cases); err != nil {
+		panic(err)
+	}
+	all := map[string][]Sample{}
+	for _, sc := range cases {
+		all[sc.Name] = runBirth(sc)
+	}
+	if err = json.NewEncoder(os.Stdout).Encode(all); err != nil {
+		panic(err)
+	}
+}

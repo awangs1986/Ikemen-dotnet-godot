@@ -1,0 +1,355 @@
+{
+  "build": {
+    "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+    "source_sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a",
+    "observer_patch_sha256": "6b055351ea13f2e784aaf560dce247a2c38bec6b936899f72dbc7cccdacb1800",
+    "observer_shim_sha256": "482e3b2aa84670e843e12fec13045df059ad07666b7981a55992bab09de2970c",
+    "go": "go version go1.20.14 linux/amd64",
+    "binary": "reference_ikemen",
+    "binary_sha256": "ff37ca4ee3d729e9d2e3081171629988acc98437e435f4c08a7295100ef8f80e"
+  },
+  "cases": {
+    "default": {
+      "input_sha256": "8365cfedbf8af557a3d5a356c6d674a12f9c7d5ca5c49348e3b8c51941a46d31",
+      "assets": {
+        "chars/hit-confirm/LICENSE": "bf815f61a46cccb514edd59c7bf7ec3ca34d04be7e9ebcefc427aaa0d017fa49",
+        "chars/hit-confirm/body.cns": "feb102b658c284f22965a86390c74c937145c4ce5f91fd0ccdc2154eeeeb263b",
+        "chars/hit-confirm/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+        "chars/hit-confirm/fighter.cmd": "67fc59e4a16cf68e704b339eb44be82567af1962d07c984f095cbeb94e82063c",
+        "chars/hit-confirm/fighter.def": "5e7ee8646d87201b94654f97714c6ba921877d7f80881ba8c15ad64413e9c9fe",
+        "chars/hit-confirm/guard.cns": "ed8ec4f6ccdcbef5da240f145220bec21962e38446bce571be1894403b4baf02",
+        "chars/hit-confirm/jump.cns": "d1c9e5d2da4a0e81c7fa5de059bde973f1843807663cc2640bd0fe2d479337f7",
+        "chars/hit-confirm/moves.air": "c5145504c5b87b3388e8dd5ce18c468e4f8fca7f585a5605a5f3515451d1b011",
+        "chars/hit-confirm/moves.cns": "f6c25ddc7b8e3b4426440f5a9a95c96ccd2bcd722eec5aa451ceca98d054e74a",
+        "chars/hit-confirm/round.cns": "0c345476229cec69adf9af996bfb8248379b07ccc17f82c15263309276717674",
+        "chars/hit-confirm/trainingdummy.sff": "2702f0331c32da378c4a49d8fb911471937915c9c6cbed65526f36d45344977c",
+        "chars/hit-confirm/trainingdummy.snd": "709f5261a62fb9cea1ff9ba6b94954c85e583023e3eb8be7e086576ce0fe8651",
+        "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+        "reference/fight.def": "dc710166928feea18d09601af73aca7b05ead4732f266c73b6ef66af555e29f7",
+        "reference/match.lua": "bc31ef91e712e41bb21eeb733a956b8f402b089445b96a9f557bad9d839ae099",
+        "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+        "stages/hit-confirm.def": "b515ad9d582b55793112b291ba860dcabdbcf6a247272009ccbcf909ec2d4682"
+      },
+      "frames": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          5070,
+          3
+        ],
+        [
+          6,
+          5070,
+          3
+        ],
+        [
+          7,
+          5070,
+          3
+        ],
+        [
+          8,
+          5070,
+          3
+        ],
+        [
+          9,
+          5070,
+          3
+        ],
+        [
+          10,
+          5070,
+          3
+        ],
+        [
+          11,
+          5071,
+          3
+        ],
+        [
+          12,
+          5071,
+          3
+        ],
+        [
+          13,
+          5071,
+          3
+        ],
+        [
+          14,
+          5071,
+          3
+        ],
+        [
+          15,
+          5071,
+          3
+        ],
+        [
+          16,
+          5071,
+          3
+        ],
+        [
+          17,
+          5071,
+          3
+        ]
+      ]
+    },
+    "air-up-inherited": {
+      "input_sha256": "8365cfedbf8af557a3d5a356c6d674a12f9c7d5ca5c49348e3b8c51941a46d31",
+      "assets": {
+        "chars/hit-confirm/LICENSE": "bf815f61a46cccb514edd59c7bf7ec3ca34d04be7e9ebcefc427aaa0d017fa49",
+        "chars/hit-confirm/body.cns": "feb102b658c284f22965a86390c74c937145c4ce5f91fd0ccdc2154eeeeb263b",
+        "chars/hit-confirm/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+        "chars/hit-confirm/fighter.cmd": "67fc59e4a16cf68e704b339eb44be82567af1962d07c984f095cbeb94e82063c",
+        "chars/hit-confirm/fighter.def": "5e7ee8646d87201b94654f97714c6ba921877d7f80881ba8c15ad64413e9c9fe",
+        "chars/hit-confirm/guard.cns": "ed8ec4f6ccdcbef5da240f145220bec21962e38446bce571be1894403b4baf02",
+        "chars/hit-confirm/jump.cns": "d1c9e5d2da4a0e81c7fa5de059bde973f1843807663cc2640bd0fe2d479337f7",
+        "chars/hit-confirm/moves.air": "c5145504c5b87b3388e8dd5ce18c468e4f8fca7f585a5605a5f3515451d1b011",
+        "chars/hit-confirm/moves.cns": "f6c25ddc7b8e3b4426440f5a9a95c96ccd2bcd722eec5aa451ceca98d054e74a",
+        "chars/hit-confirm/round.cns": "95db1520879d28e78c550efd972ad54ce58762a119081218ab0924447b07a0c5",
+        "chars/hit-confirm/trainingdummy.sff": "2702f0331c32da378c4a49d8fb911471937915c9c6cbed65526f36d45344977c",
+        "chars/hit-confirm/trainingdummy.snd": "709f5261a62fb9cea1ff9ba6b94954c85e583023e3eb8be7e086576ce0fe8651",
+        "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+        "reference/fight.def": "dc710166928feea18d09601af73aca7b05ead4732f266c73b6ef66af555e29f7",
+        "reference/match.lua": "bc31ef91e712e41bb21eeb733a956b8f402b089445b96a9f557bad9d839ae099",
+        "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+        "stages/hit-confirm.def": "b515ad9d582b55793112b291ba860dcabdbcf6a247272009ccbcf909ec2d4682"
+      },
+      "frames": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          5070,
+          4
+        ],
+        [
+          6,
+          5070,
+          4
+        ],
+        [
+          7,
+          5070,
+          4
+        ],
+        [
+          8,
+          5070,
+          4
+        ],
+        [
+          9,
+          5070,
+          4
+        ],
+        [
+          10,
+          5070,
+          4
+        ],
+        [
+          11,
+          5071,
+          4
+        ],
+        [
+          12,
+          5071,
+          4
+        ],
+        [
+          13,
+          5071,
+          4
+        ],
+        [
+          14,
+          5071,
+          4
+        ],
+        [
+          15,
+          5071,
+          4
+        ],
+        [
+          16,
+          5071,
+          4
+        ],
+        [
+          17,
+          5071,
+          4
+        ]
+      ]
+    },
+    "explicit-fall": {
+      "input_sha256": "8365cfedbf8af557a3d5a356c6d674a12f9c7d5ca5c49348e3b8c51941a46d31",
+      "assets": {
+        "chars/hit-confirm/LICENSE": "bf815f61a46cccb514edd59c7bf7ec3ca34d04be7e9ebcefc427aaa0d017fa49",
+        "chars/hit-confirm/body.cns": "feb102b658c284f22965a86390c74c937145c4ce5f91fd0ccdc2154eeeeb263b",
+        "chars/hit-confirm/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+        "chars/hit-confirm/fighter.cmd": "67fc59e4a16cf68e704b339eb44be82567af1962d07c984f095cbeb94e82063c",
+        "chars/hit-confirm/fighter.def": "5e7ee8646d87201b94654f97714c6ba921877d7f80881ba8c15ad64413e9c9fe",
+        "chars/hit-confirm/guard.cns": "ed8ec4f6ccdcbef5da240f145220bec21962e38446bce571be1894403b4baf02",
+        "chars/hit-confirm/jump.cns": "d1c9e5d2da4a0e81c7fa5de059bde973f1843807663cc2640bd0fe2d479337f7",
+        "chars/hit-confirm/moves.air": "c5145504c5b87b3388e8dd5ce18c468e4f8fca7f585a5605a5f3515451d1b011",
+        "chars/hit-confirm/moves.cns": "f6c25ddc7b8e3b4426440f5a9a95c96ccd2bcd722eec5aa451ceca98d054e74a",
+        "chars/hit-confirm/round.cns": "f1f600cbcf17c8b673d18d94ea16f4c752e7f0a4a2804cd6ed310907ca1b7732",
+        "chars/hit-confirm/trainingdummy.sff": "2702f0331c32da378c4a49d8fb911471937915c9c6cbed65526f36d45344977c",
+        "chars/hit-confirm/trainingdummy.snd": "709f5261a62fb9cea1ff9ba6b94954c85e583023e3eb8be7e086576ce0fe8651",
+        "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+        "reference/fight.def": "dc710166928feea18d09601af73aca7b05ead4732f266c73b6ef66af555e29f7",
+        "reference/match.lua": "bc31ef91e712e41bb21eeb733a956b8f402b089445b96a9f557bad9d839ae099",
+        "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+        "stages/hit-confirm.def": "b515ad9d582b55793112b291ba860dcabdbcf6a247272009ccbcf909ec2d4682"
+      },
+      "frames": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          5070,
+          2
+        ],
+        [
+          6,
+          5070,
+          2
+        ],
+        [
+          7,
+          5070,
+          2
+        ],
+        [
+          8,
+          5070,
+          2
+        ],
+        [
+          9,
+          5070,
+          2
+        ],
+        [
+          10,
+          5070,
+          2
+        ],
+        [
+          11,
+          5071,
+          2
+        ],
+        [
+          12,
+          5071,
+          2
+        ],
+        [
+          13,
+          5071,
+          2
+        ],
+        [
+          14,
+          5071,
+          2
+        ],
+        [
+          15,
+          5071,
+          2
+        ],
+        [
+          16,
+          5071,
+          2
+        ],
+        [
+          17,
+          5071,
+          2
+        ]
+      ]
+    }
+  }
+}

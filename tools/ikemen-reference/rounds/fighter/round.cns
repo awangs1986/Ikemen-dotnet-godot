@@ -1,0 +1,186 @@
+; Side-view duel content. Standing trip and get-up branches from Ikemen GO
+; data/common1.cns.zss, expressed in M.U.G.E.N CNS for both runtimes.
+[Statedef 230]
+type = S
+movetype = A
+physics = N
+anim = 230
+ctrl = 0
+velset = 0,0
+
+[State 230, swing]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0,0
+channel = 1
+
+[State 230, sweep]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 65, 0
+hitflag = MAF
+guardflag = MA
+pausetime = 3,5
+ground.type = Trip
+ground.hittime = 9
+ground.velocity = -0.5,-3
+fall = 1
+fall.yvelocity = 0
+yaccel = 0.55
+sparkno = -1
+guard.sparkno = -1
+hitsound = -1
+guardsound = -1
+
+[State 230, release]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 5030]
+type = A
+movetype = H
+physics = N
+anim = 5000
+ctrl = 0
+
+[State 5030, normal hit launched on KO]
+type = HitVelSet
+trigger1 = Time = 0
+x = 1
+y = 1
+
+[State 5030, airborne acceleration]
+type = VelAdd
+trigger1 = Time > 0
+y = GetHitVar(yaccel)
+
+[State 5030, fall]
+type = ChangeState
+trigger1 = HitOver || (Vel Y > 0 && Pos Y >= 0)
+value = 5050
+
+[Statedef 5050]
+type = A
+movetype = H
+physics = N
+
+[State 5050, continue the launch]
+type = VelAdd
+trigger1 = Time > 0
+y = GetHitVar(yaccel)
+
+[State 5050, land]
+type = ChangeState
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 5110
+
+[Statedef 5070]
+type = A
+movetype = H
+physics = N
+anim = 5070
+velset = 0,0
+ctrl = 0
+
+[State 5070, release trip shake]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 5071
+
+[Statedef 5071]
+type = A
+movetype = H
+physics = N
+
+[State 5071, start knockback]
+type = HitVelSet
+trigger1 = Time = 0
+x = 1
+y = 1
+
+[State 5071, falling arc]
+type = VelAdd
+trigger1 = Time > 0
+y = GetHitVar(yaccel)
+
+[State 5071, reach the landing threshold]
+type = ChangeState
+trigger1 = Vel Y > 0 && Pos Y >= Const(movement.air.gethit.trip.groundlevel)
+value = 5110
+
+[Statedef 5110]
+type = L
+movetype = H
+physics = N
+anim = 5110
+
+[State 5110, landed]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 5110, lying]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 5110, defeated]
+type = ChangeState
+trigger1 = !Alive
+value = 5150
+
+[Statedef 5120]
+type = L
+movetype = I
+physics = N
+anim = 5120
+velset = 0,0
+
+[State 5120, regained footing]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 5150]
+type = L
+movetype = H
+physics = N
+anim = 5150
+ctrl = 0
+velset = 0,0
+
+[Statedef 180]
+type = S
+movetype = I
+physics = N
+anim = 180
+ctrl = 0
+velset = 0,0
+
+[State 180, victory sound until next round]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0,0
+channel = 2
+loop = 1
+
+[Statedef 170]
+type = S
+movetype = I
+physics = N
+anim = 170
+ctrl = 0
+velset = 0,0
+
+[Statedef 175]
+type = S
+movetype = I
+physics = N
+anim = 175
+ctrl = 0
+velset = 0,0

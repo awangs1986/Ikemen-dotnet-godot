@@ -1,0 +1,37 @@
+// See src/THIRD-PARTY-NOTICES.txt. Selected Run bodies, meter methods, flags
+// and redirect warning path; no interpreter, display, match loop or network.
+func (e BytecodeExp) evalB(c *Char)bool{return e.evalI(c)!=0}
+type Op struct{T int; Kind string; ID,Value,Absolute int32}
+type Job struct{Name string; Rows,Dizzy,Guard int; Ops []Op}
+type Row struct{T int; Log string; Warnings []string}
+func b(flag bool)int{if flag{return 1};return 0}
+func state(c *Char)string{return fmt.Sprintf("%d:%d:%d:%d",c.dizzyPoints,c.guardPoints,b(c.scf(SCF_dizzy)),b(c.scf(SCF_guardbreak)))}
+func main(){
+    var jobs []Job
+    if err:=json.NewDecoder(os.Stdin).Decode(&jobs);err!=nil{panic(err)}
+    result:=map[string][]Row{}
+    for _,job:=range jobs{
+        sys=System{}
+        sys.cfg.Debug.ConsoleRows=job.Rows
+        sys.fightScreen.stunbar=job.Dizzy!=0
+        sys.fightScreen.guardbar=job.Guard!=0
+        a:=&Char{id:56,name:"Robot Duelist",dizzyPoints:713,dizzyPointsMax:713,guardPoints:817,guardPointsMax:817,finalDefense:2}
+        d:=*a
+        d.id=57
+        sys.charList.idMap=map[int32]*Char{56:a,57:&d}
+        evaluated=0
+        for t:=4;t<=14;t++{
+            sys.tickCount=t
+            for _,op:=range job.Ops{
+                if op.T!=t{continue}
+                var sc StateControllerBase
+                switch op.Kind{
+                    // RUNNERS
+                default:panic(op.Kind)
+                }
+            }
+            result[job.Name]=append(result[job.Name],Row{t,fmt.Sprintf("%s:%s:%d",state(a),state(&d),evaluated),append([]string{},sys.consoleText...)})
+        }
+    }
+    if err:=json.NewEncoder(os.Stdout).Encode(result);err!=nil{panic(err)}
+}

@@ -1,0 +1,1482 @@
+{
+  "opposed": {
+    "trace": {
+      "schema": 1,
+      "seed": 1729,
+      "frames": [
+        {
+          "frame": 0,
+          "tick": 4,
+          "round_state": 2,
+          "time": 5939,
+          "rng_state": 1729,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                -60,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                60,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 1,
+          "tick": 5,
+          "round_state": 2,
+          "time": 5938,
+          "rng_state": 1729,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 6,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                -60,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 6,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                60,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "tick": 6,
+          "round_state": 2,
+          "time": 5937,
+          "rng_state": 1729,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -57.25,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                57.25,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "tick": 7,
+          "round_state": 2,
+          "time": 5936,
+          "rng_state": 1729,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                -54.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                54.5,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "tick": 8,
+          "round_state": 2,
+          "time": 5935,
+          "rng_state": 1729,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 3,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 1,
+              "draw_element": 1,
+              "position": [
+                -51.75,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 3,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 1,
+              "draw_element": 1,
+              "position": [
+                51.75,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "tick": 9,
+          "round_state": 2,
+          "time": 5934,
+          "rng_state": 1729,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 4,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 2,
+              "draw_element": 1,
+              "position": [
+                -49,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 4,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 2,
+              "draw_element": 1,
+              "position": [
+                49,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "tick": 10,
+          "round_state": 2,
+          "time": 5933,
+          "rng_state": 1729,
+          "input": [
+            8,
+            0
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 5,
+              "action": 20,
+              "air_element": 2,
+              "air_element_time": 0,
+              "draw_element": 1,
+              "position": [
+                -46.25,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                49,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "tick": 11,
+          "round_state": 2,
+          "time": 5932,
+          "rng_state": 1729,
+          "input": [
+            8,
+            0
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 6,
+              "action": 20,
+              "air_element": 2,
+              "air_element_time": 1,
+              "draw_element": 2,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                49,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "tick": 12,
+          "round_state": 2,
+          "time": 5931,
+          "rng_state": 1729,
+          "input": [
+            0,
+            4
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                46.25,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "tick": 13,
+          "round_state": 2,
+          "time": 5930,
+          "rng_state": 1729,
+          "input": [
+            0,
+            4
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                43.5,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "tick": 14,
+          "round_state": 2,
+          "time": 5929,
+          "rng_state": 1729,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 3,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 3,
+              "draw_element": 0,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                43.5,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "tick": 15,
+          "round_state": 2,
+          "time": 5928,
+          "rng_state": 1729,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 4,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 4,
+              "draw_element": 0,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                43.5,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "tick": 16,
+          "round_state": 2,
+          "time": 5927,
+          "rng_state": 1729,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                -43.5,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 3,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 3,
+              "draw_element": 0,
+              "position": [
+                43.5,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+        "source_sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a",
+        "observer_patch_sha256": "b17ba1511f7f970d89d6f15df12f2f1fea428d5330039d4f8ef9fd35ee96a0ab",
+        "observer_shim_sha256": "da2203401b39521a23f092661a1979596c4e28416060d87fc98682e417f35d8a",
+        "go": "go version go1.20.14 linux/amd64",
+        "binary": "reference_ikemen",
+        "binary_sha256": "e6f34f09253a3711f675fafc684e3f4ca7e681607b686c376f35a8d0536bccb2",
+        "input_sha256": "4cd0b02d2cda61630a4d88aa1791f13e57ecde079c142db803d5fffe0a2ef7bf",
+        "fixture_files": {
+          "chars/reference-walker/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+          "chars/reference-walker/reference-walker.def": "f219a6ae431c8e1d33b8deee0bf9d01c564e15f37606cfc956c52fcf36c0b7e0",
+          "chars/reference-walker/walker.air": "eaa131a5e73f06a713ba2c86a8ddafa8f4b3ddd49c564c9a03e46254edd3cef2",
+          "chars/reference-walker/walker.cmd": "fdef04d762b3a14c1574dfd55dcc044fd677d306e3d47650309412a0fa280a02",
+          "chars/reference-walker/walker.cns": "d32f7063b880580b8fc7c0504805f3282e2b7320693f2ded2f06da04780ef501",
+          "chars/reference-walker/walker.sff": "1d6d2fae25cddce69a0e8c28f6db79d15e8306dc49edf5f32103186c8f7417ef",
+          "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+          "reference/fight.def": "1764704a31abc3fe9fdd971545f3a9e0ab5754449c53d03c637b3cec7d43b417",
+          "reference/match.lua": "33f4cc19ebaa101c3ca0facc3d8cd6d492798cd506b341aa4aca65dd315a6ab2",
+          "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+          "stages/reference-flat.def": "a837fcd87c740c9fa5cc2cfbaa276f8be037a651955d8472728c0de378ea8014"
+        },
+        "tick_boundary": "end of System.action on an engine tick, after globalTick and xScreenBound",
+        "coordinate_system": "character-local x/y/z in the 320x240 fixture",
+        "logic_hz": 60
+      }
+    },
+    "order": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "scaled-intro": {
+    "trace": {
+      "schema": 1,
+      "seed": 853,
+      "frames": [
+        {
+          "frame": 0,
+          "tick": 13,
+          "round_state": 2,
+          "time": 5939,
+          "rng_state": 853,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 14,
+              "action": 0,
+              "air_element": 2,
+              "air_element_time": 1,
+              "draw_element": 2,
+              "position": [
+                -45,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 14,
+              "action": 0,
+              "air_element": 2,
+              "air_element_time": 1,
+              "draw_element": 2,
+              "position": [
+                53,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 1,
+          "tick": 14,
+          "round_state": 2,
+          "time": 5938,
+          "rng_state": 853,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -42.875,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                50.875,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "tick": 15,
+          "round_state": 2,
+          "time": 5937,
+          "rng_state": 853,
+          "input": [
+            8,
+            4
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                -40.75,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                48.75,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "tick": 16,
+          "round_state": 2,
+          "time": 5936,
+          "rng_state": 853,
+          "input": [
+            0,
+            4
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -40.75,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 20,
+              "state_time": 3,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 1,
+              "draw_element": 1,
+              "position": [
+                46.625,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "tick": 17,
+          "round_state": 2,
+          "time": 5935,
+          "rng_state": 853,
+          "input": [
+            8,
+            0
+          ],
+          "players": [
+            {
+              "state": 20,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -38.625,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                46.625,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "tick": 18,
+          "round_state": 2,
+          "time": 5934,
+          "rng_state": 853,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -38.625,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 917,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                46.625,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 917,
+              "hit_pause_time": 0
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+        "source_sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a",
+        "observer_patch_sha256": "b17ba1511f7f970d89d6f15df12f2f1fea428d5330039d4f8ef9fd35ee96a0ab",
+        "observer_shim_sha256": "da2203401b39521a23f092661a1979596c4e28416060d87fc98682e417f35d8a",
+        "go": "go version go1.20.14 linux/amd64",
+        "binary": "reference_ikemen",
+        "binary_sha256": "e6f34f09253a3711f675fafc684e3f4ca7e681607b686c376f35a8d0536bccb2",
+        "input_sha256": "15781749d430b964447bf307e86a75f45d9887b9c468302c30847dc606584d2a",
+        "fixture_files": {
+          "chars/reference-walker/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+          "chars/reference-walker/reference-walker.def": "f219a6ae431c8e1d33b8deee0bf9d01c564e15f37606cfc956c52fcf36c0b7e0",
+          "chars/reference-walker/walker.air": "eaa131a5e73f06a713ba2c86a8ddafa8f4b3ddd49c564c9a03e46254edd3cef2",
+          "chars/reference-walker/walker.cmd": "fdef04d762b3a14c1574dfd55dcc044fd677d306e3d47650309412a0fa280a02",
+          "chars/reference-walker/walker.cns": "c05a78cb770459b285a5a75e250b52c2e088606a70e7c123f1b0951c9e13da3c",
+          "chars/reference-walker/walker.sff": "1d6d2fae25cddce69a0e8c28f6db79d15e8306dc49edf5f32103186c8f7417ef",
+          "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+          "reference/fight.def": "0fb2af9d0edac6e2f45689cf69dd71fcf86c04de7fc30628899d16f2eb0acad2",
+          "reference/match.lua": "33f4cc19ebaa101c3ca0facc3d8cd6d492798cd506b341aa4aca65dd315a6ab2",
+          "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+          "stages/reference-flat.def": "9ed99134064ade4dd62e734097364f53955e6a99625b7fec58cf2f3b6fd7b338"
+        },
+        "tick_boundary": "end of System.action on an engine tick, after globalTick and xScreenBound",
+        "coordinate_system": "character-local x/y/z in the 320x240 fixture",
+        "logic_hz": 60
+      }
+    },
+    "order": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "shared-rng": {
+    "trace": {
+      "schema": 1,
+      "seed": 19583,
+      "frames": [
+        {
+          "frame": 0,
+          "tick": 4,
+          "round_state": 2,
+          "time": 5939,
+          "rng_state": 1942410142,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                -60,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                59.75,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 1,
+          "tick": 5,
+          "round_state": 2,
+          "time": 5938,
+          "rng_state": 1601020907,
+          "input": [
+            0,
+            16
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 6,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                -59.9375,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 200,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                59.3125,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "tick": 6,
+          "round_state": 2,
+          "time": 5937,
+          "rng_state": 1884944887,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 7,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 1,
+              "draw_element": 1,
+              "position": [
+                -59.6875,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 200,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                59.3125,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "tick": 7,
+          "round_state": 2,
+          "time": 5936,
+          "rng_state": 446140656,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 8,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 2,
+              "draw_element": 1,
+              "position": [
+                -59.6875,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                59.3125,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "tick": 8,
+          "round_state": 2,
+          "time": 5935,
+          "rng_state": 195380659,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 9,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 3,
+              "draw_element": 1,
+              "position": [
+                -59.4375,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                59.3125,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "tick": 9,
+          "round_state": 2,
+          "time": 5934,
+          "rng_state": 1569411558,
+          "input": [
+            16,
+            0
+          ],
+          "players": [
+            {
+              "state": 200,
+              "state_time": 1,
+              "action": 20,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -59.1875,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 3,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 3,
+              "draw_element": 0,
+              "position": [
+                59.25,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "tick": 10,
+          "round_state": 2,
+          "time": 5933,
+          "rng_state": 55062467,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 200,
+              "state_time": 2,
+              "action": 20,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                -59.0625,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 4,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 4,
+              "draw_element": 0,
+              "position": [
+                58.8125,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "tick": 11,
+          "round_state": 2,
+          "time": 5932,
+          "rng_state": 255305918,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 1,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 1,
+              "draw_element": 0,
+              "position": [
+                -59.0625,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 5,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 5,
+              "draw_element": 0,
+              "position": [
+                58.75,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "tick": 12,
+          "round_state": 2,
+          "time": 5931,
+          "rng_state": 1618301957,
+          "input": [
+            0,
+            0
+          ],
+          "players": [
+            {
+              "state": 0,
+              "state_time": 2,
+              "action": 0,
+              "air_element": 0,
+              "air_element_time": 2,
+              "draw_element": 0,
+              "position": [
+                -59,
+                0,
+                0
+              ],
+              "facing": 1,
+              "life": 1000,
+              "hit_pause_time": 0
+            },
+            {
+              "state": 0,
+              "state_time": 6,
+              "action": 0,
+              "air_element": 1,
+              "air_element_time": 0,
+              "draw_element": 0,
+              "position": [
+                58.375,
+                0,
+                0
+              ],
+              "facing": -1,
+              "life": 1000,
+              "hit_pause_time": 0
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+        "source_sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a",
+        "observer_patch_sha256": "b17ba1511f7f970d89d6f15df12f2f1fea428d5330039d4f8ef9fd35ee96a0ab",
+        "observer_shim_sha256": "da2203401b39521a23f092661a1979596c4e28416060d87fc98682e417f35d8a",
+        "go": "go version go1.20.14 linux/amd64",
+        "binary": "reference_ikemen",
+        "binary_sha256": "e6f34f09253a3711f675fafc684e3f4ca7e681607b686c376f35a8d0536bccb2",
+        "input_sha256": "f4ed26e82d50d0257e399fc80fe0cd825aef743f08243db44d5f669a4e44123c",
+        "fixture_files": {
+          "chars/reference-walker/common.cns": "31c0e57a92bd92ad9d7ca3d6c29c34189bedfa58b082423ac010dc478199c9ca",
+          "chars/reference-walker/reference-walker.def": "f219a6ae431c8e1d33b8deee0bf9d01c564e15f37606cfc956c52fcf36c0b7e0",
+          "chars/reference-walker/walker.air": "eaa131a5e73f06a713ba2c86a8ddafa8f4b3ddd49c564c9a03e46254edd3cef2",
+          "chars/reference-walker/walker.cmd": "90f2614edc8e75b0c1532687f6d7744d32f10641980b28a1f549956dc459c54d",
+          "chars/reference-walker/walker.cns": "bdd9332f0b8d25518ac6c853abc9a786cd2966cf45f9d72f2786755a120d8000",
+          "chars/reference-walker/walker.sff": "1d6d2fae25cddce69a0e8c28f6db79d15e8306dc49edf5f32103186c8f7417ef",
+          "reference/config.ini": "a6e8013d4cbd946f08efba53535c20355fb788502f47d5ad031ee3c53b54f6ca",
+          "reference/fight.def": "1764704a31abc3fe9fdd971545f3a9e0ab5754449c53d03c637b3cec7d43b417",
+          "reference/match.lua": "33f4cc19ebaa101c3ca0facc3d8cd6d492798cd506b341aa4aca65dd315a6ab2",
+          "reference/system.def": "1f1bb043bfbe12f60bf2c3a2199fb9586cf04499fd02fc51a0d7075a454820d9",
+          "stages/reference-flat.def": "a837fcd87c740c9fa5cc2cfbaa276f8be037a651955d8472728c0de378ea8014"
+        },
+        "tick_boundary": "end of System.action on an engine tick, after globalTick and xScreenBound",
+        "coordinate_system": "character-local x/y/z in the 320x240 fixture",
+        "logic_hz": 60
+      }
+    },
+    "order": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  }
+}

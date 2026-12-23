@@ -1,0 +1,94 @@
+// CPU-only Open prefix for the locked Go reference. No mixer, goroutines or backend.
+// The extractor injects unedited spans at PINNED; an unexpected codec is fatal.
+package main
+
+import (
+    "archive/zip"
+    "bytes"
+    "context"
+    "encoding/json"
+    "fmt"
+    "io"
+    "os"
+    "path/filepath"
+    "regexp"
+    "strings"
+    "sync"
+
+    "github.com/gopxl/beep/v2"
+    "github.com/gopxl/beep/v2/effects"
+    "github.com/gopxl/beep/v2/wav"
+)
+
+var sys struct {
+    cmdFlags map[string]bool
+    cfg struct { Sound struct { SoundFont string; SampleRate int } }
+}
+func WithSpeakerLock(f func()) { f() } // intentionally single-threaded
+func LogMessage(_ string, args ...any) {}
+func Max(a,b int) int { if a>b {return a};return b }
+func Min(a,b int) int { if a<b {return a};return b }
+func Error(s string) error { return fmt.Errorf("%s",s) }
+
+type forbidden struct{}
+var vorbis, mp3, flac, midi forbidden
+func (forbidden) Decode(...any) (beep.StreamSeekCloser,beep.Format,error) {
+    panic("not an allowed audio source")
+}
+func loadSoundFont(path string) (any,error) {
+    _,err:=os.Stat(path)
+    if err==nil { panic("only the missing SoundFont case is in scope") }
+    return nil,err
+}
+func newXMStreamer(*os.File) (beep.StreamSeekCloser,error) {panic("no native tracker playback")}
+const audioFrequency = 44100
+
+// Fixture-only loose source + seekable archive member. The stock OpenFile path is not under test.
+type member struct{ *bytes.Reader }
+func (member) Close() error { return nil }
+func OpenFile(path string) (io.ReadSeekCloser,error) {
+    if !strings.HasPrefix(path,"pack.zip/") {return os.Open(path)}
+    z,err:=zip.OpenReader("pack.zip")
+    if err!=nil {return nil,err}
+    defer z.Close()
+    f,err:=z.Open(strings.TrimPrefix(path,"pack.zip/"))
+    if err!=nil {return nil,err}
+    defer f.Close()
+    payload,err:=io.ReadAll(f)
+    if err!=nil {return nil,err}
+    return member{bytes.NewReader(payload)},nil
+}
+
+// PINNED
+
+func capture(b *Bgm) []int {
+    // bytecode.go:3721-3769: length/position from the source; loops from the previous volume chain.
+    fields:=[]int{0,0,0,0,0,b.startPos,b.loop,b.bgmVolume}
+    if b.streamer!=nil {fields[0],fields[1]=b.streamer.Len(),b.streamer.Position()}
+    if b.volctrl!=nil {
+        sl:=b.volctrl.Streamer.(*StreamLooper)
+        fields[2],fields[3],fields[4]=sl.loopstart,sl.loopend,sl.loopcount
+    }
+    return fields
+}
+func main(){
+    enc:=json.NewEncoder(os.Stdout)
+    for _,muted:=range []bool{true,false} {
+        sys.cmdFlags=make(map[string]bool)
+        if muted {sys.cmdFlags["-nosound"]=true}
+        sys.cfg.Sound.SoundFont="does-not-exist.sf2"
+        for _,path:=range []string{
+            "unresolved.wav","absent.wav","pack.zip/absent.wav","tone.wav","pack.zip/tone.wav",
+            "bad.wav","pack.zip/bad.wav","cut.wav","pack.zip/cut.wav","wrong.wav","pack.zip/wrong.wav",
+            "valid.zzz","pack.zip/valid.zzz","tone.mid","pack.zip/tone.midi",
+            "pack.zip/tone.xm","pack.zip/tone.mod","pack.zip/tone.s3m","pack.zip/tone.it",
+        } {
+            b:=newBgm()
+            b.Open("tone.wav",1,71,100,900,173,1,-1)
+            if b.streamer==nil || b.streamer.Len()!=24000 {panic("invalid seed")}
+            prev:=capture(b)
+            b.Open(path,1,37,77,800,199,1,4)
+            if err:=enc.Encode(map[string]any{"muted":muted,"path":path,"previous":prev,"actual":capture(b)});err!=nil {panic(err)}
+        }
+    }
+}

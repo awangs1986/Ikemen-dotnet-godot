@@ -1,0 +1,76 @@
+[Statedef 200]
+type = S
+movetype = A
+physics = N
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 200, light strike]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NA
+damage = 45,7
+animtype = Light
+hitflag = MAF
+guardflag = MA
+pausetime = 3,5
+guard.pausetime = 2,3
+ground.type = High
+ground.slidetime = 0
+ground.hittime = 9
+ground.velocity = 0,0
+guard.hittime = 6
+guard.velocity = -2
+sparkno = -1
+guard.sparkno = -1
+hitsound = -1
+guardsound = -1
+
+[State 200, cancel on confirmed hit]
+type = ChangeState
+triggerall = MoveHit > 0
+triggerall = MoveGuarded = 0
+triggerall = Command = "qcf_x"
+trigger1 = Time >= 2
+trigger1 = Time <= 4
+value = 220
+
+[State 200, recover]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+[Statedef 220]
+type = S
+movetype = A
+physics = N
+anim = 220
+ctrl = 0
+velset = 0,0
+
+[State 220, special strike]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+damage = 68,0
+animtype = Light
+hitflag = MAF
+guardflag = MA
+pausetime = 3,5
+guard.pausetime = 2,3
+ground.type = High
+ground.slidetime = 0
+ground.hittime = 9
+ground.velocity = 0,0
+guard.hittime = 6
+guard.velocity = -2
+sparkno = -1
+guard.sparkno = -1
+hitsound = -1
+guardsound = -1
+
+[State 220, recover]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0

@@ -1,0 +1,21 @@
+--- a/src/loaders/prowizard/p61a.c
++++ b/src/loaders/prowizard/p61a.c
+@@ -96,0 +97,3 @@
++    if (nins == 0 || nins > 31) {
++	return -1;
++    }
+@@ -113,3 +116,8 @@
+-	    smp_size[i] = smp_size[0xffff - j];
+-	    isize[i] = isize[0xffff - j];
+-	    saddr[i] = saddr[0xffff - j];
++	    const int sample = 0xffff - j;
++	    /* Sample references are zero-based indices into the declared samples. */
++	    if (sample >= nins) {
++		return -1;
++	    }
++	    smp_size[i] = smp_size[sample];
++	    isize[i] = isize[sample];
++	    saddr[i] = saddr[sample];
+@@ -640 +648 @@
+-	    if (0xffff - len > nins)
++	    if (0xffff - len >= nins)

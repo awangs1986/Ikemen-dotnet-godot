@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "stock-quick-match",
+  "entry": "game",
+  "seed": 1729,
+  "arguments": ["-windowed", "-nojoy", "-p1", "kfm_zss", "-p2", "kfm_zss", "-s", "stages/kfm.def", "-rounds", "1", "-time", "3", "-draws", "0", "-log", "quick-match.log"],
+  "input": [],
+  "limits": {"battle": 1200, "ui": 1200},
+  "stop": {"domain": "battle", "event": "match-complete"}
+}

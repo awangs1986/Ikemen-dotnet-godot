@@ -1,0 +1,62 @@
+--- a/tools/ikemen-reference/headless/binding_matrix.py
++++ b/tools/ikemen-reference/headless/binding_matrix.py
+@@ -1 +1 @@
+-"""Binding duration and the moving ground frame through a pause or super pause."""
++"""Observe a root binding after its last published position."""
+@@ -5 +5 @@
+-GROUPS=("plain","pause","super","mobile","ground")
++GROUPS=("plain",)
+@@ -22 +22 @@
+-    for t in range(8,20):
++    for t in range(8,21):
+@@ -31,2 +31,4 @@
+-        if t>=9:
+-            emit(t,"PosAdd { x: 2; } PosAdd { redirectid: "+source+"; x: -3; }")
++        if 9 <= t <= 19:
++            # At GT19, move left far enough to avoid the GT18 push clamp.
++            dx = -12 if t == 19 else 2
++            emit(t, f"PosAdd {{ x: {dx}; }} PosAdd {{ redirectid: {source}; x: -3; }}")
+@@ -40 +42 @@
+-    return dict(schema=1,id="r25binding-"+mode,entry="engine",seed=783,
++    return dict(schema=1,id="r25end-"+mode,entry="engine",seed=783,
+@@ -42 +44 @@
+-        limits=dict(battle=20,ui=0),prevent_frame_skip=True,observe_helpers=True,observe_damage=True,observe_environment_color=True)
++        limits=dict(battle=21,ui=0),prevent_frame_skip=True,observe_helpers=True,observe_damage=True,observe_environment_color=True)
+--- a/tools/ikemen-reference/headless/binding_witness.py
++++ b/tools/ikemen-reference/headless/binding_witness.py
+@@ -30 +30 @@
+-    required={(group,site,t,1) for t in range(8,20) for site in ("before","after")}
++    required={(group,site,t,1) for t in range(8,21) for site in ("before","after")}
+@@ -56 +56 @@
+-    required=[(tick,site) for tick in range(16,20) for site in ("before","after")]
++    required=[(tick,site) for tick in range(16,21) for site in ("before","after")]
+@@ -82 +82 @@
+-    for end in ((19,"before"),(19,"after")):
++    for end in ((19,"before"),(19,"after"),(20,"before"),(20,"after")):
+@@ -84 +84,12 @@
+-    end=(19,"before")
++    move_before=(19,"before")
++    move_after=(19,"after")
++    end=(20,"before")
++    check("root-moved-after-expiry",move_after,root(move_before)-12,root(move_after))
++    if root(end) >= min(root(move_before),root(last)):
++        failures.append(dict(check="root-movement-not-published",where=end,
++                             prior=root(move_before),last_bound_root=root(last),observed=root(end)))
++    continued_at_end=[root(end)-6,-8]
++    distinguishes=target(end)!=continued_at_end
++    if not distinguishes:
++        failures.append(dict(check="ambiguous-expiry",where=end,
++                             still_bound=continued_at_end,observed=target(end)))
+@@ -86 +97,2 @@
+-                end_distinguishes_continued_binding=target(end)!=[root(end)-6,-8],
++                end_distinguishes_continued_binding=distinguishes,
++                end_still_bound_prediction=continued_at_end,
+@@ -105,0 +118,8 @@
++    continued=deepcopy(rows)
++    for row in continued:
++        if row[2]==20:
++            row[13:15]=[str(float(row[6])-6),"-8"]
++    expiry=root_binding(continued)["first"]
++    need(expiry and expiry["where"]==(20,"before") and expiry["check"]=="retains-last-bound-position",
++         "A continued binding was accepted or first failed at the wrong site")
++    mutations["continued-binding"]=expiry

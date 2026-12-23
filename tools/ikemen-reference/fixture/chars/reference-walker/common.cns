@@ -1,0 +1,25 @@
+[Statedef 5900]
+type = S
+movetype = I
+physics = N
+anim = 0
+ctrl = 1
+velset = 0,0
+
+[State 5900, idle]
+type = ChangeState
+trigger1 = 1
+value = 0
+
+[Statedef 190]
+type = S
+movetype = I
+physics = N
+anim = 0
+ctrl = 1
+velset = 0,0
+
+[State 190, idle]
+type = ChangeState
+trigger1 = 1
+value = 0

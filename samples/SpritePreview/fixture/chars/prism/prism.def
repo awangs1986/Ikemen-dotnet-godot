@@ -1,0 +1,10 @@
+[Info]
+name = "Palette Study"
+displayname = "Palette Study"
+author = "FengOfFight sample contributors"
+mugenversion = 1.0
+localcoord = 320,240
+
+[Files]
+sprite = prism.sff
+anim = prism.air

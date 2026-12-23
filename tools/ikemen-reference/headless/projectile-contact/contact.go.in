@@ -1,0 +1,255 @@
+package main
+
+type CharList struct{}
+type contactState struct {
+	no        int32
+	stateType StateType
+}
+
+func (s *contactState) changeStateType(t StateType) { panic("auto guard") }
+
+type GetHitVar struct {
+	projid, hitid, playerid, hitshaketime int32
+	targetedBy                            [][2]int32
+	guarded, kill, guardko                bool
+}
+type juggleDefaults struct{ airjuggle int32 }
+type contactActor struct {
+	curFrame                                                   *AnimFrame
+	flags                                                      map[int]bool
+	teamside                                                   int
+	atktmp, hittmp, unhittableTime, life                       int32
+	vel, oldPos                                                [3]float32
+	stchtmp, hitdefContact, inguarddist, isclsnproxy, guarding bool
+	sizeDepth, clsnScale                                       [2]float32
+	groundAngle, platformPosY, clsnAngle                       float32
+	clsnOverrides                                              []struct {
+		group int32
+		index int
+		rect  [4]float32
+	}
+	hitdefTargets []int32
+	hitby         []HitBy
+}
+
+func (*Char) getAnim(int32, string) *Animation { panic("unrequested animation change") }
+
+const (
+	SCF_standby = 710 + iota
+	SCF_guard
+	ASF_unguardable
+	ASF_nojugglecheck
+	ASF_projtypecollision
+	ASF_nofallhitflag
+	ASF_noko
+	ASF_noguardko
+	ASF_autoguard
+	GSF_globalnoko
+)
+
+func (*Char) xPlatformBound(float32, float32)          { panic("platform") }
+func (*Char) stateChange1(int32, int) bool             { panic("cancel state") }
+func (*Char) setCtrl(bool)                             { panic("cancel control") }
+func (*Char) sizeToBox() [4]float32                    { panic("size boxes") }
+func (*Char) clsnCheck(*Char, int32, int32, bool) bool { panic("melee") }
+func Rand(int32, int32) int32                          { panic("random trade") }
+func (*System) gsf(int) bool                           { panic("lethal guard") }
+func (*Char) computeDamage(v float64, k, b bool, mul float32, attacker *Char, guard bool) int32 {
+	if !guard || v != 7 || mul != 1 {
+		panic("non-unit chip")
+	}
+	return int32(v)
+}
+
+var contacts [][]int32
+
+func (c *Char) hitResultCheck(getter *Char, p *Projectile) (hitResult int32) {
+	if p == nil || getter.stchtmp || getter.atktmp != 0 || getter.ss.stateType != ST_S || c.ss.stateType != ST_S {
+		panic("unexpected posture")
+	}
+	hd := &p.hitdef
+	attackMul := [1]float32{1}
+	// __GUARD_GATE__
+	if hitResult != 1 && hitResult != 2 {
+		panic("unexpected hit result")
+	}
+	contacts = append(contacts, []int32{int32(c.playerNo + 1), int32(getter.playerNo + 1), p.id, hitResult})
+	return
+}
+
+type Move struct {
+	Who              string
+	Id, Index, Value int32
+}
+type Probe struct {
+	Name, Role   string
+	Shots        []Shot
+	Simul, Guard bool
+	Moves        []Move
+}
+type Result struct {
+	T                int32
+	P1, P2, H        string
+	Contacts, Shots  [][]int32
+	Overlap          bool
+	Pre, After, Post Phase
+}
+type Phase struct{ Objects, Attack, Hurt [][]float32 }
+
+func capture() Phase {
+	s := Phase{[][]float32{}, [][]float32{}, [][]float32{}}
+	for slot, group := range sys.projs {
+		for _, v := range group {
+			s.Objects = append(s.Objects, []float32{float32(slot + 1), float32(v.ownerId), float32(v.id),
+				float32(v.status), float32(v.hits), float32(v.priorityPoints), v.pos[0], v.pos[1], v.velocity[0], v.velocity[1]})
+			project := func(box [][4]float32) []float32 {
+				if len(box) == 0 {
+					return []float32{}
+				}
+				if len(box) != 1 || v.localscl != 1 || v.clsnAngle != 0 || v.clsnScale != [2]float32{1, 1} {
+					panic("projection assumption")
+				}
+				b := box[0]
+				if v.facing < 0 {
+					b[0], b[2] = -b[2], -b[0]
+				}
+				return []float32{v.pos[0] + b[0], v.pos[1] + b[1], v.pos[0] + b[2], v.pos[1] + b[3]}
+			}
+			a, b := []float32{}, []float32{}
+			if v.anim != nil && v.anim.CurrentFrame() != nil {
+				a, b = project(v.anim.CurrentFrame().Clsn1), project(v.anim.CurrentFrame().Clsn2)
+			}
+			s.Attack = append(s.Attack, a)
+			s.Hurt = append(s.Hurt, b)
+		}
+	}
+	return s
+}
+func runContact(sc Probe) []Result {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -320, 320, 1
+	sys.gameWidth = 320
+	sys.cfg.Debug.ConsoleRows = 15
+	sys.cfg.Config.ProjectileMax = 256
+	sys.charList.idMap = map[int32]*Char{}
+	actor := func(slot int, id int32, x, facing float32) *Char {
+		z := &Char{}
+		z.id, z.name, z.localscl, z.playerNo = id, "Robot Duelist", 1, slot
+		z.localcoord, z.facing, z.pos[0], z.pctime = 320, facing, x, -1
+		z.interPos = z.pos
+		z.anim = z.getSelfAnimSprite(0, "", true)
+		z.curFrame = &AnimFrame{Clsn2: [][4]float32{{-10, -22, 10, 0}}}
+		z.minus, z.clsnBaseScale, z.clsnScale = 2, [2]float32{1, 1}, [2]float32{1, 1}
+		z.ss.stateType, z.sizeDepth, z.life, z.teamside = ST_S, [2]float32{4, 4}, 130, slot%2
+		sys.chars[slot] = append(sys.chars[slot], z)
+		sys.charList.idMap[z.id] = z
+		return z
+	}
+	p, q := actor(0, 56, -52, 1), actor(1, 57, 52, -1)
+	var h, r *Char
+
+	if sc.Simul {
+		p.pos[0], q.pos[0] = -80, 0
+		r = actor(3, 58, 40, -1)
+	}
+	if sc.Role != "root" {
+		h = actor(0, 58, -52, 1)
+		h.name, h.ss.no, h.helperIndex, h.ownProjectile = "ShotMaker", 4738, 1, sc.Role != "borrow-dead" && sc.Role != "borrow"
+	}
+	result := []Result{}
+	sys.nextAddTime, sys.oldNextAddTime, sys.oldTickCount = 1, 1, -1
+	for t := int32(0); t <= 17; t++ {
+		if t != 0 && !sys.addFrameTime(1) {
+			panic("frame skipped")
+		}
+		if !sys.tickFrame() || !sys.tickNextFrame() {
+			panic("not an integer tick")
+		}
+		if t < 6 {
+			continue
+		}
+		q.guarding = sc.Guard && t >= 7 && t <= 10
+		row := Result{T: t, Shots: [][]int32{}}
+		visit := func(c *Char, who string) string {
+			if c == nil || c.dead {
+				return ""
+			}
+			for _, o := range sc.Shots {
+				if o.T != t || o.Who != who {
+					continue
+				}
+				emit(c, o)
+				shot := sys.projs[c.playerNo][len(sys.projs[c.playerNo])-1]
+				hd := &shot.hitdef
+				hd.attr, hd.hitflag, hd.guardflag = int32(ST_S)|int32(AT_NP), int32(HF_M|HF_A|HF_F), int32(HF_M|HF_A)
+				hd.ground_type, hd.air_type = HT_High, HT_High
+				hd.p2clsncheck, hd.chainid, hd.hitonce, hd.guarddamage = 2, -1, 1, 7
+				hd.guard_dist_x, hd.guard_dist_y = [2]float32{120, 120}, [2]float32{120, 120}
+			}
+			for _, m := range sc.Moves {
+				if t != 7 || m.Who != who {
+					continue
+				}
+				var sc StateControllerBase
+				sc.add(modifyProjectile_id, []BytecodeExp{lit(m.Id)})
+				sc.add(modifyProjectile_index, []BytecodeExp{lit(m.Index)})
+				sc.add(projectile_projid, []BytecodeExp{lit(m.Value)})
+				modifyProjectile(sc).Run(c, nil)
+			}
+			if c == h && t == 7 && (sc.Role == "borrow-dead" || sc.Role == "own-dead") {
+				execute(c, Command{Kind: "destroy"})
+				return ""
+			}
+			return readings(c)
+		}
+		row.P1, row.P2, row.H = visit(p, "root"), visit(q, "p2"), visit(h, "helper")
+		for _, a := range []*Char{p, q, h, r} {
+			if a != nil && !a.dead {
+				advance(a)
+			}
+		}
+		row.Pre = capture()
+		sys.projectileUpdate()
+		for slot, g := range sys.projs {
+			for i, v := range g {
+				v.tradeDetection(slot, i)
+			}
+		}
+		if len(sys.projs[0]) > 0 {
+			row.Overlap = q.projClsnCheck(sys.projs[0][0], 2, 1)
+		}
+		row.After = capture()
+		contacts = [][]int32{}
+		cl := &CharList{}
+		cl.hitDetectionProjectile(q)
+		if r != nil {
+			cl.hitDetectionProjectile(r)
+		}
+		row.Contacts = contacts
+		row.Post = capture()
+		for slot, g := range sys.projs {
+			for _, v := range g {
+				v.tick()
+				sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+				v.cueDraw()
+				draw := submissions(true, slot, 0, v.id, v.time)
+				row.Shots = append(row.Shots, []int32{int32(slot + 1), v.id, int32(v.status), v.time, v.hits, v.anim.number, draw.Element, int32(v.pos[0]), int32(v.pos[1])})
+			}
+		}
+		result = append(result, row)
+	}
+	return result
+}
+func main() {
+	var cases []Probe
+	if err := json.NewDecoder(os.Stdin).Decode(&cases); err != nil {
+		panic(err)
+	}
+	result := map[string][]Result{}
+	for _, sc := range cases {
+		result[sc.Name] = runContact(sc)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		panic(err)
+	}
+}

@@ -1,0 +1,23 @@
+[Statedef -3]
+if TeamSide = 1 && RoundState = 2 && !IsHelper && var(55) = 0 {
+    var(55) := 1;
+    Helper { id: 80; stateno: 380; postype: none; pos: 0,0; facing: 1 }
+}
+[Statedef 380; type: S; movetype: A; physics: N; anim: 200;]
+if Time = 0 {
+    HitDef { attr: S, NT; damage: 30,0; hitflag: MAF; hitonce: 1; pausetime: 0,0;
+        ground.type: High; ground.hittime: 8; ground.velocity: 0,0; sparkno: -1; hitsound: -1 }
+}
+if Time = 1 && NumTarget > 0 {
+    TargetState { value: 880 }
+    TargetBind { time: 5; pos: 23,-3 }
+}
+ChangeAnim { value: 200; elem: 2 }
+[Statedef 880; type: S; movetype: H; physics: N; ctrl: 0;]
+if Time = 0 {
+    ChangeAnim2 { value: 881 }
+    PrintToConsole { text: "[throw-owner] foreign %d %d %d %d"; params: Anim, AnimPlayerNo, SpritePlayerNo, InCustomAnim }
+}
+if Time = 5 {
+    SelfState { value: 0; anim: 0; ctrl: 1 }
+}

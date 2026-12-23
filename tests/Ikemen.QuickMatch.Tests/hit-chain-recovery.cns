@@ -1,0 +1,72 @@
+[Statedef -3]
+[State -3, first move]
+type = ChangeState
+triggerall = RoundState = 2 && TeamSide = 1
+trigger1 = GameTime = 6
+value = 777
+[State -3, defender placement]
+type = PosSet
+trigger1 = RoundState = 2 && TeamSide = 2 && GameTime = 6
+x = 16
+
+[Statedef 777]
+type = S
+movetype = A
+physics = N
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 777, place attacker]
+type = PosSet
+trigger1 = Time = 0
+x = -16
+
+FIRST_HIT_START
+[State 777, first contact]
+type = HitDef
+trigger1 = Time = 0
+id = 91
+attr = S, NA
+damage = 41,0
+hitflag = MAF
+pausetime = 0,0
+ground.hittime = 30
+ground.slidetime = 0
+ground.velocity = 0,0
+sparkno = -1
+hitsound = -1
+
+FIRST_HIT_END
+[State 777, remove the old target before ordinary recovery]
+type = TargetDrop
+trigger1 = Time = 4
+excludeid = 615
+
+[State 777, second move]
+type = ChangeState
+trigger1 = Time >= 42
+value = 778
+
+[Statedef 778]
+type = S
+movetype = A
+physics = N
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 778, follow-up]
+type = HitDef
+trigger1 = Time = 0
+id = 92
+attr = S, NA
+damage = 73,0
+hitflag = MAF
+pausetime = 0,0
+ground.hittime = 30
+ground.slidetime = 0
+ground.velocity = 0,0
+sparkno = -1
+hitsound = -1
+FILTER

@@ -1,0 +1,72 @@
+// Virtual events enter the game's key dispatcher. They never reach a keyboard
+// or a host window. Count iterations, including the ones frozen by PAUSE.
+type hotInput struct {
+    Label, Key string
+    Ctrl, Shift bool
+}
+var hotKeys = []hotInput{
+    {"start","",false,false},
+    {"wrong-modifier","F10",true,false},
+    {"empty","F9",false,false},
+    {"step-running","SCROLLLOCK",false,false},
+    {"pause","PAUSE",false,false},
+    {"held","",false,false},
+    {"one","SCROLLLOCK",false,false},
+    {"still","",false,false},
+    {"save-paused","F10",false,false},
+    {"two","SCROLLLOCK",false,false},
+    {"three","SCROLLLOCK",false,false},
+    {"resume","PAUSE",false,false},
+    {"running","",false,false},
+    {"restore-paused","F9",false,false},
+    {"restored","",false,false},
+    {"repeat-step","SCROLLLOCK",false,false},
+    {"resume-again","PAUSE",false,false},
+    {"save-live","F10",false,false},
+    {"more","",false,false},
+    {"pause-again","PAUSE",false,false},
+    {"restore-live","F9",false,false},
+    {"after","",false,false},
+}
+var hotIndex int
+var hotPending *hotInput
+var hotValues = []map[string]any{}
+var hotBefore map[string]any
+func readShortcutState() map[string]any {
+    return map[string]any{"gt":sys.gameTime(),"tick":sys.tickCount,"frame":sys.frameCounter,
+        "match":sys.matchTime,"rng":sys.randseed,"paused":sys.paused,"step":sys.frameStepFlag,
+        "save":sys.saveStateFlag,"load":sys.loadStateFlag,"dt":sys.nextAddTime,"accum":sys.tickCountF}
+}
+func memoryDebugInput() {
+    hotPending=nil
+    h:=referenceHeadless
+    if h==nil || h.ticks["battle"]<1 { return }
+    if hotIndex>=len(hotKeys) {
+        if sys.paused {headlessAbort("unexpected persistent pause")}
+        return
+    }
+    hotPending=&hotKeys[hotIndex]
+    hotIndex++
+    hotBefore=readShortcutState()
+    if hotPending.Key!=""{
+        key:=StringToKey(hotPending.Key)
+        if key==KeyUnknown || key==KeyEnter || key==KeyF12 {headlessAbort("invalid virtual shortcut")}
+        m:=NewModifierKey(hotPending.Ctrl,false,hotPending.Shift)
+        OnKeyPressed(key,m)
+        OnKeyReleased(key,m)
+    }
+}
+func memoryDebugReadback() {
+    if hotPending==nil || !fightEnabled{return}
+    count:=0
+    for _,v:= range sys.shortcutScripts {if v.Activate {count++}}
+    hotValues=append(hotValues,map[string]any{"index":hotIndex-1,"label":hotPending.Label,
+        "keys":sys.cfg.Debug.AllowDebugKeys,"display":sys.cfg.Debug.AllowDebugMode,
+        "activated":count,"before":hotBefore,"command":readShortcutState()})
+}
+func memoryDebugConsumed() {
+    if hotPending!=nil && fightEnabled {
+        hotValues[len(hotValues)-1]["after"]=readShortcutState()
+        hotValues[len(hotValues)-1]["frozen"]=sys.debugPaused()
+    }
+}

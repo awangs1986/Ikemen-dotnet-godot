@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Description>Pure C# fighting match simulation, content import, and replay support.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../docs/reusable-2d.md" Pack="true" PackagePath="README.md" />
+    <EmbeddedResource Include="Desktop/Resources/LauncherHelp.txt" LogicalName="Ikemen.Core.LauncherHelp.txt" />
+    <EmbeddedResource Include="Desktop/Resources/DefaultConfig.ini" LogicalName="Ikemen.Core.DefaultConfig.ini" />
+    <EmbeddedResource Include="Desktop/Resources/DefaultOptionsMenu.ini" LogicalName="Ikemen.Core.DefaultOptionsMenu.ini" />
+    <EmbeddedResource Include="Desktop/Resources/OptionsReset.ini" LogicalName="Ikemen.Core.OptionsReset.ini" />
+    <EmbeddedResource Include="Desktop/Resources/DefaultCommandList.ini" LogicalName="Ikemen.Core.DefaultCommandList.ini" />
+    <EmbeddedResource Include="Desktop/Resources/DefaultKeyboardMenu.ini" LogicalName="Ikemen.Core.DefaultKeyboardMenu.ini" />
+    <None Update="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Desktop/Resources/go-ini-LICENSE.txt" Pack="true" PackagePath="licenses/go-ini-LICENSE.txt"
+          TargetPath="licenses/go-ini-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

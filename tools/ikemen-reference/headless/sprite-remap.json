@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "sprite-remap-controller",
+  "entry": "engine",
+  "seed": 1729,
+  "arguments": ["-windowed", "-nojoy", "-config", "reference/config.ini"],
+  "input": [],
+  "limits": {"battle": 10, "ui": 0},
+  "prevent_frame_skip": true,
+  "observe_sprite_selection": true
+}

@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+config/name="Sprite Duel"
+run/main_scene="res://SpriteDuel.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="SpriteDuel"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.windows="mobile"
+rendering_device/driver.windows="d3d12"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.06, 0.075, 0.10, 1)

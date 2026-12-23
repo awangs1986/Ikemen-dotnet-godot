@@ -1,0 +1,15 @@
+[Begin Action 0]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,6
+0,0,0,0,7
+LoopStart
+0,0,0,0,10
+
+[Begin Action 20]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+LoopStart
+0,0,1,0,2
+0,0,2,0,3
+0,0,3,0,4

@@ -1,0 +1,304 @@
+// T45 isolated CPU adapter. Locked functions replace the marker below.
+// No renderer, window, real device, emulator, or original runtime. Single
+// localcoord=320, idle target, integer ticks. Abort on unsupported branches.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+)
+
+// __LOCKED_PROJECTILE__
+
+const SCF_disabled = 1
+const IErr = -2147483648
+const PC_Cancel = 1
+const TT_default = 0
+
+func Max(a, b int32) int32 {
+	if a > b {
+		return a
+	}
+	return b
+}
+func RectIntersect(...float32) bool { panic("rotated contacts outside the sample") }
+func Rad(float32) float32           { panic("angle outside the sample") }
+
+type HitDef struct {
+	affectteam, teamside, air_juggle int32
+	attack_depth                     [2]float32
+	pausetime                        [2]int32
+}
+type Char struct{ pctype, pctime, pcid, ignoreDarkenTime int32 }
+
+func (c *Char) scf(int) bool          { return false }
+func (c *Char) warn() string          { return "actor: " }
+func (p *Projectile) owner() *Char    { return p.root() }
+func (p *Projectile) warnChar() *Char { return p.root() }
+
+type Projection int32
+type Rotation struct{ angle, xangle, yangle float32 }
+type PalFX struct{}
+type AfterImage struct{}
+
+func (*AfterImage) isActive() bool                        { panic("unrequested afterimage") }
+func (*AfterImage) recAndCue(SpriteData, int, bool, bool) { panic("unrequested afterimage") }
+
+type texture struct{}
+
+func (texture) step()           { panic("shader out of scope") }
+func (texture) GetTexture() int { return 0 }
+
+type CustomShader struct {
+	name        string
+	params      [3]float32
+	time, sTime int32
+	tex1, tex2  texture
+}
+
+func (*CustomShader) clear() { panic("shader out of scope") }
+
+type CustomShaderRenderData struct {
+	name        string
+	params      [3]float32
+	time, sTime int32
+	tex1, tex2  int
+}
+type AnimFrame struct {
+	Time, Group, Number, TransType int32
+	Xscale, Yscale, Angle          float32
+	Clsn1, Clsn2                   [][4]float32
+}
+type Sff struct {
+	debugMissing map[[2]uint16]bool
+	filename     string
+}
+
+func (*Sff) GetSprite(uint16, uint16) *int { panic("no SFF allocation") }
+func LogMessage(string, ...any)            { panic("sprite lookup") }
+
+type Animation struct {
+	number                                                                                        int32
+	frames                                                                                        []AnimFrame
+	curtime, totaltime, looptime, prelooptime, loopstart, curelem, curelemtime, drawidx, curtrans int32
+	loopend, newframe, warnMissing                                                                bool
+	sff                                                                                           *Sff
+	remap                                                                                         map[int32]map[int32][2]int32
+	spr                                                                                           *int
+	start_scale                                                                                   [2]float32
+	scale_x, scale_y                                                                              float32
+	rot                                                                                           Rotation
+}
+
+func (a *Animation) UpdateInterpolation() {} // no interpolation in shots.air
+func (c *Char) getSelfAnimSprite(action int32, lib string, _ bool) *Animation {
+	if lib != "f" {
+		panic(lib)
+	}
+	a := &Animation{number: action, totaltime: 2, looptime: 2, newframe: true, start_scale: [2]float32{1, 1}}
+	switch action {
+	case 930:
+		for i := int32(0); i < 2; i++ {
+			f := AnimFrame{Group: 930, Number: i, Time: 1, Xscale: 1, Yscale: 1, Clsn2: [][4]float32{{-3, -3, 3, 3}}}
+			if sys.name != "no-box" {
+				f.Clsn1 = [][4]float32{{0, -4, 8, 4}}
+			}
+			a.frames = append(a.frames, f)
+		}
+	case 931, 932:
+		a.frames = []AnimFrame{{Group: 930, Number: action - 929, Time: 2, Xscale: 1, Yscale: 1}}
+	default:
+		panic(action)
+	}
+	return a
+}
+
+type SpriteData struct {
+	anim                                 *Animation
+	pfx                                  *PalFX
+	pos, scl                             [2]float32
+	trans, layerno, priority, projection int32
+	alpha                                [2]int32
+	rot                                  Rotation
+	undarken                             bool
+	facing, fLength, xshear              float32
+	window                               [4]float32
+	customShader                         CustomShaderRenderData
+}
+type Shadow struct {
+	SpriteData
+	shadowColor                 int32
+	shadowOffset, reflectOffset [2]float32
+	groundLevel                 float32
+}
+
+func newSpriteData() SpriteData   { return SpriteData{} }
+func newShadowSprite() Shadow     { return Shadow{} }
+func newReflectionSprite() Shadow { return Shadow{} }
+
+type spriteList []SpriteData
+
+func (l *spriteList) add(sd SpriteData) { *l = append(*l, sd) }
+
+type shadowList []Shadow
+
+func (l *shadowList) add(sd Shadow) { *l = append(*l, sd) }
+
+type boxes struct{}
+
+func (boxes) Add([][4]float32, ...float32) { panic("no debug rendering") }
+
+type System struct {
+	name                       string
+	xmin, xmax, zmin, zmax     float32
+	cam                        struct{ XMin, XMax float32 }
+	supertime, pausetime       int32
+	clsnDisplay                bool
+	spriteList                 spriteList
+	shadowList, reflectionList shadowList
+	debugc1hit, debugc2hb      boxes
+	stage                      struct{ sdw, reflection struct{ yscale float32 } }
+	chars                      [2][]*Char
+	projs                      [2][]*Projectile
+}
+
+var sys System
+
+func (*System) tickFrame() bool            { return true }
+func (*System) tickNextFrame() bool        { return true }
+func (*System) tickInterpolation() float32 { return 1 }
+func (*System) screenleft() float32        { return 0 }
+func (*System) screenright() float32       { return 0 }
+func (*System) updateZScale(z, scl float32) float32 {
+	if z != 0 || scl != 1 {
+		panic("unexpected scale")
+	}
+	return 1
+}
+func (*System) zEnabled() bool { return false }
+func (*System) drawposXYfromZ([2]float32, float32, float32, float32) [2]float32 {
+	panic("unexpected depth")
+}
+func (*System) posZtoYoffset(z, _ float32) float32 {
+	if z != 0 {
+		panic("unexpected depth")
+	}
+	return 0
+}
+func (*System) appendToConsole(s string) { panic(s) }
+
+// Match the authored initial conditions, not the candidate's observations.
+func spawn(slot int) {
+	side := float32(1 - 2*slot)
+	p := &Projectile{
+		id: 26, playerno: slot, animNo: 930, hitanim: 931, remanim: 931, cancelanim: 932,
+		anim_ffx: "f", hitanim_ffx: "f", remanim_ffx: "f", cancelanim_ffx: "f",
+		facing: side, removefacing: side, localcoord: 320, localscl: 1,
+		velocity: [3]float32{10, 0, 0}, velmul: [3]float32{1, 1, 1},
+		scale: [2]float32{1, 1}, clsnScale: [2]float32{1, 1}, hits: 1, totalhits: 1,
+		priority: 1, priorityPoints: 1, sprpriority: 3, removetime: 12, remove: true,
+		hitdef:    HitDef{teamside: int32(slot), affectteam: 1, pausetime: [2]int32{0, 3}},
+		edgebound: 40, stagebound: 40, heightbound: [2]int32{-240, 0},
+		shadow: [3]int32{-1, 0, 0}, reflection: -1,
+	}
+	p.setAllPos([3]float32{(-52 + 20) * side, -15, 0})
+	if sys.name == "timeout" {
+		p.removetime = 3
+	}
+	p.anim = p.root().getSelfAnimSprite(930, "f", true)
+	sys.projs[slot] = append(sys.projs[slot], p)
+}
+
+// Expose the same unrotated world extents the locked overlap predicate reads.
+func world(p *Projectile, local [][4]float32) [][4]float32 {
+	result := [][4]float32{}
+	for _, box := range local {
+		if p.facing < 0 {
+			box[0], box[2] = -box[2], -box[0]
+		}
+		for i := range box {
+			box[i] += p.pos[i%2]
+		}
+		result = append(result, box)
+	}
+	return result
+}
+
+type Shot struct {
+	Slot, Check, Status, Hits, Age, Action, Element, Group, Number, Priority, Layer, Shadow int32
+	Hit, Reflect                                                                            bool
+	Attack, Hurt                                                                            [][4]float32
+	Position, Velocity                                                                      [3]float32
+	At                                                                                      [2]float32
+	Facing                                                                                  float32
+}
+
+func frames(name string) [][]Shot {
+	sys = System{name: name, xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax = -160, 160
+	sys.chars[0], sys.chars[1] = []*Char{{}}, []*Char{{}}
+	if name != "mirrored" {
+		spawn(0)
+	}
+	if name == "mirrored" || name == "clash" {
+		spawn(1)
+	}
+	all := [][]Shot{}
+	for t := 4; t < 27; t++ {
+		for _, group := range sys.projs {
+			for _, p := range group {
+				p.update()
+			}
+		}
+		for slot, group := range sys.projs {
+			for i, p := range group {
+				p.tradeDetection(slot, i)
+			}
+		}
+		row := []Shot{}
+		for slot, group := range sys.projs {
+			for _, p := range group {
+				if p.id == IErr {
+					sys.projs[slot] = nil
+					continue
+				}
+				current := p.anim.CurrentFrame()
+				rec := Shot{Slot: int32(slot + 1), Check: int32(p.status), Position: p.pos, Velocity: p.velocity,
+					Attack: world(p, current.Clsn1), Hurt: world(p, current.Clsn2)}
+				// Only the stationary, unguarded posture. Do not infer a full fighter hit
+				// pipeline from this adapter; that uses the retained original traces.
+				if p.isActive() && p.hits > 0 {
+					p.contactflag = sys.clsnOverlap(current.Clsn1, p.clsnScale, [2]float32{p.pos[0], p.pos[1]}, p.facing, 0,
+						[][4]float32{{-10, -22, 10, 0}}, [2]float32{1, 1}, [2]float32{52 * p.facing, 0}, -p.facing, 0)
+				}
+				rec.Hit = p.contactflag
+				p.tick()
+				rec.Status, rec.Hits, rec.Age = int32(p.status), p.hits, p.time
+				sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+				p.cueDraw()
+				if len(sys.spriteList) != 1 || len(sys.shadowList) != 1 || len(sys.reflectionList) != 1 {
+					panic("unexpected submission")
+				}
+				sd := sys.spriteList[0]
+				rec.Action, rec.Element = sd.anim.number, sd.anim.drawidx
+				rec.Group, rec.Number = sd.anim.drawFrame().Group, sd.anim.drawFrame().Number
+				rec.At, rec.Layer, rec.Priority, rec.Facing = sd.pos, sd.layerno, sd.priority, sd.facing
+				rec.Shadow, rec.Reflect = sys.shadowList[0].shadowColor, len(sys.reflectionList) > 0
+				row = append(row, rec)
+			}
+		}
+		all = append(all, row)
+	}
+	return all
+}
+func main() {
+	data := map[string][][]Shot{}
+	for _, name := range []string{"contact", "clash", "timeout", "mirrored", "no-box"} {
+		data[name] = frames(name)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(data); err != nil {
+		panic(err)
+	}
+}

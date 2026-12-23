@@ -1,0 +1,2 @@
+# The leading space in unified diff context is part of the patch format.
+observer.patch -whitespace

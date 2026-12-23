@@ -1,0 +1,11 @@
+using System;
+using Ikemen.Core;
+
+public partial class DesktopGame
+{
+    static partial void RegisterNativeSystems(DesktopGameModes<Godot.Node> modes, Func<DesktopStartupPlan, Godot.Node> openMain) =>
+        NativeModuleFixture.RegisterSystem(modes, openMain, Console.WriteLine);
+
+    static partial void RegisterNativeModules(DesktopNativeModules modules) =>
+        NativeModuleFixture.Register(modules, Console.WriteLine);
+}

@@ -1,0 +1,45 @@
+[Info]
+name = "Compatibility Flat"
+displayname = "Compatibility Flat"
+mugenversion = 1.0
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -160
+boundright = 160
+boundhigh = 0
+boundlow = 0
+verticalfollow = 0
+tension = 50
+startzoom = 1
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -16
+p1starty = 0
+p1facing = 1
+p2startx = 16
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 210
+autoturn = 1
+resetBG = 1
+localcoord = 320,240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 0
+
+[BGDef]
+debugbg = 0

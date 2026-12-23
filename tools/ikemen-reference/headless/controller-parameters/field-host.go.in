@@ -1,0 +1,111 @@
+package main
+
+// This little host calls exact StateSec/ParamValue parsers for a field
+// presence check. Packet payloads are irrelevant: the only expressions
+// entering the stub are single pre-validated integers. Fail on new shapes.
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+type ValueType byte
+
+const (
+	VT_Undefined = iota
+	VT_Int
+	VT_Float
+	VT_Bool
+)
+
+type IniSection map[string]string
+type StateController interface{}
+type BytecodeExp []byte
+type StateControllerBase map[byte][]BytecodeExp
+type Error string
+
+func (e Error) Error() string { return string(e) }
+
+type Strings struct{}
+
+func (s Strings) Add(v string) int { return 1 }
+
+type Runtime struct {
+	ignoreMostErrors bool
+	cgi              [1]struct{ hitPauseToggleFlagCount int }
+	stringPool       [1]Strings
+}
+
+var sys Runtime
+
+func (x *Runtime) appendToConsole(_ string) { panic("warning in strict mode") }
+func LogMessage(_ string)                   { panic("relaxed stateSec") }
+
+type CharCompiler struct {
+	token             string
+	zssMode           bool
+	playerNo, stateNo int
+	block             *struct{ ignorehitpause int }
+}
+
+func (x *CharCompiler) charWarn() string                                  { return "" }
+func (sc StateControllerBase) add(id byte, items []BytecodeExp)           { sc[id] = items }
+func (sc StateControllerBase) iToExp(i ...int32) []BytecodeExp            { return []BytecodeExp{{byte(i[0])}} }
+func (sc StateControllerBase) beToExp(items ...BytecodeExp) []BytecodeExp { return items }
+func (sc StateControllerBase) hasParam(id byte) bool                      { _, ok := sc[id]; return ok }
+func (x *CharCompiler) exprs(data string, vt ValueType, n int) ([]BytecodeExp, error) {
+	if _, err := strconv.Atoi(data); err != nil || n < 1 {
+		panic("non-scalar expression: " + data)
+	}
+	return []BytecodeExp{[]byte(data)}, nil
+}
+func (x *CharCompiler) fullExpression(s *string, vt ValueType) (BytecodeExp, error) {
+	panic("inline index")
+}
+func (x *CharCompiler) checkOpeningParenthesis(*string) error { panic("inline map") }
+func (x *CharCompiler) checkClosingParenthesis() error        { panic("inline map") }
+func (x *CharCompiler) tokenizer(*string) string              { panic("inline map") }
+func (x *CharCompiler) getDataPrefix(s *string, b bool) string {
+	if *s != "0" {
+		panic("animation prefix")
+	}
+	return ""
+}
+func SplitAndTrim(input, sep string) []string { panic("alternate map syntax") }
+
+const nullStateController = 0
+
+type Job struct {
+	Name, Kind, Language string
+	Fields               IniSection
+	Disabled             bool
+}
+
+func main() {
+	var input []Job
+	if err := json.NewDecoder(os.Stdin).Decode(&input); err != nil {
+		panic(err)
+	}
+	result := map[string]string{}
+	for _, j := range input {
+		c := &CharCompiler{zssMode: j.Language == "zss", stateNo: -4}
+		sc := StateControllerBase{}
+		var err error
+		if !j.Disabled {
+			switch j.Kind {
+			// CALLS
+			default:
+				panic(j.Kind)
+			}
+		}
+		result[j.Name] = ""
+		if err != nil {
+			result[j.Name] = err.Error()
+		}
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		panic(err)
+	}
+}

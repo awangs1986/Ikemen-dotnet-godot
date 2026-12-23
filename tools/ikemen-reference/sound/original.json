@@ -1,0 +1,505 @@
+{
+  "build": {
+    "upstream_commit": "81c6da71d689625e20db79586815b695da00dd6d",
+    "source_sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a",
+    "observer_patch_sha256": "b17ba1511f7f970d89d6f15df12f2f1fea428d5330039d4f8ef9fd35ee96a0ab",
+    "observer_shim_sha256": "da2203401b39521a23f092661a1979596c4e28416060d87fc98682e417f35d8a",
+    "go": "go version go1.20.14 linux/amd64",
+    "binary": "reference_ikemen",
+    "binary_sha256": "e6f34f09253a3711f675fafc684e3f4ca7e681607b686c376f35a8d0536bccb2"
+  },
+  "cases": {
+    "original": {
+      "snd_sha256": "7794f583fbe9ff35bf37c41c933ae4c4f83747f946d3795a6f528b0b752312df",
+      "wave_sha256": "33f5c323a730d2a887a233c83d170ebc72f2b8ef19423cefeb9693b6cade891f",
+      "channels": [
+        {
+          "tick": 4,
+          "slot": 1,
+          "state_time": 4,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 4,
+          "slot": 2,
+          "state_time": 4,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 5,
+          "slot": 1,
+          "state_time": 5,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 5,
+          "slot": 2,
+          "state_time": 5,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 6,
+          "slot": 1,
+          "state_time": 6,
+          "playing": true,
+          "group": 3,
+          "number": 0,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 6,
+          "slot": 2,
+          "state_time": 6,
+          "playing": true,
+          "group": 3,
+          "number": 0,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 7,
+          "slot": 1,
+          "state_time": 7,
+          "playing": true,
+          "group": 3,
+          "number": 0,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 7,
+          "slot": 2,
+          "state_time": 7,
+          "playing": true,
+          "group": 3,
+          "number": 0,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 8,
+          "slot": 1,
+          "state_time": 8,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 8,
+          "slot": 2,
+          "state_time": 8,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 9,
+          "slot": 1,
+          "state_time": 9,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 9,
+          "slot": 2,
+          "state_time": 9,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 10,
+          "slot": 1,
+          "state_time": 10,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 10,
+          "slot": 2,
+          "state_time": 10,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 11,
+          "slot": 1,
+          "state_time": 11,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 11,
+          "slot": 2,
+          "state_time": 11,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 12,
+          "slot": 1,
+          "state_time": 12,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 12,
+          "slot": 2,
+          "state_time": 12,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 13,
+          "slot": 1,
+          "state_time": 13,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 13,
+          "slot": 2,
+          "state_time": 13,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 14,
+          "slot": 1,
+          "state_time": 14,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 14,
+          "slot": 2,
+          "state_time": 14,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 15,
+          "slot": 1,
+          "state_time": 15,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 15,
+          "slot": 2,
+          "state_time": 15,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        }
+      ]
+    },
+    "changed": {
+      "snd_sha256": "7794f583fbe9ff35bf37c41c933ae4c4f83747f946d3795a6f528b0b752312df",
+      "wave_sha256": "33f5c323a730d2a887a233c83d170ebc72f2b8ef19423cefeb9693b6cade891f",
+      "channels": [
+        {
+          "tick": 4,
+          "slot": 1,
+          "state_time": 4,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 4,
+          "slot": 2,
+          "state_time": 4,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 5,
+          "slot": 1,
+          "state_time": 5,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 5,
+          "slot": 2,
+          "state_time": 5,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 6,
+          "slot": 1,
+          "state_time": 6,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 6,
+          "slot": 2,
+          "state_time": 6,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 7,
+          "slot": 1,
+          "state_time": 7,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 7,
+          "slot": 2,
+          "state_time": 7,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 75.0
+        },
+        {
+          "tick": 8,
+          "slot": 1,
+          "state_time": 8,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 8,
+          "slot": 2,
+          "state_time": 8,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 9,
+          "slot": 1,
+          "state_time": 9,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 9,
+          "slot": 2,
+          "state_time": 9,
+          "playing": true,
+          "group": 3,
+          "number": 1,
+          "samples": 800,
+          "volume_scale": 50.0
+        },
+        {
+          "tick": 10,
+          "slot": 1,
+          "state_time": 10,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 10,
+          "slot": 2,
+          "state_time": 10,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 11,
+          "slot": 1,
+          "state_time": 11,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 11,
+          "slot": 2,
+          "state_time": 11,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 12,
+          "slot": 1,
+          "state_time": 12,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 12,
+          "slot": 2,
+          "state_time": 12,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 13,
+          "slot": 1,
+          "state_time": 13,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 13,
+          "slot": 2,
+          "state_time": 13,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 14,
+          "slot": 1,
+          "state_time": 14,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 14,
+          "slot": 2,
+          "state_time": 14,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 15,
+          "slot": 1,
+          "state_time": 15,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        },
+        {
+          "tick": 15,
+          "slot": 2,
+          "state_time": 15,
+          "playing": false,
+          "group": -1,
+          "number": -1,
+          "samples": 0,
+          "volume_scale": 0.0
+        }
+      ]
+    }
+  }
+}

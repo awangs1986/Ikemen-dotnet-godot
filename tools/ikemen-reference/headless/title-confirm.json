@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "official-title-single-confirm",
+  "entry": "game",
+  "seed": 1729,
+  "arguments": ["-windowed", "-nojoy"],
+  "ui_from_startup": true,
+  "limits": {"battle": 0, "ui": 270},
+  "input": [{"domain": "ui", "tick": 215, "players": [16, 0]}],
+  "stop": {"domain": "ui", "tick": 265}
+}

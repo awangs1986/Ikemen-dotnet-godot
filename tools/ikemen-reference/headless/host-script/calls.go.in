@@ -1,0 +1,113 @@
+// Original CPU callbacks are added at the markers by the fixed-source verifier.
+// These are intentionally not engine ticks, an interpreter shipped with the game, or a new input binding.
+package main
+
+import (
+    "encoding/json"
+    "os"
+    lua "github.com/yuin/gopher-lua"
+)
+
+// @@CONSTANTS@@
+
+type Char struct {
+    systemFlag SystemCharFlag
+    helperIndex int
+    helperType int32
+}
+
+type System struct {
+    // @@SYSTEM@@
+    charList struct{enemyNearChanged bool}
+}
+var sys System
+
+// @@MEMBERS@@
+
+func install(l *lua.LState) {
+    // @@REGISTER@@
+}
+
+type args struct {
+    API string
+    Name string
+    Args []any
+}
+type sample struct {
+    Label string
+    Paused bool
+    Rate float32
+    Calls []args
+}
+type state struct {
+    Paused bool
+    Step bool
+    Load bool
+    Save bool
+    Reload [3]bool
+    Slots [MaxPlayerNo]bool
+    Invalidate bool
+    Flags [MaxPlayerNo][]SystemCharFlag
+}
+func freeze()state{
+    s:=state{Paused:sys.paused,Step:sys.frameStepFlag,Load:sys.loadStateFlag,Save:sys.saveStateFlag,
+       Reload:[3]bool{sys.reloadFlg,sys.reloadStageFlg,sys.reloadFightScreenFlg},
+       Slots:sys.reloadCharSlot,Invalidate:sys.charList.enemyNearChanged}
+    for i,batch:=range sys.chars{
+       for _,ch:=range batch{s.Flags[i]=append(s.Flags[i],ch.systemFlag)}
+    }
+    return s
+}
+
+func argument(arg any) lua.LValue {
+    switch a:=arg.(type){
+    case nil:return lua.LNil
+    case bool:return lua.LBool(a)
+    case float64:return lua.LNumber(a)
+    case string:return lua.LString(a)
+    default:panic("unspecified argument type")
+    }
+}
+
+func main(){
+    var tests []sample
+    must:=func(err error){if err!=nil{panic(err)}}
+    must(json.NewDecoder(os.Stdin).Decode(&tests))
+    output:=json.NewEncoder(os.Stdout)
+    l:=lua.NewState(lua.Options{SkipOpenLibs:true})
+    defer l.Close()
+    install(l)
+    for _,t:=range tests{
+        sys=System{paused:t.Paused,gameFPS:t.Rate}
+        for i:=range sys.chars{
+            if i==9{continue} // 10 is empty; 11 and 12 exercise stale helper-only entries.
+            sys.chars[i]=[]*Char{
+                {helperIndex:0,helperType:0,systemFlag:SCF_ctrl|SCF_guard},
+                {helperIndex:1,helperType:1,systemFlag:SCF_dizzy|SCF_disabled},
+                {helperIndex:2,helperType:2,systemFlag:SCF_ko|SCF_standby},
+            }
+        }
+        sys.chars[10]=sys.chars[10][1:2]
+        sys.chars[11]=sys.chars[11][2:]
+        for _,c:=range t.Calls{
+            before:=freeze()
+            args:=make([]lua.LValue,len(c.Args))
+            for i,a:=range c.Args{args[i]=argument(a)}
+            if l.GetTop()!=0{panic("uncleared stack")}
+            err:=l.CallByParam(lua.P{Fn:l.GetGlobal(c.API),NRet:lua.MultRet,Protect:true},args...)
+            status:=""
+            if err!=nil{
+                // Keep the actual message, not the Go stack with compiler-specific source locations.
+                status=err.(*lua.ApiError).Object.String()
+            }
+            var ret []any
+            for i:=1;i<=l.GetTop();i++{
+                v:=l.Get(i)
+                ret=append(ret,map[string]any{"Type":v.Type().String(),"Value":v})
+            }
+            l.SetTop(0)
+            must(output.Encode(map[string]any{"Label":t.Label,"Name":c.Name,"API":c.API,
+                "Before":before,"After":freeze(),"Error":status,"Returns":ret}))
+        }
+    }
+}

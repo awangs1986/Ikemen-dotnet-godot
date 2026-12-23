@@ -1,0 +1,107 @@
+// T39.4. Compile as a separate, offline main alongside the authenticated,
+// unmodified pure command routines. No game startup, input device or graphics.
+package main
+
+import (
+	"encoding/json"
+	"os"
+)
+
+type definition struct {
+	Name, Keys                              string
+	Time, StepTime, BufferTime              int32
+	AutoGreater, HitPause, PauseEnd, Shared bool
+}
+
+type sample struct {
+	Input              [2]InputBits
+	Facing             [2]int
+	HitPause, PauseEnd [2]bool
+}
+
+type tape struct {
+	Commands []definition
+	Frames   []sample
+}
+
+type state struct {
+	Active                 []string
+	Memory, PreviousMemory [17]int32
+}
+
+func loadCommands(commands []definition) *CommandList {
+	list := NewCommandList(NewInputBuffer())
+	for _, spec := range commands {
+		// Explicit options supplied on both sides; pinned compiler.go:8297-8327.
+		c := newCommand()
+		c.name = spec.Name
+		c.maxtime, c.maxsteptime = spec.Time, spec.StepTime
+		if c.maxsteptime <= 0 {
+			c.maxsteptime = c.maxtime
+		}
+		c.maxbuftime = Max(1, spec.BufferTime)
+		c.autogreater = spec.AutoGreater
+		c.buffer_hitpause, c.buffer_pauseend = spec.HitPause, spec.PauseEnd
+		c.buffer_shared = spec.Shared
+		if err := c.ReadCommandSymbols(spec.Keys, NewCommandKeyRemap()); err != nil {
+			panic(err)
+		}
+		list.Add(*c)
+	}
+	return list
+}
+
+func capture(list *CommandList, frame sample, seat int) state {
+	b := list.Buffer
+	buttons := frame.Input[seat].BitsToKeys()
+	if (buttons[0] && buttons[1]) || (buttons[2] && buttons[3]) {
+		panic("SOCD must use the archived complete-engine traces, not this adapter")
+	}
+	back, forward := buttons[2], buttons[3]
+	switch frame.Facing[seat] {
+	case -1:
+		back, forward = forward, back
+	case 1:
+	default:
+		panic("invalid facing")
+	}
+	b.updateInputTime(
+		buttons[0], buttons[1], buttons[2], buttons[3], back, forward,
+		buttons[4], buttons[5], buttons[6], buttons[7], buttons[8],
+		buttons[9], buttons[10], buttons[11], buttons[12], buttons[13])
+	hp, end := frame.HitPause[seat], frame.PauseEnd[seat]
+	list.Step(false, false, hp, end, Btoi(hp || end))
+	names := []string{}
+	for _, group := range list.Commands {
+		name := group[0].name
+		if list.GetState(name) {
+			names = append(names, name)
+		}
+	}
+	return state{
+		Active: names,
+		Memory: [17]int32{b.Ub, b.Db, b.Lb, b.Rb, b.Bb, b.Fb, b.Nb, b.ab,
+			b.bb, b.cb, b.xb, b.yb, b.zb, b.sb, b.db, b.wb, b.mb},
+		PreviousMemory: [17]int32{b.Up, b.Dp, b.Lp, b.Rp, b.Bp, b.Fp, b.Np, b.ap,
+			b.bp, b.cp, b.xp, b.yp, b.zp, b.sp, b.dp, b.wp, b.mp},
+	}
+}
+
+func main() {
+	var input []tape
+	d := json.NewDecoder(os.Stdin)
+	d.DisallowUnknownFields()
+	if err := d.Decode(&input); err != nil {
+		panic(err)
+	}
+	out := make([][][2]state, len(input))
+	for i, run := range input {
+		lists := [2]*CommandList{loadCommands(run.Commands), loadCommands(run.Commands)}
+		for _, f := range run.Frames {
+			out[i] = append(out[i], [2]state{capture(lists[0], f, 0), capture(lists[1], f, 1)})
+		}
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(out); err != nil {
+		panic(err)
+	}
+}

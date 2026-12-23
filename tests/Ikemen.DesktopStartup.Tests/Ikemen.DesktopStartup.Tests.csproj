@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../tools/Ikemen.StartupProbe/evidence/windows-help-h.out"
+          Link="windows-help-h.out" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../tools/Ikemen.StartupProbe/fixture/probe37/config.ini"
+          Link="original-case.ini" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/SpriteDuel/content/duel.zip" Link="duel.zip" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="extra-options.ini" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Ikemen.Core/Ikemen.Core.csproj" />
+  </ItemGroup>
+</Project>

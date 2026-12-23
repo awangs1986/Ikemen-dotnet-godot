@@ -1,0 +1,28 @@
+config_version=5
+
+[application]
+
+config/name="Ikemen"
+config/project_settings_override="user://ikemen-launch-audio-v1.cfg"
+run/main_scene="res://DesktopGame.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=240
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="InputInspector"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.06, 0.078, 0.106, 1)

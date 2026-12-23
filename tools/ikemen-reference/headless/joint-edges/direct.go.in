@@ -1,0 +1,244 @@
+// CPU-only comparison of the moments at which the old 70fb7c4 controller arms run.
+// No original player loop, display, pad, network, RNG plumbing, or game-file loader.
+package main
+import (
+    "encoding/json"
+    "fmt"
+    "math"
+    "os"
+    "unsafe"
+)
+
+// @@FROZEN@@
+
+type GetHitVar struct { hitid int32; targetedBy [][2]int32 }
+type CharGlobalInfo struct {
+    movelists map[int]string
+    data struct{airjuggle int32}
+}
+type Char struct {
+    aimg *AfterImage
+    playerNo int
+    id, sprPriority, layerNo, movelist int32
+    controller, helperIndex int
+    vel [3]float32
+    facing, localscl float32
+    targets []int32
+    ghv GetHitVar
+    info CharGlobalInfo
+}
+type System struct {
+    stage Stage
+    cfg struct{ Config struct{AfterImageMax int32} }
+    afterImageCount [12]int32
+    spriteList queued
+    char [2]*Char
+    workBe []BytecodeExp
+    ffbparams [12]ForceFeedbackParams
+    inputRemap [12]int
+    warnings []string
+}
+var sys System
+
+func (s *System) playerID(id int32)*Char {
+    for _,c:=range s.char{if c.id==id{return c}}
+    return nil
+}
+func (s *System) appendToConsole(msg string){s.warnings=append(s.warnings,msg)}
+func (c *Char) warn()string{return "controlled owner: "}
+func (c *Char) gi()*CharGlobalInfo{return &c.info}
+func (c *Char) p2()*Char{panic("unobserved legacy feedback")}
+type Pulse struct {ControllerSlot, RecipientSlot, Ticks, Low, High int; Legacy any}
+type Recorder struct{ pulses []Pulse }
+var input Recorder
+func (r *Recorder) RumbleController(joy int,lo,hi uint16,ticks uint32){
+    // Keep logical slots 1-based only at the C# observation boundary.
+    r.pulses=append(r.pulses,Pulse{sys.char[0].controller+1,joy+1,int(ticks),int(lo),int(hi),nil})
+}
+// These inputs use scalar literals and one resolved Player(2),ID only.
+// The original controller base packs and reads the payloads; the general VM is not exercised.
+func param(sc *StateControllerBase, key byte, value float32) {
+    u:=math.Float32bits(value)
+    sc.add(key, []BytecodeExp{{OpCode(u),OpCode(u>>8),OpCode(u>>16),OpCode(u>>24)}})
+}
+func (e BytecodeExp) evalF(_ *Char)float32{
+    if len(e)!=4 {panic("not a literal")}
+    return math.Float32frombits(uint32(e[0])|uint32(e[1])<<8|uint32(e[2])<<16|uint32(e[3])<<24)
+}
+func (e BytecodeExp) evalI(c *Char)int32{
+    v:=e.evalF(c)
+    if v!=float32(int32(v)){panic("unregistered coercion")}
+    return int32(v)
+}
+func (e BytecodeExp) evalB(c *Char)bool{panic("unregistered flag")}
+func (e BytecodeExp) evalS()string{panic("unregistered text")}
+
+type Arm struct{
+    Kind, Mode string
+    Setup map[string]int
+    Init string
+    InitValue float32
+    Keys []string
+    Values []float32
+    Fires bool
+}
+type View struct{
+    SpritePriority int32
+    Text [2]string
+    Feedback []Pulse
+    Read string
+    Warnings []string
+}
+func view(c,t *Char)View{
+    v:=View{c.sprPriority,[2]string{c.gi().movelists[int(c.movelist)],""},input.pulses,
+        fmt.Sprintf("%d:%d:%d",int(t.facing),int(math.Floor(2*float64(c.vel[0]))),len(c.targets)),
+        append([]string{},sys.warnings...)}
+    return v
+}
+func drive(a Arm)any{
+    if a.Kind=="afterimagetime" || a.Kind=="modifybgctrl3d" {return timed(a)}
+    c,t:=&Char{id:56,facing:1,localscl:1}, &Char{id:57,facing:-1,localscl:1,controller:1}
+    c.info.movelists=map[int]string{0:"first list",1:"second list"}
+    sys=System{char:[2]*Char{c,t}}
+    for i:=range sys.inputRemap{sys.inputRemap[i]=i}
+    input=Recorder{}
+    var init, run StateControllerBase
+    switch a.Init {
+    case "null":
+    case "targetadd":
+        param(&init,targetAdd_playerid,float32(t.id))
+        if targetAdd(init).Run(c,nil){panic("unexpected change")}
+    case "velset":
+        param(&init,posSet_x,a.InitValue)
+        if velSet(init).Run(c,nil){panic("unexpected change")}
+    default:panic(a.Init)
+    }
+    before:=view(c,t)
+    if a.Fires{
+        ids:=map[string]map[string]byte{
+            "targetfacing":{"value":targetFacing_value},
+            "velmul":{"x":posSet_x},
+            "forcefeedback":{"time":forceFeedback_time,"lo":forceFeedback_lo,"hi":forceFeedback_hi},
+            "changemovelist":{"value":changeMovelist_value},
+            "sprpriority":{"value":sprPriority_value},
+        }
+        for i, key:=range a.Keys{
+            id,ok:=ids[a.Kind][key]; if !ok {panic(key)}
+            param(&run,id,a.Values[i])
+        }
+        var stop bool
+        switch a.Kind{
+        case "targetfacing":stop=targetFacing(run).Run(c,nil)
+        case "velmul":stop=velMul(run).Run(c,nil)
+        case "forcefeedback":stop=forceFeedback(run).Run(c,nil)
+        case "changemovelist":stop=changeMovelist(run).Run(c,nil)
+        case "sprpriority":stop=sprPriority(run).Run(c,nil)
+        default:panic(a.Kind)
+        }
+        if stop{panic("unexpected script transfer")}
+    }
+    return map[string]any{"kind":a.Kind,"mode":a.Mode,"before":before,"after":view(c,t),
+        "owner_facing":c.facing,"layer":c.layerNo,"targeted_by":t.ghv.targetedBy}
+}
+func main(){
+    var arms []Arm
+    if err:=json.NewDecoder(os.Stdin).Decode(&arms);err!=nil{panic(err)}
+    out:=json.NewEncoder(os.Stdout)
+    for _,a:=range arms{if err:=out.Encode(drive(a));err!=nil{panic(err)}}
+}
+
+// Only occupancy, timer and requested priority, not palette or pixel output.
+type TransType int
+type PalFX struct{ remap []int }
+type Palette struct{}
+type Sprite struct{ Pal []int }
+type Sff struct { palList Palette }
+type Animation struct{ spr *Sprite; palettedata *Palette; sff *Sff }
+func newSprite()*Sprite{panic("out of scope: live sprite")}
+func (*Palette) SwapPalMap(*[]int){panic("out of scope: palette swap")}
+func (*Sprite) GetPal(*Palette)[]int{panic("out of scope: palette")}
+type SpriteData struct{
+    anim *Animation
+    syncId int32
+    priority int32
+    pfx *PalFX
+    trans TransType
+    alpha [2]int32
+}
+type queued struct{ requests []int32 }
+func (q *queued) add(sd *SpriteData){q.requests=append(q.requests,sd.priority)}
+type Node struct{ id uint32; visible bool }
+type GLTFAnimation struct{ id uint32; enabled bool; loop, time int }
+type backGround struct{ visible bool }
+type bgCtrl struct {
+    bg []*backGround
+    node []*Node
+    anim []*GLTFAnimation
+    starttime, endtime, looptime int32
+    _type BgcType
+    v [3]int32
+}
+type Stage struct{ bgc []bgCtrl; stageTime int32; reload bool }
+func (s *Stage) runBgCtrl(bgc *bgCtrl){
+    switch bgc._type{
+    // @@VISIBLE@@
+    default: panic("not the isolated Visible branch")
+    }
+}
+
+func (s *System) tickNextFrame()bool{return true}
+func (c *Char) hitPause()bool{return false}
+func (c *Char) sample(charSD *SpriteData,rec bool){
+    // @@AFTERIMAGE@@
+}
+
+type Tick struct{
+    GT int
+    Trail int
+    Hidden []uint32
+    Reload bool
+    Priorities []int32
+}
+func timed(a Arm)any{
+    c:=&Char{id:56,facing:1,localscl:1}
+    nodes:=[]*Node{{17,true},{18,true}}
+    sys=System{stage:Stage{bgc:[]bgCtrl{{node:nodes[:1],starttime:0,endtime:96,looptime:-1,
+        _type:BT_Visible,v:[3]int32{1}}}}}
+    sys.cfg.Config.AfterImageMax=512
+    var run StateControllerBase
+    if a.Fires{
+        codes:=map[string]map[string]byte{
+            "afterimagetime":{"time":afterImageTime_time},
+            "modifybgctrl3d":{"ctrlid":modifyBGCtrl3d_ctrlid,"value":modifyBGCtrl3d_value},
+        }
+        for i,k:=range a.Keys{
+            key,ok:=codes[a.Kind][k];if !ok{panic(k)}
+            param(&run,key,a.Values[i])
+        }
+    }
+    var frames []Tick
+    for gt:=4;gt<=15;gt++{
+        s:=&sys
+        // @@RESET@@
+        s.spriteList.requests=nil
+        // Normal-speed, unpaused control only. The BG pass precedes the character controller.
+        s.stage.bgCtrlAction()
+        s.stage.stageTime++
+        if gt==5 && a.Kind=="afterimagetime" {
+            // Seed the exact post-setup values in this fixture; do not obtain or bake a palette.
+            length:=int32(a.Setup["length"])
+            c.aimg=&AfterImage{time:int32(a.Setup["time"]),length:length,timegap:int32(a.Setup["timegap"]),
+                framegap:int32(a.Setup["framegap"]),imgs:make([]SpriteData,length),palfx:make([]*PalFX,length)}
+            for j:=range c.aimg.palfx{c.aimg.palfx[j]=&PalFX{}}
+        }
+        if gt==6 && a.Fires{
+            if a.Kind=="afterimagetime"{afterImageTime(run).Run(c,nil)} else {modifyBGCtrl3d(run).Run(c,nil)}
+        }
+        c.sample(&SpriteData{pfx:&PalFX{}},true)
+        if int(s.afterImageCount[0])!=len(s.spriteList.requests){panic("recorder count")}
+        f:=Tick{GT:gt,Trail:len(s.spriteList.requests),Reload:s.stage.reload,Priorities:s.spriteList.requests}
+        for _,n:=range nodes{if !n.visible{f.Hidden=append(f.Hidden,n.id)}}
+        frames=append(frames,f)
+    }
+    return map[string]any{"kind":a.Kind,"mode":a.Mode,"frames":frames}
+}

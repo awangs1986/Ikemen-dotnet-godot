@@ -1,0 +1,52 @@
+// Application of the pinned Bgm.Open prefix. Its speaker, goroutines and
+// resampler are excluded by cpu_open.py, while all decoder calls are real.
+// This file replaces only main() in the shared reference driver.
+func closeSource(s beep.StreamSeeker) bool {
+    if wrapped, ok := s.(*SwapSeeker); ok { s = wrapped.ss }
+    if closer, ok := s.(io.Closer); ok { return closer.Close() == nil }
+    return s == nil
+}
+
+func observe(path string, mute bool) (record map[string]any) {
+    record=map[string]any{"path": path, "muted": mute}
+    defer func() {
+        if err:=recover(); err!=nil { record["panic"]=fmt.Sprint(err) }
+    }()
+    messages=nil
+    b:=newBgm()
+    b.Open("tone.wav",1,71,100,900,173,1,-1)
+    if len(messages)!=0 || b.streamer==nil || b.streamer.Len()!=24000 { panic("bad seed") }
+    prior:=b.streamer
+    record["previous"]=capture(b)
+    b.Open(path,1,37,77,800,199,1,4)
+    record["actual"]=capture(b)
+    record["format"]=b.format
+    record["opened"]=len(messages)==0
+    record["diagnostics"]=messages
+    record["has_source"]=b.streamer!=nil
+    record["retained"]=b.streamer==prior
+    record["closed"]=closeSource(b.streamer)
+    if b.streamer!=prior { record["prior_closed"]=closeSource(prior) }
+    return
+}
+
+func main(){
+    if len(os.Args)!=3 { panic("expected rate and local font name") }
+    rate,e:=strconv.Atoi(os.Args[1])
+    if e!=nil || (rate!=22050 && rate!=44100 && rate!=48000) { panic("unexpected rate") }
+    font:=os.Args[2]
+    if font!="probe.sf2" && font!="" {panic("unknown sound bank")}
+    raw,e:=os.ReadFile("paths.txt")
+    if e!=nil {panic(e)}
+    sys.cfg.Sound.SoundFont=font
+    sys.cfg.Sound.SampleRate=rate
+    encoder:=json.NewEncoder(os.Stdout)
+    for _,mute:=range []bool{true,false}{
+        sys.cmdFlags=make(map[string]bool)
+        if mute {sys.cmdFlags["-nosound"]=true}
+        for _,path:=range strings.Fields(string(raw)){
+            if filepath.IsAbs(path) || strings.Contains(path,"..") || strings.ContainsAny(path,"\\:") {panic("unsafe input")}
+            if err:=encoder.Encode(observe(path,mute));err!=nil {panic(err)}
+        }
+    }
+}

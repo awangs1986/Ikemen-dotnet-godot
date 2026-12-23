@@ -1,0 +1,77 @@
+{
+  "MatchTime": 540,
+  "RoundTime": 540,
+  "WinSide": 0,
+  "LastRound": 1,
+  "Draws": 0,
+  "Wins": {
+    "1": 1,
+    "2": 0
+  },
+  "TeamModes": {
+    "1": 0,
+    "2": 0
+  },
+  "TotalScore": {
+    "1": 0,
+    "2": 0
+  },
+  "Rounds": {
+    "1": {
+      "Index": 1,
+      "Timer": 540,
+      "Score": {
+        "1": 0,
+        "2": 0
+      },
+      "Fighters": {
+        "1": {
+          "1": {
+            "Name": "Robot Duelist",
+            "ID": 56,
+            "MemberNo": 0,
+            "SelectNo": 0,
+            "AILevel": 8,
+            "PalNo": 1,
+            "Life": 130,
+            "LifeMax": 130,
+            "WinQuote": -1,
+            "Win": true,
+            "WinKO": false,
+            "WinTime": true,
+            "WinPerfect": true,
+            "WinClutch": false,
+            "WinSpecial": false,
+            "WinHyper": false,
+            "DrawGame": false,
+            "KO": false,
+            "OverKO": false
+          }
+        },
+        "2": {
+          "1": {
+            "Name": "Robot Duelist",
+            "ID": 57,
+            "MemberNo": 0,
+            "SelectNo": 0,
+            "AILevel": 8,
+            "PalNo": 2,
+            "Life": 65,
+            "LifeMax": 130,
+            "WinQuote": -1,
+            "Win": false,
+            "WinKO": false,
+            "WinTime": false,
+            "WinPerfect": false,
+            "WinClutch": false,
+            "WinSpecial": false,
+            "WinHyper": false,
+            "DrawGame": false,
+            "KO": false,
+            "OverKO": false
+          }
+        }
+      }
+    }
+  }
+}

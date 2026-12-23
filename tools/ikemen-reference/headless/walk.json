@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "reference-walker-18",
+  "entry": "engine",
+  "seed": 1729,
+  "arguments": [
+    "-windowed",
+    "-nojoy",
+    "-config",
+    "reference/config.ini"
+  ],
+  "input": [
+    {
+      "domain": "battle",
+      "tick": 6,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 7,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 8,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 9,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 10,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 11,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 12,
+      "players": [
+        8,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 13,
+      "players": [
+        8,
+        0
+      ]
+    }
+  ],
+  "limits": {
+    "battle": 18,
+    "ui": 0
+  }
+}

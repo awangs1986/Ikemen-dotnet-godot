@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://authoring/MoveWorkshop.cs" id="1"]
+[ext_resource type="Resource" path="res://authoring/HitConfirmMoves.tres" id="2"]
+
+[node name="MoveWorkshop" type="Node"]
+script = ExtResource("1")
+Player1Moves = ExtResource("2")
+Player2Moves = ExtResource("2")
+
+[node name="Notice" type="CanvasLayer" parent="."]
+
+[node name="ValidationMessage" type="Label" parent="Notice"]
+offset_left = 28.0
+offset_top = 76.0
+offset_right = 936.0
+offset_bottom = 111.0
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 14

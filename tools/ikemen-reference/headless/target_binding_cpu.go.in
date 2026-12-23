@@ -1,0 +1,108 @@
+// T44.2 CPU harness only. The runner inserts unmodified functions from the
+// user's locked reference. This file is not an alternate implementation.
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "math"
+    "os"
+)
+
+type GetHitVar struct {
+    targetedBy [][2]int32
+    _type, hitid int32
+    xoff, yoff, zoff float32
+}
+
+type Char struct {
+    id, bindTime, bindToId int32
+    hitdef struct { reversal_attr int32 }
+    ss struct { moveType, no int32 }
+    hittmp int32
+    stchtmp bool
+    bindPos, bindPosAdd, pos, oldPos, interPos, vel [3]float32
+    facing, bindFacing, localscl float32
+    ghv GetHitVar
+    pushed, pauseBool bool
+    targets []int32
+}
+
+type System struct {
+    actors map[int32]*Char
+    charList struct{ enemyNearChanged bool }
+}
+var sys System
+type Info struct{ data struct { airjuggle int32 } }
+func (c *Char) gi() Info { var i Info; i.data.airjuggle=5; return i }
+func (s *System) playerID(id int32) *Char { return s.actors[id] }
+func (s *System) appendToConsole(msg string) { panic(msg) }
+func (c *Char) warn() string { return "unexpected warning" }
+func (c *Char) isPlayerType() bool { return false }
+func (c *Char) enemyNearP2Clear() {} // Not queried in these two-helper fixtures.
+func (c *Char) pause() bool { return c.pauseBool }
+const CSF_gethit = 1
+const MT_H = 2
+func (c *Char) csf(flag int) bool {
+    if flag!=CSF_gethit { panic("unexpected flag") }
+    return false // no attacks in these non-combat binding controls
+}
+func (c *Char) selfState(...interface{}) { panic("unexpected recovery") }
+
+
+// __REFERENCE_FUNCTIONS__
+
+func (c *Char) follow() {
+// __REFERENCE_FOLLOW__
+}
+func (c *Char) recoverTarget() {
+// __REFERENCE_RELEASE__
+}
+func (c *Char) step() {
+// __REFERENCE_TIMER__
+}
+
+type Op struct {
+    Tick int
+    Actor, To int32
+    Kind string
+    Time int32
+    Offset [3]float32
+}
+
+func main() {
+    var actions []Op
+    if err:=json.NewDecoder(os.Stdin).Decode(&actions); err!=nil { panic(err) }
+    sys.actors = make(map[int32]*Char)
+    order := []int32{58,59}
+    for i,id:=range order {
+        sys.actors[id]=&Char{id:id,bindToId:-1,localscl:1,facing:[]float32{1,-1}[i],
+                        pos:[3]float32{[]float32{-31,37}[i],-72,0},targets:[]int32{}}
+    }
+    out:=json.NewEncoder(os.Stdout)
+    for tick:=0;tick<7;tick++ {
+        for _,id:=range order { sys.actors[id].dropTargets() }
+        for _,id:=range order {
+            c:=sys.actors[id]
+            for _,op:=range actions {
+                if op.Actor!=id || op.Tick!=tick {continue}
+                switch op.Kind {
+                case "receive": c.ss.moveType=MT_H
+                case "turn": c.setFacing(-c.facing)
+                case "add": c.targetAddSctrl(op.To)
+                case "bind": c.targetBind(c.targets,op.Time,op.Offset[0],op.Offset[1],op.Offset[2])
+                default: panic("unregistered action")
+                }
+            }
+            c.follow()
+        }
+        for _,id:=range order { sys.actors[id].recoverTarget() }
+        for _,id:=range order { sys.actors[id].step() }
+        for _,id:=range order {
+            c:=sys.actors[id]
+            if err:=out.Encode(map[string]interface{}{"tick":tick,"id":id,"target_ids":c.targets,
+                "position":c.pos,"facing":c.facing,"binder_id":c.bindToId,
+                "bind_time":c.bindTime,"target_bound":c.isTargetBound()});err!=nil { panic(err) }
+        }
+    }
+}

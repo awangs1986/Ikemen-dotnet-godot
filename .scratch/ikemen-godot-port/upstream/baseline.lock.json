@@ -1,0 +1,22 @@
+{
+  "version": "v1.0.0",
+  "commit": "81c6da71d689625e20db79586815b695da00dd6d",
+  "published_checksums": "https://github.com/ikemen-engine/Ikemen-GO/releases/download/v1.0.0/SHA256SUMS.txt",
+  "archives": {
+    "source": {
+      "name": "Ikemen-GO-81c6da71d689625e20db79586815b695da00dd6d.tar.gz",
+      "url": "https://codeload.github.com/ikemen-engine/Ikemen-GO/tar.gz/81c6da71d689625e20db79586815b695da00dd6d",
+      "sha256": "e1afd0b6923f0579ec06c5e81855dfa8e4b45e32f23ccbfb131d02767852d77a"
+    },
+    "windows-x64": {
+      "name": "Ikemen_GO-v1.0.0-windows.zip",
+      "url": "https://github.com/ikemen-engine/Ikemen-GO/releases/download/v1.0.0/Ikemen_GO-v1.0.0-windows.zip",
+      "sha256": "9338eaeb68599ceb13b0867819a091ea3f92eba58077e800b4540b7a1f9c3731"
+    },
+    "macos-arm64": {
+      "name": "Ikemen_GO-v1.0.0-macos.zip",
+      "url": "https://github.com/ikemen-engine/Ikemen-GO/releases/download/v1.0.0/Ikemen_GO-v1.0.0-macos.zip",
+      "sha256": "2b0a8ff44c23b764340d7e428ddbf3a86c4d157c16ee78fe7a960117464bfc12"
+    }
+  }
+}

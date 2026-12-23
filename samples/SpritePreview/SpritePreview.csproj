@@ -1,0 +1,7 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="fixture/preview.ini;fixture/chars/prism/prism.def;fixture/chars/prism/prism.air;fixture/chars/prism/prism.sff" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/Ikemen.Godot/Ikemen.Godot.csproj" /></ItemGroup>
+</Project>

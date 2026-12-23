@@ -1,0 +1,4 @@
+[Statedef -3]
+if TeamSide = 2 && RoundState = 2 && !IsHelper && GameTime = 11 {
+    PrintToConsole { text: "[throw-owner] returned %d %d %d %d %d"; params: StateNo, AnimPlayerNo, SpritePlayerNo, InCustomAnim, Ctrl }
+}

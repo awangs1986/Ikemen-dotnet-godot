@@ -1,0 +1,69 @@
+[Data]
+life = 1000
+power = 3000
+attack = 100
+defence = 100
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 12
+ground.front = 12
+air.back = 12
+air.front = 12
+height = 24
+
+[Velocity]
+walk.fwd = 2.75
+walk.back = -2
+
+[Movement]
+yaccel = .44
+stand.friction = .85
+crouch.friction = .82
+
+[Statedef 0]
+type = S
+movetype = I
+physics = N
+anim = 0
+ctrl = 1
+velset = 0,0
+
+[Statedef 20]
+type = S
+movetype = I
+physics = N
+anim = 20
+ctrl = 1
+
+[State 20, advance]
+type = VelSet
+trigger1 = Command = "holdfwd"
+x = const(velocity.walk.fwd.x)
+
+[State 20, retreat]
+type = VelSet
+trigger1 = Command = "holdback"
+x = const(velocity.walk.back.x)
+
+[Statedef 10]
+type = C
+movetype = I
+physics = C
+anim = 11
+ctrl = 1
+velset = 0,0
+
+[Statedef 12]
+type = S
+movetype = I
+physics = S
+anim = 12
+ctrl = 1
+velset = 0,0
+
+[State 12, stand]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0

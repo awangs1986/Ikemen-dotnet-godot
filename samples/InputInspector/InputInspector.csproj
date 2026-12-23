@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/SpriteDuel/*.cs" Link="Presentation/%(Filename)%(Extension)" />
+    <ProjectReference Include="../../src/Ikemen.Godot/Ikemen.Godot.csproj" />
+  </ItemGroup>
+</Project>

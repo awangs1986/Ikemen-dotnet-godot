@@ -1,0 +1,137 @@
+package main
+
+// The actual hit and guard at tick 9 are independently required in each
+// candidate run. These are fixed inputs to the clock slice, not a Go port
+// of the combat resolver. Actor slots run in order; E45 reads at the other
+// slot's script boundary, not from the end-of-frame draw.
+type clockActor struct {
+	hitPauseTime                 int32
+	pauseBool, received, guarded bool
+	hitdef                       struct{ pausetime, guard_pausetime [2]int32 }
+}
+
+func (c *Char) csf(flag int) bool {
+	if flag != CSF_gethit {
+		panic("unsampled Char flag")
+	}
+	return c.received
+}
+func (c *Char) inGuardState() bool { return c.guarded }
+
+// __STOP_FUNCTIONS__
+
+func stepActor(c *Char) {
+	// __START_ACTION__
+	// __FINISH_ACTION__
+}
+func strike(c *Char, guarded bool) {
+	c.hitdef.pausetime = [2]int32{3, 5}
+	c.hitdef.guard_pausetime = [2]int32{2, 3}
+	// __FIX__
+	if guarded {
+		// __GUARD__
+	} else {
+		// __HIT__
+	}
+}
+func endActor(c *Char) {
+	if c.received {
+		// __GETHIT__
+	}
+	if !c.pause() && c.hitPauseTime > 0 {
+		// __DECREMENT__
+	}
+}
+
+type stopFrame struct {
+	Tick  int
+	Clock [2]int32
+	Read  []int32
+	Draw  []Submission
+}
+
+func create(c *Char, slot int, id, priority int32, y float32, ignore, remove bool) {
+	e := &Explod{id: id, playerno: slot, ownerId: c.id, facing: 1, relativef: 1, vfacing: 1,
+		localscl: 1, localcoord: 320, space: Space_stage, postype: PT_P1, anim: idle(), palfx: &PalFX{},
+		velocity: [3]float32{1, 0, 0}, friction: [3]float32{1, 1, 1}, scale: [2]float32{1, 1}, removetime: 40,
+		sprpriority: priority, ignorehitpause: ignore, removeongethit: remove}
+	e.setAllPosX(0)
+	e.setAllPosY(y)
+	e.setAllPosZ(0)
+	sys.explods[slot] = append(sys.explods[slot], e)
+}
+
+func stop(mode string, attacker int) []stopFrame {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -160, 160, 1
+	sys.gameWidth = 320
+	for k := 0; k < 2; k++ {
+		c := &Char{}
+		c.playerNo = k
+		c.id = int32(k + 56)
+		c.localscl = 1
+		sys.chars[k] = []*Char{c}
+		create(c, k, 71, 2, -39, false, false)
+		create(c, k, 72, 3, -37, true, false)
+		create(c, k, 71, 4, -35, false, false)
+		create(c, k, 73, 5, -33, true, true)
+	}
+	a, b := sys.chars[attacker][0], sys.chars[1-attacker][0]
+	output := []stopFrame{}
+	for tick := 6; tick <= 24; tick++ {
+		row := stopFrame{Tick: tick}
+		for k := 0; k < 2; k++ {
+			c := sys.chars[k][0]
+			c.received = false
+			c.guarded = false
+			if tick == 7 && c == a {
+				modify(c, c, 71, 1, 9, false, 0, 0)
+				c.removeExplod(71, 1)
+				if len(c.getMultipleExplods(71, -1, false)) != 1 || c.getSingleExplod(71, 0, false).sprpriority != 2 ||
+					len(c.getMultipleExplods(71, 1, false)) != 0 {
+					panic("order")
+				}
+				create(c, k, 71, 11, -31, false, false)
+			}
+			if tick >= 7 && c == b {
+				row.Read = []int32{int32(tick), int32(len(b.getMultipleExplods(71, -1, false))),
+					int32(len(b.getMultipleExplods(73, -1, false))), b.getSingleExplod(71, 0, false).time,
+					int32(len(a.getMultipleExplods(71, -1, false))), a.getSingleExplod(71, 0, false).time,
+					a.getSingleExplod(72, 0, false).time, a.getSingleExplod(71, 1, false).time,
+					a.getSingleExplod(71, 1, false).sprpriority, a.hitPauseTime}
+			}
+			stepActor(c)
+		}
+		if tick == 9 && mode != "miss" {
+			b.received, b.guarded = true, mode == "guard"
+			strike(a, b.guarded)
+		}
+		for k := 0; k < 2; k++ {
+			c := sys.chars[k][0]
+			endActor(c)
+			row.Clock[k] = c.hitPauseTime
+			for i, e := range sys.explods[k] {
+				age := e.time
+				e.update()
+				if e.id == IErr {
+					continue
+				}
+				e.cueDraw()
+				row.Draw = append(row.Draw, submissions(false, k, i, e.id, age))
+			}
+			sys.explodPrune(k)
+		}
+		output = append(output, row)
+	}
+	return output
+}
+func main() {
+	rows := map[string][]stopFrame{}
+	for _, mode := range []string{"hit", "guard", "miss"} {
+		rows[mode+"-1"] = stop(mode, 0)
+		rows[mode+"-2"] = stop(mode, 1)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(rows); err != nil {
+		panic(err)
+	}
+}

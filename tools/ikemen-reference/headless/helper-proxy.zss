@@ -1,0 +1,25 @@
+# P1 has no AIR attack box. Its grandchild supplies the only box that can reach P2.
+[Statedef -3]
+if RoundState = 2 && !IsHelper && TeamSide = 1 && var(55) = 0 {
+    var(55) := 1;
+    Helper { id: 91; stateno: 391; clsnproxy: 1 }
+    ChangeState { value: 390 }
+}
+
+[Statedef 390; type: S; movetype: A; physics: N; anim: 0;]
+if Time = 0 {
+    HitDef { attr: S, NA; damage: 17,0; hitflag: MAF; hitonce: 1; pausetime: 0,0;
+        p2clsncheck: clsn2; p2clsnrequire: clsn2; ground.hittime: 8; ground.velocity: 0,0; sparkno: -1; hitsound: -1 }
+}
+
+[Statedef 391; type: S; movetype: I; physics: N; anim: 0;]
+if Time = 0 {
+    Helper { id: 92; stateno: 392; clsnproxy: 1; ownclsnscale: 1; size.xscale: 2; postype: p2 }
+}
+
+[Statedef 392; type: S; movetype: A; physics: N; anim: 0;]
+OverrideClsn { group: clsn1; index: 0; rect: -2,-10,2,-5 }
+if Time = 0 {
+    HitDef { attr: S, NA; damage: 99,0; hitflag: MAF; hitonce: 1; pausetime: 0,0;
+        ground.hittime: 8; ground.velocity: 0,0; sparkno: -1; hitsound: -1 }
+}

@@ -1,0 +1,250 @@
+package main
+
+// Additional CPU apparatus for exact, fixed-source Explod/Projectile code.
+// The Python assembler prepends the shared non-rendering type adapters.
+// Functions for unsupported branches fail closed.
+type TransType = int32
+type Space int
+type PosType int
+type PalFXDef struct{}
+type paletteStub struct{ remap []int32 }
+
+func (*PalFX) step() { panic("PalFX outside sample") }
+
+type imageStub struct {
+	time, length, timegap, framegap, add, postbright, mul, trans, alpha, restgap, timecount, priority int32
+	ignorehitpause                                                                                    bool
+	palfx                                                                                             [1]PalFX
+}
+type drawStub struct {
+	syncId, syncLayer int32
+	under, screen     bool
+}
+type worldStub struct {
+	explods   [2][]*Explod
+	gameWidth int32
+}
+type actorStub struct {
+	playerNo, helperIndex             int
+	ownProjectile                     bool
+	id, acttmp, sprPriority           int32
+	enableSyncId                      bool
+	interPos, anglerot                [3]float32
+	angleDrawScale                    [2]float32
+	window                            [4]float32
+	size                              struct{ xscale, yscale float32 }
+	projection                        Projection
+	localscl, xshear, fLength, facing float32
+	trans                             int32
+	alpha                             [2]int32
+	customShader                      CustomShader
+	aimg                              *AfterImage
+}
+
+const (
+	Space_stage = iota
+	Space_screen
+	PT_P1
+	PT_P2
+	PT_Left
+	PT_Right
+	CSF_gethit
+	CSF_angledraw
+)
+
+type versions struct{ mugenver, ikemenver [2]int32 }
+
+func (c *Char) gi() versions       { return versions{[2]int32{1, 0}, [2]int32{1, 0}} }
+func (c *Char) stWgi() versions    { return c.gi() }
+func (c *Char) offsetX() float32   { return 0 }
+func (c *Char) offsetY() float32   { return 0 }
+func (c *Char) csf(int) bool       { panic("unexpected flags") }
+func (c *Char) inGuardState() bool { panic("unexpected guard") }
+func (c *Char) getPalfx() *PalFX   { panic("unexpected synchronization") }
+func (*System) playerID(id int32) *Char {
+	for _, group := range sys.chars {
+		if len(group) > 0 && group[0].id == id {
+			return group[0]
+		}
+	}
+	return nil
+}
+func (*System) shouldHideWithBars() bool { return false }
+func (*Animation) isCommonFX() bool      { return false }
+func (*Explod) setAnimElem()             { panic("unexpected freeze") }
+func (*Explod) Interpolate(*[2]float32, *[2]int32, *[3]float32, *float32, *float32) {
+	panic("no interpolation")
+}
+func newAfterImage() *AfterImage { panic("unexpected afterimage") }
+func Abs(x float32) float32 {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
+
+// The integer values are constants authored in modify.zss. Retain real
+// selector logic, loop and field assignments, not expression evaluation.
+type value int32
+
+func (v value) evalI(*Char) int32 { return int32(v) }
+
+const (
+	projectile_projsprpriority = iota
+	projectile_pausemovetime
+	projectile_supermovetime
+	explod_sprpriority
+	explod_pausemovetime
+	explod_supermovetime
+)
+
+func modify(c, crun *Char, id int32, idx int, priority int32, applyTime bool, ordinary, super int32) {
+	projs := crun.getMultipleProjs(id, idx, false)
+	expls := crun.getMultipleExplods(id, idx, false)
+	eachProj := func(f func(*Projectile)) {
+		for _, p := range projs {
+			f(p)
+		}
+	}
+	eachExpl := func(f func(*Explod)) {
+		for _, e := range expls {
+			f(e)
+		}
+	}
+	apply := func(paramID int, v int32) {
+		exp := []value{value(v)}
+		switch paramID {
+		// __MODIFICATION__
+		default:
+			panic(paramID)
+		}
+	}
+	if len(projs) > 0 {
+		apply(projectile_projsprpriority, priority)
+		if applyTime {
+			apply(projectile_pausemovetime, ordinary)
+			apply(projectile_supermovetime, super)
+		}
+	}
+	if len(expls) > 0 {
+		apply(explod_sprpriority, priority)
+		if applyTime {
+			apply(explod_pausemovetime, ordinary)
+			apply(explod_supermovetime, super)
+		}
+	}
+}
+func idle() *Animation {
+	a := &Animation{totaltime: 23, looptime: 10, loopstart: 2, newframe: true, start_scale: [2]float32{1, 1}}
+	for i, t := range []int32{6, 7, 10} {
+		a.frames = append(a.frames, AnimFrame{Number: int32(i), Time: t, Xscale: 1, Yscale: 1})
+	}
+	return a
+}
+func populate() {
+	for slot := 0; slot < 2; slot++ {
+		c := &Char{}
+		c.playerNo = slot
+		c.id = int32(slot + 56)
+		c.localscl = 1
+		sys.chars[slot] = []*Char{c}
+		side := float32(1 - 2*slot)
+		for i, id := range []int32{71, 72, 71} {
+			x := float32(-52+4*i) * side
+			p := &Projectile{id: id, playerno: slot, ownerId: c.id, facing: side, removefacing: side, localscl: 1, localcoord: 320,
+				anim: idle(), velocity: [3]float32{1, 0, 0}, velmul: [3]float32{1, 1, 1}, scale: [2]float32{1, 1},
+				hits: 3, totalhits: 3, removetime: 37, sprpriority: int32(i + 2), heightbound: [2]int32{-240, 0}}
+			p.setAllPos([3]float32{x, -60, 0})
+			sys.projs[slot] = append(sys.projs[slot], p)
+			e := &Explod{id: id, playerno: slot, ownerId: c.id, facing: side, relativef: 1, vfacing: 1, localscl: 1, localcoord: 320,
+				space: Space_stage, postype: PT_P1, anim: idle(), palfx: &PalFX{}, velocity: [3]float32{1, 0, 0}, friction: [3]float32{1, 1, 1},
+				scale: [2]float32{1, 1}, removetime: 37, sprpriority: int32(i + 2)}
+			e.setAllPosX(x)
+			e.setAllPosY(-45)
+			e.setAllPosZ(0)
+			sys.explods[slot] = append(sys.explods[slot], e)
+		}
+	}
+}
+
+type Reading struct {
+	P, E [][]int32
+	Draw []Submission
+}
+type Submission struct {
+	P                          bool
+	Slot, Instance             int
+	Id, Age, Priority, Element int32
+	At                         [2]float32
+}
+
+func submissions(p bool, slot, i int, id, age int32) Submission {
+	if len(sys.spriteList) != 1 {
+		panic("unexpected submission count")
+	}
+	s := sys.spriteList[0]
+	sys.spriteList = nil
+	return Submission{p, slot + 1, i, id, age, s.priority, s.anim.drawidx, s.pos}
+}
+func run(name string) []Reading {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -160, 160, 1
+	sys.gameWidth = 320
+	populate()
+	result := []Reading{}
+	for t := 6; t <= 20; t++ {
+		sys.pausetime, sys.supertime = 0, 0
+		if t >= 8 && t <= 12 {
+			if name == "pause" {
+				sys.pausetime = int32(13 - t)
+			}
+			if name == "superpause" {
+				sys.supertime = int32(13 - t)
+			}
+		}
+		if t == 7 {
+			c := sys.chars[0][0]
+			modify(c, c, 71, 1, 17, true, 2, 1)
+			modify(c, c, 72, -1, 23, true, -1, -1)
+			modify(c, sys.chars[1][0], 71, 0, 31, false, 0, 0)
+			modify(c, c, 71, 2, 101, false, 0, 0)
+		}
+		row := Reading{}
+		for _, chars := range sys.chars {
+			c := chars[0]
+			for _, q := range [][2]int32{{71, 0}, {72, 0}, {71, 1}} {
+				p := c.getSingleProj(q[0], int(q[1]), false)
+				e := c.getSingleExplod(q[0], int(q[1]), false)
+				row.P = append(row.P, []int32{p.sprpriority, p.time, p.pausemovetime, p.supermovetime})
+				row.E = append(row.E, []int32{e.sprpriority, e.time, e.pausemovetime})
+			}
+		}
+		for slot, group := range sys.projs {
+			for i, p := range group {
+				p.update()
+				p.tick()
+				p.cueDraw()
+				row.Draw = append(row.Draw, submissions(true, slot, i, p.id, p.time))
+			}
+		}
+		for slot, group := range sys.explods {
+			for i, e := range group {
+				age := e.time
+				e.update()
+				e.cueDraw()
+				row.Draw = append(row.Draw, submissions(false, slot, i, e.id, age))
+			}
+		}
+		result = append(result, row)
+	}
+	return result
+}
+func main() {
+	output := map[string][]Reading{}
+	for _, key := range []string{"free", "pause", "superpause"} {
+		output[key] = run(key)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(output); err != nil {
+		panic(err)
+	}
+}

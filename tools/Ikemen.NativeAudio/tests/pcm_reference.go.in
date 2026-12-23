@@ -1,0 +1,65 @@
+// Method harness for the pinned original. The runner supplies the actual
+// SwapSeeker and StreamLooper implementations from the verified sound.go.
+package main
+
+import (
+    "bytes"
+    "encoding/binary"
+    "encoding/json"
+    "fmt"
+    "os"
+    "sync"
+    "github.com/gopxl/beep/v2"
+    "github.com/gopxl/beep/v2/flac"
+)
+
+func Min(a, b int) int { return min(a, b) }
+
+// INSERT_PINNED_METHODS
+
+type Track struct {
+    File string
+    Repeats, Length, Rate, Channels int
+    Opening, After []int
+    SeekError, ReadError, Buffer string
+    Frames int
+    OK bool
+}
+
+func main() {
+    var tracks []Track
+    for _, f := range []string{"tone.flac","unknown.flac","stereo.flac","stereo-unknown.flac"} {
+        for _, repeats := range []int{0,3,-1} {
+            raw, err := os.ReadFile("project/fixtures/"+f)
+            if err != nil { panic(err) }
+            d, format, err := flac.Decode(bytes.NewReader(raw))
+            if err != nil { panic(err) }
+            // Do not call an unbounded looper on an empty interval.
+            if d.Len() == 0 && repeats < 0 { d.Close(); continue }
+            row := Track{File:f, Repeats:repeats, Length:d.Len(), Rate:int(format.SampleRate), Channels:format.NumChannels}
+            sw := newSwapSeeker(d)
+            l := newStreamLooper(sw,repeats,77,min(800,sw.Len())).(*StreamLooper)
+            if repeats != 0 {
+                if err = sw.Seek(199); err != nil { row.SeekError = err.Error() }
+            }
+            row.Opening = []int{l.Len(),l.Position(),l.loopstart,l.loopend,l.loopcount}
+            data := make([][2]float64,28000)
+            row.Frames,row.OK = l.Stream(data)
+            row.After = []int{l.Len(),l.Position(),l.loopstart,l.loopend,l.loopcount}
+            if l.err != nil { row.ReadError = l.err.Error() }
+            row.Buffer = fmt.Sprintf("%s.%d.f32",f,repeats)
+            out,err := os.OpenFile("evidence/"+row.Buffer,os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600)
+            if err != nil { panic(err) }
+            samples := make([][2]float32,row.Frames)
+            for i, s := range data[:row.Frames] { samples[i] = [2]float32{float32(s[0]),float32(s[1])} }
+            if err = binary.Write(out,binary.LittleEndian,samples); err != nil { panic(err) }
+            if err = out.Close(); err != nil { panic(err) }
+            d.Close()
+            tracks = append(tracks,row)
+        }
+    }
+    out,err := os.OpenFile("evidence/original.json",os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600)
+    if err != nil { panic(err) }
+    if err = json.NewEncoder(out).Encode(tracks); err != nil { panic(err) }
+    if err = out.Close(); err != nil { panic(err) }
+}

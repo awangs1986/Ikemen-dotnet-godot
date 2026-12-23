@@ -1,0 +1,37 @@
+; Authored for the AIR timing and collision fixture. Coordinates are character-local.
+[Begin Action 701]
+Clsn2Default: 2
+Clsn2[0] = 12,0,-7,-25
+Clsn2[9] = -3,-31,4,-21
+0,10,2,3,2
+LoopStart
+Clsn1: 1
+Clsn1[2] = 21,-8,6,-17
+Clsn2: 0
+0,11,5,-2,3,HV
+0,12,0,0,1
+Clsn2Default: 1
+Clsn2[0] = -6,-14,5,0
+0,13,1,0,2,H
+
+[Begin Action 702]
+Clsn2Default: 1
+Clsn2[0] = -4,-14,4,0
+0,14,0,0,0
+0,15,0,0,2
+Clsn1: 1
+Clsn1[0] = 1,2,3,4
+0,16,0,0,0
+0,17,0,0,-1
+
+[Begin Action 703]
+0,18,0,0,0
+0,19,0,0,1
+LoopStart
+0,20,0,0,0
+0,21,0,0,2
+LoopStart
+
+[Begin Action 704]
+0,22,0,0,0
+0,23,0,0,0

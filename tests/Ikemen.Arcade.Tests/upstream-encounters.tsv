@@ -1,0 +1,12 @@
+# Ikemen GO 81c6da71d689625e20db79586815b695da00dd6d Random, start.f_makeRoster and start.f_setStage.
+# Independent synthetic content, isolated RNG (finite seed 783, repeat seed 17).
+finite	1	chars/dune/dune.def	stages/loft.def
+finite	2	chars/north/north.def	stages/lab.def
+finite	3	chars/bank/bank.def	stages/dam.def
+finite	4	chars/harbor/harbor.def	stages/mill.def
+repeat	1	chars/north/north.def	stages/hall.def
+repeat	2	chars/dune/dune.def	stages/loft.def
+repeat	3	chars/dune/dune.def	stages/hall.def
+repeat	4	chars/north/north.def	stages/loft.def
+repeat	5	chars/dune/dune.def	stages/hall.def
+repeat	6	chars/north/north.def	stages/loft.def

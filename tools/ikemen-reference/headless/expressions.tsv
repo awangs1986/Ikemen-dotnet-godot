@@ -1,0 +1,942 @@
+ID	expression	type	value	control	control result	locations
+0	Const(data.life)	int32	60	-	-	CnsExpression.cs:809:57
+1	Const(data.power)	int32	3000	-	-	CnsExpression.cs:823:58
+2	Const(data.dizzypoints)	int32	60	-	-	CnsExpression.cs:824:64
+3	Const(data.guardpoints)	int32	60	-	-	CnsExpression.cs:825:64
+4	Const(data.attack)	int32	100	-	-	CnsExpression.cs:821:59
+5	Const(data.defence)	int32	100	-	-	CnsExpression.cs:822:60
+6	Const(data.fall.defence_up)	int32	50	-	-	CnsExpression.cs:810:68
+7	Const(data.fall.defence_mul)	float32	0.6666667	-	-	CnsExpression.cs:811:69
+8	Const(data.liedown.time)	int32	12	-	-	CnsExpression.cs:819:65
+9	Const(data.airjuggle)	int32	15	-	-	CnsExpression.cs:818:62
+10	Const(data.sparkno)	int32	2	-	-	CnsExpression.cs:812:60
+11	Const(data.guard.sparkno)	int32	40	-	-	CnsExpression.cs:813:66
+12	Const(data.hitsound.channel)	int32	-1	-	-	CnsExpression.cs:826:69
+13	Const(data.guardsound.channel)	int32	-1	-	-	CnsExpression.cs:827:71
+14	Const(data.ko.echo)	int32	0	-	-	CnsExpression.cs:814:60
+15	Const(data.volume)	int32	256	-	-	CnsExpression.cs:815:59
+16	Const(data.intpersistindex)	int32	2147483647	-	-	CnsExpression.cs:816:68
+17	Const(data.floatpersistindex)	int32	2147483647	-	-	CnsExpression.cs:817:70
+18	Const(size.xscale)	float32	1	-	-	CnsExpression.Redirection.cs:331:53
+19	Const(size.yscale)	float32	1	-	-	CnsExpression.Redirection.cs:332:53
+20	Const(size.ground.back)	float32	12	-	-	CnsExpression.Redirection.cs:341:43;CnsExpression.Redirection.cs:372:13
+21	Const(size.ground.front)	float32	12	-	-	CnsExpression.Redirection.cs:342:44;CnsExpression.Redirection.cs:372:13
+22	Const(size.air.back)	float32	12	-	-	CnsExpression.Redirection.cs:343:40;CnsExpression.Redirection.cs:372:13
+23	Const(size.air.front)	float32	12	-	-	CnsExpression.Redirection.cs:344:41;CnsExpression.Redirection.cs:372:13
+24	Const(size.height)	float32	24	-	-	CnsExpression.Redirection.cs:350:38;CnsExpression.Redirection.cs:372:13
+25	Const(size.attack.dist)	float32	160	-	-	CnsExpression.Redirection.cs:355:77;CnsExpression.Redirection.cs:372:13
+26	Const(size.attack.dist.width.front)	float32	160	-	-	CnsExpression.Redirection.cs:355:77;CnsExpression.Redirection.cs:372:13
+27	Const(size.attack.dist.width.back)	float32	0	-	-	CnsExpression.Redirection.cs:356:54;CnsExpression.Redirection.cs:372:13
+28	Const(size.attack.dist.height.top)	float32	1000	-	-	CnsExpression.Redirection.cs:357:54;CnsExpression.Redirection.cs:372:13
+29	Const(size.attack.dist.height.bottom)	float32	1000	-	-	CnsExpression.Redirection.cs:358:57;CnsExpression.Redirection.cs:372:13
+30	Const(size.attack.dist.depth.top)	float32	4	-	-	CnsExpression.Redirection.cs:359:53;CnsExpression.Redirection.cs:372:13
+31	Const(size.attack.dist.depth.bottom)	float32	4	-	-	CnsExpression.Redirection.cs:360:56;CnsExpression.Redirection.cs:372:13
+32	Const(size.attack.depth.top)	float32	4	-	-	CnsExpression.Redirection.cs:367:48;CnsExpression.Redirection.cs:372:13
+33	Const(size.attack.depth.bottom)	float32	4	-	-	CnsExpression.Redirection.cs:368:51;CnsExpression.Redirection.cs:372:13
+34	Const(size.proj.attack.dist)	float32	90	-	-	CnsExpression.Redirection.cs:361:87;CnsExpression.Redirection.cs:372:13
+35	Const(size.proj.attack.dist.width.front)	float32	90	-	-	CnsExpression.Redirection.cs:361:87;CnsExpression.Redirection.cs:372:13
+36	Const(size.proj.attack.dist.width.back)	float32	0	-	-	CnsExpression.Redirection.cs:362:59;CnsExpression.Redirection.cs:372:13
+37	Const(size.proj.attack.dist.height.top)	float32	1000	-	-	CnsExpression.Redirection.cs:363:59;CnsExpression.Redirection.cs:372:13
+38	Const(size.proj.attack.dist.height.bottom)	float32	1000	-	-	CnsExpression.Redirection.cs:364:62;CnsExpression.Redirection.cs:372:13
+39	Const(size.proj.attack.dist.depth.top)	float32	10	-	-	CnsExpression.Redirection.cs:365:58;CnsExpression.Redirection.cs:372:13
+40	Const(size.proj.attack.dist.depth.bottom)	float32	10	-	-	CnsExpression.Redirection.cs:366:61;CnsExpression.Redirection.cs:372:13
+41	Const(size.proj.doscale)	int32	0	-	-	CnsExpression.Redirection.cs:333:59
+42	Const(size.head.pos.x)	float32	-5	-	-	CnsExpression.Redirection.cs:351:42;CnsExpression.Redirection.cs:372:13
+43	Const(size.head.pos.y)	float32	-90	-	-	CnsExpression.Redirection.cs:352:42;CnsExpression.Redirection.cs:372:13
+44	Const(size.mid.pos.x)	float32	-5	-	-	CnsExpression.Redirection.cs:353:41;CnsExpression.Redirection.cs:372:13
+45	Const(size.mid.pos.y)	float32	-60	-	-	CnsExpression.Redirection.cs:354:41;CnsExpression.Redirection.cs:372:13
+46	Const(size.shadowoffset)	float32	0	-	-	CnsExpression.Redirection.cs:345:44;CnsExpression.Redirection.cs:372:13
+47	Const(size.draw.offset.x)	float32	0	-	-	CnsExpression.Redirection.cs:346:45;CnsExpression.Redirection.cs:372:13
+48	Const(size.draw.offset.y)	float32	0	-	-	CnsExpression.Redirection.cs:347:45;CnsExpression.Redirection.cs:372:13
+49	Const(size.depth.top)	float32	3	-	-	CnsExpression.Redirection.cs:348:41;CnsExpression.Redirection.cs:372:13
+50	Const(size.depth.bottom)	float32	3	-	-	CnsExpression.Redirection.cs:349:44;CnsExpression.Redirection.cs:372:13
+51	Const(size.weight)	int32	100	-	-	CnsExpression.Redirection.cs:334:53
+52	Const(size.pushfactor)	float32	1	-	-	CnsExpression.Redirection.cs:335:57
+53	Const(velocity.air.gethit.airrecover.add.x)	float32	0	-	-	CnsExpression.cs:829:71
+54	Const(velocity.air.gethit.airrecover.add.y)	float32	-4.5	-	-	CnsExpression.cs:829:71
+55	Const(velocity.air.gethit.airrecover.back)	float32	-1	-	-	CnsExpression.cs:829:71
+56	Const(velocity.air.gethit.airrecover.down)	float32	1.5	-	-	CnsExpression.cs:829:71
+57	Const(velocity.air.gethit.airrecover.fwd)	float32	0	-	-	CnsExpression.cs:829:71
+58	Const(velocity.air.gethit.airrecover.mul.x)	float32	0.5	-	-	CnsExpression.cs:833:39
+59	Const(velocity.air.gethit.airrecover.mul.y)	float32	0.2	-	-	CnsExpression.cs:833:39
+60	Const(velocity.air.gethit.airrecover.up)	float32	-2	-	-	CnsExpression.cs:829:71
+61	Const(velocity.air.gethit.groundrecover.x)	float32	-0.15	-	-	CnsExpression.cs:829:71
+62	Const(velocity.air.gethit.groundrecover.y)	float32	-3.5	-	-	CnsExpression.cs:829:71
+63	Const(velocity.air.gethit.ko.add.x)	float32	-2.5	-	-	CnsExpression.cs:833:39
+64	Const(velocity.air.gethit.ko.add.y)	float32	-2	-	-	CnsExpression.cs:833:39
+65	Const(velocity.air.gethit.ko.ymin)	float32	-3	-	-	CnsExpression.cs:833:39
+66	Const(velocity.airjump.back.x)	float32	0	-	-	CnsExpression.cs:833:39
+67	Const(velocity.airjump.down.x)	float32	0	-	-	CnsExpression.cs:833:39
+68	Const(velocity.airjump.down.y)	float32	0	-	-	CnsExpression.cs:833:39
+69	Const(velocity.airjump.down.z)	float32	0	-	-	CnsExpression.cs:833:39
+70	Const(velocity.airjump.fwd.x)	float32	0	-	-	CnsExpression.cs:833:39
+71	Const(velocity.airjump.neu.x)	float32	0	-	-	CnsExpression.cs:833:39
+72	Const(velocity.airjump.up.x)	float32	0	-	-	CnsExpression.cs:833:39
+73	Const(velocity.airjump.up.y)	float32	0	-	-	CnsExpression.cs:833:39
+74	Const(velocity.airjump.up.z)	float32	0	-	-	CnsExpression.cs:833:39
+75	Const(velocity.airjump.y)	float32	0	-	-	CnsExpression.cs:833:39
+76	Const(velocity.ground.gethit.ko.add.x)	float32	-2.5	-	-	CnsExpression.cs:833:39
+77	Const(velocity.ground.gethit.ko.add.y)	float32	-2	-	-	CnsExpression.cs:833:39
+78	Const(velocity.ground.gethit.ko.xmul)	float32	0.66	-	-	CnsExpression.cs:833:39
+79	Const(velocity.ground.gethit.ko.ymin)	float32	-6	-	-	CnsExpression.cs:833:39
+80	Const(velocity.jump.back.x)	float32	0	-	-	CnsExpression.cs:833:39
+81	Const(velocity.jump.down.x)	float32	0	-	-	CnsExpression.cs:833:39
+82	Const(velocity.jump.down.y)	float32	0	-	-	CnsExpression.cs:833:39
+83	Const(velocity.jump.down.z)	float32	0	-	-	CnsExpression.cs:833:39
+84	Const(velocity.jump.fwd.x)	float32	0	-	-	CnsExpression.cs:833:39
+85	Const(velocity.jump.neu.x)	float32	0	-	-	CnsExpression.cs:833:39
+86	Const(velocity.jump.up.x)	float32	0	-	-	CnsExpression.cs:833:39
+87	Const(velocity.jump.up.y)	float32	0	-	-	CnsExpression.cs:833:39
+88	Const(velocity.jump.up.z)	float32	0	-	-	CnsExpression.cs:833:39
+89	Const(velocity.jump.y)	float32	0	-	-	CnsExpression.cs:833:39
+90	Const(velocity.run.back.x)	float32	0	-	-	CnsExpression.cs:833:39
+91	Const(velocity.run.back.y)	float32	0	-	-	CnsExpression.cs:833:39
+92	Const(velocity.run.down.x)	float32	0	-	-	CnsExpression.cs:833:39
+93	Const(velocity.run.down.y)	float32	0	-	-	CnsExpression.cs:833:39
+94	Const(velocity.run.down.z)	float32	0	-	-	CnsExpression.cs:833:39
+95	Const(velocity.run.fwd.x)	float32	0	-	-	CnsExpression.cs:833:39
+96	Const(velocity.run.fwd.y)	float32	0	-	-	CnsExpression.cs:833:39
+97	Const(velocity.run.up.x)	float32	0	-	-	CnsExpression.cs:833:39
+98	Const(velocity.run.up.y)	float32	0	-	-	CnsExpression.cs:833:39
+99	Const(velocity.run.up.z)	float32	0	-	-	CnsExpression.cs:833:39
+100	Const(velocity.runjump.back.x)	float32	0	-	-	CnsExpression.cs:833:39
+101	Const(velocity.runjump.back.y)	float32	0	-	-	CnsExpression.cs:833:39
+102	Const(velocity.runjump.down.x)	float32	0	-	-	CnsExpression.cs:833:39
+103	Const(velocity.runjump.down.y)	float32	0	-	-	CnsExpression.cs:833:39
+104	Const(velocity.runjump.down.z)	float32	0	-	-	CnsExpression.cs:833:39
+105	Const(velocity.runjump.fwd.x)	float32	0	-	-	CnsExpression.cs:833:39
+106	Const(velocity.runjump.up.x)	float32	0	-	-	CnsExpression.cs:833:39
+107	Const(velocity.runjump.up.y)	float32	0	-	-	CnsExpression.cs:833:39
+108	Const(velocity.runjump.up.z)	float32	0	-	-	CnsExpression.cs:833:39
+109	Const(velocity.runjump.y)	float32	0	-	-	CnsExpression.cs:833:39
+110	Const(velocity.walk.back.x)	float32	-2	-	-	CnsExpression.cs:833:39
+111	Const(velocity.walk.down.x)	float32	0	-	-	CnsExpression.cs:833:39
+112	Const(velocity.walk.down.y)	float32	0	-	-	CnsExpression.cs:833:39
+113	Const(velocity.walk.down.z)	float32	0	-	-	CnsExpression.cs:833:39
+114	Const(velocity.walk.fwd.x)	float32	2.75	-	-	CnsExpression.cs:833:39
+115	Const(velocity.walk.up.x)	float32	0	-	-	CnsExpression.cs:833:39
+116	Const(velocity.walk.up.y)	float32	0	-	-	CnsExpression.cs:833:39
+117	Const(velocity.walk.up.z)	float32	0	-	-	CnsExpression.cs:833:39
+118	Const(movement.airjump.num)	int32	0	-	-	CnsExpression.cs:820:68
+119	Const(movement.airjump.height)	float32	0	-	-	CnsExpression.cs:833:39
+120	Const(movement.yaccel)	float32	0.44	-	-	CnsExpression.cs:833:39
+121	Const(movement.stand.friction)	float32	0.85	-	-	CnsExpression.cs:833:39
+122	Const(movement.crouch.friction)	float32	0.82	-	-	CnsExpression.cs:833:39
+123	Const(movement.stand.friction.threshold)	float32	2	-	-	CnsExpression.cs:833:39
+124	Const(movement.crouch.friction.threshold)	float32	0	-	-	CnsExpression.cs:833:39
+125	Const(movement.air.gethit.groundlevel)	float32	25	-	-	CnsExpression.cs:829:71
+126	Const(movement.air.gethit.groundrecover.ground.threshold)	float32	-20	-	-	CnsExpression.cs:829:71
+127	Const(movement.air.gethit.groundrecover.groundlevel)	float32	10	-	-	CnsExpression.cs:829:71
+128	Const(movement.air.gethit.airrecover.threshold)	float32	-1	-	-	CnsExpression.cs:829:71
+129	Const(movement.air.gethit.airrecover.yaccel)	float32	0.35	-	-	CnsExpression.cs:829:71
+130	Const(movement.air.gethit.trip.groundlevel)	float32	0	-	-	CnsExpression.cs:829:71
+131	Const(movement.down.bounce.offset.x)	float32	0	-	-	CnsExpression.cs:829:71
+132	Const(movement.down.bounce.offset.y)	float32	20	-	-	CnsExpression.cs:829:71
+133	Const(movement.down.bounce.yaccel)	float32	0.4	-	-	CnsExpression.cs:829:71
+134	Const(movement.down.bounce.groundlevel)	float32	12	-	-	CnsExpression.cs:829:71
+135	Const(movement.down.gethit.offset.x)	float32	0	-	-	CnsExpression.cs:833:39
+136	Const(movement.down.gethit.offset.y)	float32	15	-	-	CnsExpression.cs:833:39
+137	Const(movement.down.friction.threshold)	float32	0.05	-	-	CnsExpression.cs:833:39
+138	"StageVar(info.author) = ""team a"""	int32	0	-	-	CnsExpression.Stage.cs:17:90;CnsExpression.Teams.cs:62:35
+139	"StageVar(info.displayname) = ""visible stage"""	int32	0	-	-	CnsExpression.Stage.cs:16:96;CnsExpression.Teams.cs:62:35
+140	StageVar(info.ikemenversion.major)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:33:57
+141	StageVar(info.ikemenversion.minor)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:34:57
+142	StageVar(info.ikemenversion.patch)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:35:57
+143	StageVar(info.mugenversion.major)	int32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:36:56
+144	StageVar(info.mugenversion.minor)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:37:56
+145	"StageVar(info.name) = ""stage one"""	int32	0	-	-	CnsExpression.Stage.cs:15:81;CnsExpression.Teams.cs:62:35
+146	StageVar(camera.boundleft)	int32	-160	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:26:58
+147	StageVar(camera.boundright)	int32	160	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:27:59
+148	StageVar(camera.boundhigh)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:38:58
+149	StageVar(camera.boundlow)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:39:57
+150	StageVar(camera.verticalfollow)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:40:54
+151	StageVar(camera.floortension)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:41:61
+152	StageVar(camera.tensionhigh)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:42:60
+153	StageVar(camera.tensionlow)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:43:59
+154	StageVar(camera.tension)	int32	50	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:28:56
+155	StageVar(camera.tensionvel)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:29:50
+156	StageVar(camera.cuthigh)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:31:47
+157	StageVar(camera.cutlow)	int32	-2147483648	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:32:46
+158	StageVar(camera.startzoom)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:44:49
+159	StageVar(camera.zoomout)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:45:47
+160	StageVar(camera.zoomin)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:46:46
+161	StageVar(camera.zoomindelay)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:47:51
+162	StageVar(camera.zoominspeed)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:48:51
+163	StageVar(camera.zoomoutspeed)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:49:52
+164	StageVar(camera.yscrollspeed)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:50:52
+165	StageVar(camera.ytension.enable)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:51:55
+166	StageVar(camera.autocenter)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:30:50
+167	StageVar(camera.lowestcap)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:52:49
+168	StageVar(playerinfo.leftbound)	float32	-1000	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:53:67
+169	StageVar(playerinfo.rightbound)	float32	1000	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:54:68
+170	StageVar(playerinfo.topbound)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:55:66
+171	StageVar(playerinfo.botbound)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:56:66
+172	StageVar(playerinfo.p1startx)	int32	-18	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:57:61
+173	StageVar(playerinfo.p2startx)	int32	18	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:58:61
+174	StageVar(playerinfo.p1starty)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:59:61
+175	StageVar(playerinfo.p2starty)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:60:61
+176	StageVar(playerinfo.p1startz)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:61:61
+177	StageVar(playerinfo.p2startz)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:62:61
+178	StageVar(playerinfo.p1facing)	int32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:64:61
+179	StageVar(playerinfo.p2facing)	int32	-1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:65:61
+180	StageVar(scaling.topz)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:66:45
+181	StageVar(scaling.botz)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:67:45
+182	StageVar(scaling.topscale)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:68:49
+183	StageVar(scaling.botscale)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:69:49
+184	StageVar(bound.screenleft)	int32	15	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:70:58
+185	StageVar(bound.screenright)	int32	15	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:71:59
+186	StageVar(stageinfo.autoturn)	int32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:23:51
+187	StageVar(stageinfo.localcoord.x)	int32	320	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:24:55
+188	StageVar(stageinfo.localcoord.y)	int32	240	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:25:55
+189	StageVar(stageinfo.resetbg)	int32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:22:50
+190	StageVar(stageinfo.zoffset)	int32	210	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:72:59
+191	StageVar(stageinfo.zoffsetlink)	int32	-1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:73:54
+192	StageVar(stageinfo.xscale)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:20:49
+193	StageVar(stageinfo.yscale)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:21:49
+194	StageVar(shadow.intensity)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:74:49
+195	StageVar(shadow.color.r)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:75:47
+196	StageVar(shadow.color.g)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:76:47
+197	StageVar(shadow.color.b)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:77:47
+198	StageVar(shadow.yscale)	float32	0.4	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:78:46
+199	StageVar(shadow.ydelta)	float32	0.4	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:80:46
+200	StageVar(shadow.fade.range.begin)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:81:65
+201	StageVar(shadow.fade.range.end)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:82:63
+202	StageVar(shadow.xshear)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:83:46
+203	StageVar(shadow.offset.x)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:84:62
+204	StageVar(shadow.offset.y)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:85:62
+205	StageVar(reflection.intensity)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:86:53
+206	StageVar(reflection.yscale)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:87:50
+207	StageVar(reflection.ydelta)	float32	1	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:88:50
+208	StageVar(reflection.fade.range.begin)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:89:69
+209	StageVar(reflection.fade.range.end)	int32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:162:28;CnsExpression.Stage.cs:90:67
+210	StageVar(reflection.offset.x)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:91:66
+211	StageVar(reflection.offset.y)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:159:28;CnsExpression.Stage.cs:92:66
+212	StageVar(reflection.xshear)	float32	0	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:93:50
+213	StageVar(reflection.color.r)	int32	255	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:94:51
+214	StageVar(reflection.color.g)	int32	255	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:95:51
+215	StageVar(reflection.color.b)	int32	255	-	-	CnsExpression.Stage.cs:155:31;CnsExpression.Stage.cs:96:51
+216	GameTime + 127	int32	139	-	-	CnsExpression.cs:1301:32;CnsExpression.cs:346:9
+217	GameTime + 128	int32	140	-	-	CnsExpression.cs:1301:32;CnsExpression.cs:346:9
+218	GameTime + 2.25	float32	14.25	-	-	CnsExpression.cs:1301:32;CnsExpression.cs:346:9
+219	(Player(2), Cond(PlayerNo=2, PlayerNo, -1))	int32	2	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:432:9;CnsExpression.cs:525:13;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+220	(Player(2), IfElse(PlayerNo=2, PlayerNo, -1))	int32	-1	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:421:13;CnsExpression.cs:525:13;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+221	(AnimElem = 99999, >= 0)	main.UndefinedFormatter	(Undefined)	target+partner:valid-element	-	CnsExpression.cs:1152:17;CnsExpression.cs:1170:28;CnsExpression.cs:346:9
+222	SprPriority	int32	0	-	-	CnsExpression.cs:1323:35
+223	LayerNo	int32	0	-	-	CnsExpression.cs:1323:76
+224	SpriteVar(group)	int32	0	-	-	CnsExpression.Redirection.cs:300:39;CnsExpression.Redirection.cs:308:32
+225	NumText(9340)	int32	0	-	-	CnsExpression.Redirection.cs:96:38
+226	"Shader = """""	int32	1	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:567:72
+227	AirJumpCount	int32	0	-	-	CnsExpression.cs:1368:36
+228	DebugMode(accel)	float32	1	-	-	CnsExpression.cs:196:37
+229	DebugMode(clsndisplay)	int32	0	-	-	CnsExpression.cs:197:43
+230	DebugMode(debugdisplay)	int32	0	-	-	CnsExpression.cs:198:44
+231	DebugMode(lifebarhide)	int32	0	-	-	CnsExpression.cs:199:43
+232	DebugMode(roundreset)	int32	0	-	-	CnsExpression.cs:200:42
+233	DebugMode(wireframedisplay)	int32	0	-	-	CnsExpression.cs:201:48
+234	Random	int32	994	-	-	CnsExpression.cs:1333:30
+235	RandomRange(7,7)	int32	7	-	-	CnsExpression.cs:1140:13
+236	NumTarget	int32	0	-	-	CnsExpression.Redirection.cs:85:51
+237	(Target(439,0), ID)	main.UndefinedFormatter	(Undefined)	target:created	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1376:26
+238	ClsnOverlap(Clsn1,(Player(1),ID),Clsn2)	int32	0	-	-	CnsExpression.Redirection.cs:230:32;CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+239	JugglePoints((Player(1),ID))	int32	15	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:603:36;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+240	ProjClsnOverlap(0,(Player(2),ID),Clsn2)	int32	0	-	-	CnsExpression.Redirection.cs:242:32;CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+241	ProjCancelTime(8310)	int32	-1	-	-	CnsExpression.Redirection.cs:105:9
+242	ProjContactTime(8310)	int32	-1	-	-	CnsExpression.Redirection.cs:105:9
+243	(ProjContact8310 = 1, <= 2)	int32	0	-	-	CnsExpression.LegacyComparisons.cs:42:9;CnsExpression.LegacyComparisons.cs:88:32
+244	ProjGuardedTime(8310)	int32	-1	-	-	CnsExpression.Redirection.cs:105:9
+245	(ProjGuarded8310 = 1, <= 2)	int32	0	-	-	CnsExpression.LegacyComparisons.cs:42:9;CnsExpression.LegacyComparisons.cs:88:32
+246	ProjHitTime(8310)	int32	-1	-	-	CnsExpression.Redirection.cs:105:9
+247	(ProjHit8310 = 1, <= 2)	int32	0	-	-	CnsExpression.LegacyComparisons.cs:42:9;CnsExpression.LegacyComparisons.cs:88:32
+248	NumStageBG(66)	int32	0	-	-	CnsExpression.cs:579:13
+249	StageBGVar(66,0,actionno)	main.UndefinedFormatter	(Undefined)	active:0	int32;601	CnsExpression.Stage.cs:113:41;CnsExpression.Stage.cs:129:9
+250	StageBGVar(66,0,id)	main.UndefinedFormatter	(Undefined)	active:1	int32;66	CnsExpression.Stage.cs:116:35;CnsExpression.Stage.cs:129:9
+251	StageBGVar(66,0,layerno)	main.UndefinedFormatter	(Undefined)	active:2	int32;1	CnsExpression.Stage.cs:117:40;CnsExpression.Stage.cs:129:9
+252	StageBGVar(66,0,delta.x)	main.UndefinedFormatter	(Undefined)	active:3	float32;0.25	CnsExpression.Stage.cs:114:40;CnsExpression.Stage.cs:129:9
+253	StageBGVar(66,0,pos.x)	main.UndefinedFormatter	(Undefined)	active:4	float32;33	CnsExpression.Stage.cs:120:44;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+254	StageBGVar(66,0,start.x)	main.UndefinedFormatter	(Undefined)	active:5	float32;20	CnsExpression.Stage.cs:122:46;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+255	StageBGVar(66,0,tile.x)	main.UndefinedFormatter	(Undefined)	active:6	int32;1	CnsExpression.Stage.cs:118:39;CnsExpression.Stage.cs:129:9
+256	StageBGVar(66,0,velocity.x)	main.UndefinedFormatter	(Undefined)	active:7	float32;3	CnsExpression.Stage.cs:124:49;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+257	StageBGVar(66,0,delta.y)	main.UndefinedFormatter	(Undefined)	active:8	float32;0.75	CnsExpression.Stage.cs:115:40;CnsExpression.Stage.cs:129:9
+258	StageBGVar(66,0,pos.y)	main.UndefinedFormatter	(Undefined)	active:9	float32;-22	CnsExpression.Stage.cs:121:44;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+259	StageBGVar(66,0,start.y)	main.UndefinedFormatter	(Undefined)	active:10	float32;-40	CnsExpression.Stage.cs:123:46;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+260	StageBGVar(66,0,tile.y)	main.UndefinedFormatter	(Undefined)	active:11	int32;0	CnsExpression.Stage.cs:119:39;CnsExpression.Stage.cs:129:9
+261	StageBGVar(66,0,velocity.y)	main.UndefinedFormatter	(Undefined)	active:12	float32;-2	CnsExpression.Stage.cs:125:49;CnsExpression.Stage.cs:129:9;CnsExpression.Stage.cs:141:32
+262	EnvShakeVar(time)	int32	0	-	-	CnsExpression.cs:934:32
+263	EnvShakeVar(ampl)	float32	4	-	-	CnsExpression.cs:936:32
+264	EnvShakeVar(dir)	float32	0	-	-	CnsExpression.cs:937:31
+265	EnvShakeVar(freq)	float32	60	-	-	CnsExpression.cs:935:32
+266	"BgmVar(filename) = """""	int32	1	-	-	CnsExpression.Music.cs:15:69;CnsExpression.Teams.cs:62:35
+267	BgmVar(length)	int32	0	-	-	CnsExpression.Music.cs:19:30;CnsExpression.Music.cs:29:29
+268	BgmVar(position)	int32	0	-	-	CnsExpression.Music.cs:24:32;CnsExpression.Music.cs:29:29
+269	BgmVar(startposition)	int32	0	-	-	CnsExpression.Music.cs:25:37;CnsExpression.Music.cs:29:29
+270	BgmVar(loop)	int32	0	-	-	CnsExpression.Music.cs:20:28;CnsExpression.Music.cs:29:29
+271	BgmVar(loopcount)	int32	0	-	-	CnsExpression.Music.cs:21:33;CnsExpression.Music.cs:29:29
+272	BgmVar(loopstart)	int32	0	-	-	CnsExpression.Music.cs:23:33;CnsExpression.Music.cs:29:29
+273	BgmVar(loopend)	int32	0	-	-	CnsExpression.Music.cs:22:31;CnsExpression.Music.cs:29:29
+274	BgmVar(volume)	int32	0	-	-	CnsExpression.Music.cs:26:30;CnsExpression.Music.cs:29:29
+275	SoundVar(6,group)	int32	-1	-	-	CnsExpression.cs:784:13
+276	SoundVar(6,number)	int32	-1	-	-	CnsExpression.cs:784:13
+277	SoundVar(6,freqmul)	float32	1	-	-	CnsExpression.cs:784:13
+278	SoundVar(6,isplaying)	int32	0	-	-	CnsExpression.cs:784:13
+279	SoundVar(6,length)	int32	0	-	-	CnsExpression.cs:784:13
+280	SoundVar(6,loopcount)	int32	0	-	-	CnsExpression.cs:784:13
+281	SoundVar(6,loopstart)	int32	0	-	-	CnsExpression.cs:784:13
+282	SoundVar(6,loopend)	int32	0	-	-	CnsExpression.cs:784:13
+283	SoundVar(6,pan)	float32	0	-	-	CnsExpression.cs:784:13
+284	SoundVar(6,position)	int32	0	-	-	CnsExpression.cs:784:13
+285	SoundVar(6,priority)	int32	0	-	-	CnsExpression.cs:784:13
+286	SoundVar(6,startposition)	int32	0	-	-	CnsExpression.cs:784:13
+287	SoundVar(6,volumescale)	float32	0	-	-	CnsExpression.cs:784:13
+288	"Name = ""env34-p1"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:606:91
+289	"AuthorName = ""env34-author"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:608:82
+290	"DisplayName = ""env34-display"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:607:84
+291	"P2Name = ""env34-p2"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+292	"P3Name = ""env34-p3"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+293	"P4Name = ""env34-p4"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+294	"P5Name = ""env34-p5"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+295	"P6Name = ""env34-p6"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+296	"P7Name = ""env34-p7"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+297	"P8Name = ""env34-p8"""	int32	0	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:614:63
+298	IkemenVersion(major)	int32	0	-	-	CnsExpression.cs:886:52
+299	IkemenVersion(minor)	int32	0	-	-	CnsExpression.cs:887:52
+300	IkemenVersion(patch)	int32	0	-	-	CnsExpression.cs:888:52
+301	MugenVersion(major)	int32	1	-	-	CnsExpression.cs:884:51
+302	MugenVersion(minor)	int32	0	-	-	CnsExpression.cs:885:51
+303	Const(env34_metric)	float32	0	-	-	CnsExpression.cs:833:39
+304	StageConst(env34_metric)	float32	0	-	-	CnsExpression.Stage.cs:150:45;CnsExpression.Stage.cs:155:31
+305	GameOption(Debug.ConsoleRows)	int32	15	-	-	CnsExpression.cs:948:33
+306	MotifVar(select_info.rows)	int32	0	-	-	CnsExpression.Motif.cs:12:35
+307	"GameMode = ""quickvs"""	int32	1	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:619:24
+308	IsHost	int32	0	-	-	CnsExpression.cs:1335:30
+309	InputTime(U)	int32	-11	-	-	CnsExpression.cs:711:33
+310	InputTime(D)	int32	-11	-	-	CnsExpression.cs:711:33
+311	InputTime(B)	int32	-11	-	-	CnsExpression.cs:711:33
+312	InputTime(F)	int32	-11	-	-	CnsExpression.cs:711:33
+313	InputTime(L)	int32	-11	-	-	CnsExpression.cs:711:33
+314	InputTime(R)	int32	-11	-	-	CnsExpression.cs:711:33
+315	InputTime(N)	int32	11	-	-	CnsExpression.cs:711:33
+316	InputTime(a)	int32	-11	-	-	CnsExpression.cs:711:33
+317	InputTime(b)	int32	-11	-	-	CnsExpression.cs:711:33
+318	InputTime(c)	int32	-11	-	-	CnsExpression.cs:711:33
+319	InputTime(x)	int32	-11	-	-	CnsExpression.cs:711:33
+320	InputTime(y)	int32	-11	-	-	CnsExpression.cs:711:33
+321	InputTime(z)	int32	-11	-	-	CnsExpression.cs:711:33
+322	InputTime(s)	int32	-11	-	-	CnsExpression.cs:711:33
+323	InputTime(d)	int32	-11	-	-	CnsExpression.cs:711:33
+324	InputTime(w)	int32	-11	-	-	CnsExpression.cs:711:33
+325	InputTime(m)	int32	-11	-	-	CnsExpression.cs:711:33
+326	Analog(leftx)	float32	0	-	-	CnsExpression.cs:720:37;CnsExpression.cs:725:33
+327	Analog(lefty)	float32	0	-	-	CnsExpression.cs:720:70;CnsExpression.cs:725:33
+328	Analog(rightx)	float32	0	-	-	CnsExpression.cs:721:38;CnsExpression.cs:725:33
+329	Analog(righty)	float32	0	-	-	CnsExpression.cs:721:73;CnsExpression.cs:725:33
+330	Analog(lefttrigger)	float32	0	-	-	CnsExpression.cs:722:43;CnsExpression.cs:725:33
+331	Analog(righttrigger)	float32	0	-	-	CnsExpression.cs:722:89;CnsExpression.cs:725:33
+332	"Command = ""holdfwd"""	int32	0	-	-	CnsExpression.cs:681:33
+333	"SelfCommand = ""holdfwd"""	int32	0	-	-	CnsExpression.cs:691:42
+334	MotifState(challenger)	int32	0	-	-	CnsExpression.Motif.cs:21:62
+335	MotifState(continueno)	int32	0	-	-	CnsExpression.Motif.cs:29:38;CnsExpression.Motif.cs:32:35
+336	MotifState(continuescreen)	int32	0	-	-	CnsExpression.Motif.cs:27:42;CnsExpression.Motif.cs:32:35
+337	MotifState(continueyes)	int32	0	-	-	CnsExpression.Motif.cs:28:39;CnsExpression.Motif.cs:32:35
+338	MotifState(demo)	int32	0	-	-	CnsExpression.Motif.cs:20:56
+339	MotifState(dialogue)	int32	0	-	-	CnsExpression.Motif.cs:24:60
+340	MotifState(hiscore)	int32	0	-	-	CnsExpression.Motif.cs:23:59
+341	MotifState(menu)	int32	0	-	-	CnsExpression.Motif.cs:22:56
+342	MotifState(victoryscreen)	int32	0	-	-	CnsExpression.Motif.cs:18:65
+343	MotifState(winscreen)	int32	0	-	-	CnsExpression.Motif.cs:19:61
+344	(Player(1), ID)	int32	56	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+345	PlayerNoExist(0)	int32	0	-	-	CnsExpression.Teams.cs:51:9;CnsExpression.cs:638:13
+346	(Partner(0), ID)	main.UndefinedFormatter	(Undefined)	partner:created	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:624:82;CnsExpression.cs:625:18
+347	(Player(2), Enemy(0), ID)	int32	56	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:620:78;CnsExpression.cs:621:18;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+348	(Player(2), EnemyNear(0), ID)	int32	56	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:622:86;CnsExpression.cs:623:18;CnsExpression.cs:626:80;CnsExpression.cs:627:18
+349	MemberNo	int32	1	-	-	CnsExpression.cs:1374:32
+350	TeamSide	int32	1	-	-	CnsExpression.cs:1365:32
+351	(TeamMode = Simul)	int32	0	-	-	CnsExpression.Teams.cs:21:35
+352	TeamLeader	int32	1	-	-	CnsExpression.cs:1373:70
+353	TeamSize	int32	1	-	-	CnsExpression.cs:1373:32
+354	IsHomeTeam	int32	1	-	-	CnsExpression.cs:1345:34
+355	NumEnemy	int32	1	-	-	CnsExpression.cs:1372:32
+356	NumPartner	int32	0	-	-	CnsExpression.cs:1372:72
+357	(Player(2), Player(Var(43)), ID)	int32	57	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:626:80;CnsExpression.cs:627:18;CnsExpression.cs:754:59
+358	ID	int32	56	-	-	CnsExpression.cs:1376:26
+359	PlayerNo	int32	1	-	-	CnsExpression.cs:1375:32
+360	(Helper(4202,0), Var(41))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:754:59
+361	NumHelper	int32	2	-	-	CnsExpression.Redirection.cs:18:51
+362	IsHelper	int32	0	-	-	CnsExpression.cs:479:9
+363	"(Helper(4202), HelperName = ""leaf34"")"	int32	1	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:62:35;CnsExpression.cs:610:13
+364	(Helper(4202), Parent, ID)	int32	56	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1376:26;CnsExpression.cs:649:75
+365	(Helper(4202), Root, ID)	int32	56	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1376:26;CnsExpression.cs:650:71
+366	ParentExist	int32	0	-	-	CnsExpression.cs:651:56
+367	(HelperIndex(0), ID)	int32	56	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:643:90;CnsExpression.cs:644:18
+368	HelperIndexExist(0)	int32	1	-	-	CnsExpression.Teams.cs:51:9;CnsExpression.cs:646:33
+369	(PlayerID(Var(51)), ID)	int32	57	-	-	CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:628:84;CnsExpression.cs:629:18;CnsExpression.cs:754:59
+370	PlayerIDExist(Var(51))	int32	1	-	-	CnsExpression.Teams.cs:51:9;CnsExpression.cs:630:96;CnsExpression.cs:754:59
+371	Index	int32	0	-	-	CnsExpression.cs:635:56
+372	(PlayerIndex((Helper(4202), Index)), ID)	int32	59	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.Teams.cs:37:9;CnsExpression.cs:1376:26;CnsExpression.cs:631:90;CnsExpression.cs:632:18;CnsExpression.cs:635:56
+373	PlayerIndexExist(-1)	int32	0	-	-	CnsExpression.Teams.cs:51:9;CnsExpression.cs:525:13;CnsExpression.cs:634:33
+374	NumPlayer	int32	4	-	-	CnsExpression.cs:636:60
+375	LastPlayerID	int32	59	-	-	CnsExpression.cs:1376:66
+376	RunOrder	int32	1	-	-	CnsExpression.cs:1359:32
+377	(Helper(4202), StateNo)	int32	7490	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1297:31
+378	(Helper(4202), PrevStateNo)	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1297:73
+379	SelfStateNoExist(9424)	int32	0	-	-	CnsExpression.Teams.cs:51:9;CnsExpression.cs:648:34
+380	(Helper(4202), Time)	int32	5	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1299:43
+381	(Helper(4202), StateType = C)	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1007:54;CnsExpression.cs:1014:33
+382	(Helper(4202), PrevStateType = S)	int32	1	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1005:41;CnsExpression.cs:1014:33
+383	(Helper(4202), MoveType = A)	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1008:52;CnsExpression.cs:1014:33
+384	(Helper(4202), PrevMoveType = I)	int32	1	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1006:40;CnsExpression.cs:1014:33
+385	(Helper(4202), Physics = N)	int32	1	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1009:27;CnsExpression.cs:1014:33
+386	(Helper(4202), Ctrl)	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1299:76
+387	(Helper(4202), HelperVar(id))	int32	4202	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:65:26;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+388	(Helper(4202), HelperVar(helpertype))	int32	1	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:62:34;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+389	(Helper(4202), HelperVar(clsnproxy))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:63:33;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+390	(Helper(4202), HelperVar(keyctrl))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:66:31;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+391	(Helper(4202), HelperVar(ownclsnscale))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:64:36;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+392	(Helper(4202), HelperVar(ownpal))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:67:30;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+393	(Helper(4202), HelperVar(ownprojectile))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:68:37;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+394	(Helper(4202), HelperVar(preserve))	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:69:32;CnsExpression.Redirection.cs:72:29;CnsExpression.Redirection.cs:79:38
+395	(Helper(4202), ParentDist X)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+396	(Helper(4202), ParentDist Y)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+397	(Helper(4202), ParentDist Z)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+398	(Helper(4202), RootDist X)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+399	(Helper(4202), RootDist Y)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+400	(Helper(4202), RootDist Z)	float32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:974:36
+401	Var(46)	int32	0	-	-	CnsExpression.cs:754:59
+402	FVar(46)	float32	0	-	-	CnsExpression.cs:754:59
+403	SysVar(46)	int32	0	-	-	CnsExpression.cs:754:59
+404	SysFVar(46)	float32	0	-	-	CnsExpression.cs:754:59
+405	Map(MiXeD34)	float32	0	-	-	CnsExpression.cs:737:56
+406	P2Life	int32	60	-	-	CnsExpression.cs:1303:30
+407	P2StateNo	int32	0	-	-	CnsExpression.cs:1298:33
+408	(P2StateType = C)	int32	0	-	-	CnsExpression.cs:1007:54;CnsExpression.cs:1012:37
+409	(P2MoveType = A)	int32	0	-	-	CnsExpression.cs:1008:52;CnsExpression.cs:1012:37
+410	(FVar(46) := 113.25 + PlayerNo)	float32	114.25	-	-	CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:756:42
+411	(SysVar(46) := -210 - PlayerNo)	int32	-211	-	-	CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:525:13;CnsExpression.cs:756:42
+412	(SysFVar(46) := -310.75 - PlayerNo)	float32	-311.75	-	-	CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:525:13;CnsExpression.cs:756:42
+413	(Map(mixed34) := 410.5 + PlayerNo)	float32	411.5	-	-	CnsExpression.cs:1375:32;CnsExpression.cs:346:9;CnsExpression.cs:740:42
+414	(Helper(4201), StateOwner, PlayerNo)	int32	1	-	-	CnsExpression.Redirection.cs:14:88;CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1375:32
+415	(Helper(4201), InCustomState)	int32	0	-	-	CnsExpression.Redirection.cs:35:9;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1321:37
+416	GetHitVar(animtype)	int32	0	-	-	CnsExpression.cs:1207:36
+417	GetHitVar(air.animtype)	int32	0	-	-	CnsExpression.cs:1209:40
+418	GetHitVar(ground.animtype)	int32	0	-	-	CnsExpression.cs:1208:43
+419	GetHitVar(fall.animtype)	int32	-1	-	-	CnsExpression.cs:1210:41
+420	GetHitVar(type)	int32	0	-	-	CnsExpression.cs:1222:32
+421	GetHitVar(airtype)	int32	0	-	-	CnsExpression.cs:1224:35
+422	GetHitVar(groundtype)	int32	0	-	-	CnsExpression.cs:1223:38
+423	GetHitVar(damage)	int32	0	-	-	CnsExpression.cs:1219:34
+424	GetHitVar(guardcount)	int32	0	-	-	CnsExpression.cs:1225:38
+425	GetHitVar(hitcount)	int32	0	-	-	CnsExpression.cs:1211:36
+426	GetHitVar(fallcount)	int32	0	-	-	CnsExpression.cs:1234:37
+427	GetHitVar(hitshaketime)	int32	0	-	-	CnsExpression.cs:1203:40
+428	GetHitVar(hittime)	int32	-1	-	-	CnsExpression.cs:1203:79
+429	GetHitVar(stand.friction)	float32	0.85	-	-	CnsExpression.cs:1205:42
+430	GetHitVar(crouch.friction)	float32	0.82	-	-	CnsExpression.cs:1206:43
+431	GetHitVar(slidetime)	int32	0	-	-	CnsExpression.cs:1204:37
+432	GetHitVar(ctrltime)	int32	0	-	-	CnsExpression.cs:1204:74
+433	GetHitVar(recovertime)	int32	12	-	-	CnsExpression.cs:1242:61
+434	GetHitVar(xoff)	float32	0	-	-	CnsExpression.Redirection.cs:377:24
+435	GetHitVar(yoff)	float32	0	-	-	CnsExpression.Redirection.cs:378:24
+436	GetHitVar(zoff)	float32	0	-	-	CnsExpression.Redirection.cs:379:24
+437	GetHitVar(xvel)	float32	0	-	-	CnsExpression.Redirection.cs:380:24
+438	GetHitVar(yvel)	float32	0	-	-	CnsExpression.Redirection.cs:381:24
+439	GetHitVar(zvel)	float32	0	-	-	CnsExpression.Redirection.cs:382:24
+440	GetHitVar(xaccel)	float32	0	-	-	CnsExpression.Redirection.cs:383:26
+441	GetHitVar(yaccel)	float32	0.35	-	-	CnsExpression.Redirection.cs:384:26
+442	GetHitVar(zaccel)	float32	0	-	-	CnsExpression.Redirection.cs:385:26
+443	GetHitVar(xveladd)	float32	0	-	-	CnsExpression.Redirection.cs:386:27
+444	GetHitVar(yveladd)	float32	0	-	-	CnsExpression.Redirection.cs:387:27
+445	GetHitVar(hitid)	int32	0	-	-	CnsExpression.cs:1230:46
+446	GetHitVar(guarded)	int32	0	-	-	CnsExpression.cs:1226:35
+447	GetHitVar(isbound)	int32	0	-	-	CnsExpression.cs:1238:35
+448	GetHitVar(fall)	int32	0	-	-	CnsExpression.cs:1233:32
+449	GetHitVar(fall.damage)	int32	0	-	-	CnsExpression.cs:1244:39
+450	GetHitVar(fall.xvel)	float32	-32760	-	-	CnsExpression.Redirection.cs:404:29
+451	GetHitVar(fall.yvel)	float32	-4.5	-	-	CnsExpression.Redirection.cs:405:29
+452	GetHitVar(fall.zvel)	float32	-32760	-	-	CnsExpression.Redirection.cs:406:29
+453	GetHitVar(fall.recover)	int32	0	-	-	CnsExpression.cs:1241:40
+454	GetHitVar(fall.time)	int32	0	-	-	CnsExpression.cs:1239:37
+455	GetHitVar(fall.recovertime)	int32	0	-	-	CnsExpression.cs:1240:44
+456	GetHitVar(fall.kill)	int32	0	-	-	CnsExpression.cs:1244:78
+457	GetHitVar(fall.envshake.time)	int32	0	-	-	CnsExpression.cs:1245:46
+458	GetHitVar(fall.envshake.freq)	float32	0	-	-	CnsExpression.cs:1246:46
+459	GetHitVar(fall.envshake.ampl)	int32	0	-	-	CnsExpression.Redirection.cs:403:38
+460	GetHitVar(fall.envshake.phase)	float32	0	-	-	CnsExpression.cs:1247:47
+461	GetHitVar(fall.envshake.mul)	float32	0	-	-	CnsExpression.cs:1248:45
+462	GetHitVar(fall.envshake.dir)	float32	0	-	-	CnsExpression.cs:1249:45
+463	(GetHitVar(attr) = S, NA)	int32	0	-	-	CnsExpression.HitDefAttr.cs:14:35;CnsExpression.cs:1192:106
+464	GetHitVar(dizzypoints)	int32	0	-	-	CnsExpression.cs:1235:39
+465	GetHitVar(guardpoints)	int32	0	-	-	CnsExpression.cs:1236:39
+466	GetHitVar(playerid)	int32	-1	-	-	CnsExpression.cs:1229:44
+467	GetHitVar(playerno)	int32	-1	-	-	CnsExpression.cs:1231:36
+468	GetHitVar(redlife)	int32	0	-	-	CnsExpression.cs:1218:35
+469	GetHitVar(score)	float32	0	-	-	CnsExpression.cs:1217:33
+470	GetHitVar(hitdamage)	int32	0	-	-	CnsExpression.cs:1220:37
+471	GetHitVar(guarddamage)	int32	0	-	-	CnsExpression.cs:1220:85
+472	GetHitVar(power)	int32	0	-	-	CnsExpression.cs:1214:33
+473	GetHitVar(hitpower)	int32	0	-	-	CnsExpression.cs:1215:36
+474	GetHitVar(guardpower)	int32	0	-	-	CnsExpression.cs:1216:38
+475	GetHitVar(kill)	int32	0	-	-	CnsExpression.cs:1219:71
+476	GetHitVar(priority)	int32	0	-	-	CnsExpression.cs:1212:36
+477	GetHitVar(facing)	int32	0	-	-	CnsExpression.cs:1213:34
+478	GetHitVar(ground.velocity.x)	float32	0	-	-	CnsExpression.Redirection.cs:388:37
+479	GetHitVar(ground.velocity.y)	float32	0	-	-	CnsExpression.Redirection.cs:389:37
+480	GetHitVar(ground.velocity.z)	float32	0	-	-	CnsExpression.Redirection.cs:390:37
+481	GetHitVar(air.velocity.x)	float32	0	-	-	CnsExpression.Redirection.cs:400:34
+482	GetHitVar(air.velocity.y)	float32	0	-	-	CnsExpression.Redirection.cs:401:34
+483	GetHitVar(air.velocity.z)	float32	0	-	-	CnsExpression.Redirection.cs:402:34
+484	GetHitVar(down.velocity.x)	float32	0	-	-	CnsExpression.Redirection.cs:394:35
+485	GetHitVar(down.velocity.y)	float32	0	-	-	CnsExpression.Redirection.cs:395:35
+486	GetHitVar(down.velocity.z)	float32	0	-	-	CnsExpression.Redirection.cs:396:35
+487	GetHitVar(guard.velocity.x)	float32	0	-	-	CnsExpression.Redirection.cs:391:36
+488	GetHitVar(guard.velocity.y)	float32	0	-	-	CnsExpression.Redirection.cs:392:36
+489	GetHitVar(guard.velocity.z)	float32	0	-	-	CnsExpression.Redirection.cs:393:36
+490	GetHitVar(airguard.velocity.x)	float32	0	-	-	CnsExpression.Redirection.cs:397:39
+491	GetHitVar(airguard.velocity.y)	float32	0	-	-	CnsExpression.Redirection.cs:398:39
+492	GetHitVar(airguard.velocity.z)	float32	0	-	-	CnsExpression.Redirection.cs:399:39
+493	GetHitVar(frame)	int32	0	-	-	CnsExpression.cs:1237:33
+494	GetHitVar(down.recover)	int32	0	-	-	CnsExpression.cs:1243:40
+495	(GetHitVar(guardflag) = M)	int32	0	-	-	CnsExpression.cs:1190:37
+496	GetHitVar(keepstate)	int32	0	-	-	CnsExpression.cs:1227:37
+497	GetHitVar(projid)	int32	-1	-	-	CnsExpression.cs:1232:34
+498	GetHitVar(guardko)	int32	0	-	-	CnsExpression.cs:1221:35
+499	GetHitVar(teamside)	int32	-1	-	-	CnsExpression.cs:1228:36
+500	HitDefVar(guard.dist.depth.bottom)	float32	4	active:13	float32;4	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:64:54
+501	HitDefVar(guard.dist.depth.top)	float32	4	active:14	float32;4	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:63:51
+502	HitDefVar(guard.dist.height.bottom)	float32	1000	active:15	float32;1000	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:62:55
+503	HitDefVar(guard.dist.height.top)	float32	1000	active:16	float32;1000	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:61:52
+504	HitDefVar(guard.dist.width.back)	float32	0	active:17	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:60:52
+505	HitDefVar(guard.dist.width.front)	float32	160	active:18	float32;160	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:59:53
+506	HitDefVar(guard.pausetime)	int32	-2147483648	active:19	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:49:47
+507	HitDefVar(guard.shaketime)	int32	-2147483648	active:20	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:50:47
+508	HitDefVar(guard.sparkno)	int32	40	active:21	int32;40	CnsExpression.HitDefVar.cs:56:45
+509	HitDefVar(guarddamage)	int32	0	active:22	int32;3	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:43:43
+510	(HitDefVar(guardflag) = M)	int32	0	active:23	int32;1	CnsExpression.HitDefVar.cs:21:13
+511	HitDefVar(guardsound.group)	int32	-1	active:24	int32;-1	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:53:48
+512	HitDefVar(guardsound.number)	int32	0	active:25	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:54:49
+513	HitDefVar(hitdamage)	int32	0	active:26	int32;11	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:42:41
+514	(HitDefVar(hitflag) = M)	int32	1	active:27	int32;1	CnsExpression.HitDefVar.cs:21:13
+515	HitDefVar(hitsound.group)	int32	-1	active:28	int32;-1	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:51:46
+516	HitDefVar(hitsound.number)	int32	0	active:29	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:52:47
+517	HitDefVar(id)	int32	0	active:30	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:41:34
+518	HitDefVar(p1stateno)	int32	-1	active:31	int32;-1	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:44:41
+519	HitDefVar(p2stateno)	int32	-1	active:32	int32;-1	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:45:41
+520	HitDefVar(pausetime)	int32	0	active:33	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:47:41
+521	HitDefVar(priority)	int32	4	active:34	int32;6	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:46:40
+522	HitDefVar(shaketime)	int32	0	active:35	int32;0	CnsExpression.HitDefVar.cs:34:26;CnsExpression.HitDefVar.cs:48:41
+523	HitDefVar(sparkno)	int32	2	active:36	int32;-1	CnsExpression.HitDefVar.cs:55:39
+524	HitDefVar(sparkx)	float32	0	active:37	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:57:37
+525	HitDefVar(sparky)	float32	0	active:38	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:58:37
+526	HitDefVar(xaccel)	float32	0	active:39	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:65:37
+527	HitDefVar(yaccel)	float32	0.35	active:40	float32;0.35	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:66:37
+528	HitDefVar(zaccel)	float32	0	active:41	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:67:37
+529	HitDefVar(ground.velocity.x)	float32	0	active:42	float32;-1.5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:68:48
+530	HitDefVar(ground.velocity.y)	float32	0	active:43	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:69:48
+531	HitDefVar(ground.velocity.z)	float32	0	active:44	float32;3	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:70:48
+532	HitDefVar(air.velocity.x)	float32	0	active:45	float32;-4	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:71:45
+533	HitDefVar(air.velocity.y)	float32	0	active:46	float32;-5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:72:45
+534	HitDefVar(air.velocity.z)	float32	0	active:47	float32;6	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:73:45
+535	HitDefVar(down.velocity.x)	main.UndefinedFormatter	(Undefined)	active:48	float32;-7	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:74:46
+536	HitDefVar(down.velocity.y)	main.UndefinedFormatter	(Undefined)	active:49	float32;-8	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:75:46
+537	HitDefVar(down.velocity.z)	main.UndefinedFormatter	(Undefined)	active:50	float32;9	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:76:46
+538	HitDefVar(guard.velocity.x)	main.UndefinedFormatter	(Undefined)	active:51	float32;-2	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:77:47
+539	HitDefVar(guard.velocity.y)	float32	0	active:52	float32;4	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:78:47
+540	HitDefVar(guard.velocity.z)	main.UndefinedFormatter	(Undefined)	active:53	float32;5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:79:47
+541	HitDefVar(airguard.velocity.x)	main.UndefinedFormatter	(Undefined)	active:54	float32;-10	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:80:50
+542	HitDefVar(airguard.velocity.y)	main.UndefinedFormatter	(Undefined)	active:55	float32;-11	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:81:50
+543	HitDefVar(airguard.velocity.z)	main.UndefinedFormatter	(Undefined)	active:56	float32;12	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:82:50
+544	HitDefVar(ground.cornerpush.veloff)	main.UndefinedFormatter	(Undefined)	active:57	float32;-5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:83:55
+545	HitDefVar(air.cornerpush.veloff)	main.UndefinedFormatter	(Undefined)	active:58	float32;-7	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:84:52
+546	HitDefVar(down.cornerpush.veloff)	main.UndefinedFormatter	(Undefined)	active:59	float32;3	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:85:53
+547	HitDefVar(guard.cornerpush.veloff)	main.UndefinedFormatter	(Undefined)	active:60	float32;1	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:86:54
+548	HitDefVar(airguard.cornerpush.veloff)	main.UndefinedFormatter	(Undefined)	active:61	float32;2	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:87:57
+549	HitDefVar(fall.xvelocity)	main.UndefinedFormatter	(Undefined)	active:62	float32;-2.5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:88:45
+550	HitDefVar(fall.yvelocity)	float32	-4.5	active:63	float32;-4.5	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:89:45
+551	HitDefVar(fall.zvelocity)	float32	0	active:64	float32;0	CnsExpression.HitDefVar.cs:36:29;CnsExpression.HitDefVar.cs:90:45
+552	HitVel X	float32	0	-	-	CnsExpression.cs:863:40
+553	HitVel Y	float32	0	-	-	CnsExpression.cs:863:40
+554	HitVel Z	float32	0	-	-	CnsExpression.cs:863:40
+555	MoveHitVar(cornerpush.veloff)	float32	0	-	-	CnsExpression.cs:1272:45
+556	MoveHitVar(frame)	int32	0	-	-	CnsExpression.cs:1266:33
+557	MoveHitVar(overridden)	int32	0	-	-	CnsExpression.cs:1271:38
+558	MoveHitVar(playerid)	int32	0	-	-	CnsExpression.cs:1267:44
+559	MoveHitVar(playerno)	int32	1	-	-	CnsExpression.cs:1268:36
+560	MoveHitVar(power)	int32	0	-	-	CnsExpression.cs:1270:33
+561	MoveHitVar(sparkx)	float32	0	-	-	CnsExpression.cs:1260:17
+562	MoveHitVar(sparky)	float32	0	-	-	CnsExpression.cs:1260:17
+563	MoveHitVar(uniqhit)	int32	0	-	-	CnsExpression.cs:1269:35
+564	ExplodVar(8210,0,accel x)	float32	0	active:65	float32;0.125	CnsExpression.Redirection.cs:215:9
+565	ExplodVar(8210,0,accel y)	float32	0	active:66	float32;-0.25	CnsExpression.Redirection.cs:215:9
+566	ExplodVar(8210,0,accel z)	float32	0	active:67	float32;0.375	CnsExpression.Redirection.cs:215:9
+567	ExplodVar(8210,0,angle)	int32	0	active:68	float32;28	CnsExpression.Redirection.cs:215:9
+568	ExplodVar(8210,0,angle x)	int32	0	active:69	float32;-17	CnsExpression.Redirection.cs:215:9
+569	ExplodVar(8210,0,angle y)	int32	0	active:70	float32;36	CnsExpression.Redirection.cs:215:9
+570	ExplodVar(8210,0,anim)	int32	0	active:71	int32;7342	CnsExpression.Redirection.cs:215:9
+571	ExplodVar(8210,0,animelem)	int32	0	active:72	int32;2	CnsExpression.Redirection.cs:215:9
+572	ExplodVar(8210,0,animelemtime)	int32	0	active:73	int32;0	CnsExpression.Redirection.cs:215:9
+573	ExplodVar(8210,0,animplayerno)	int32	0	active:74	int32;1	CnsExpression.Redirection.cs:215:9
+574	ExplodVar(8210,0,animtime)	int32	0	active:75	int32;-4	CnsExpression.Redirection.cs:215:9
+575	ExplodVar(8210,0,spriteplayerno)	int32	0	active:76	int32;2	CnsExpression.Redirection.cs:215:9
+576	ExplodVar(8210,0,bindid)	int32	0	active:77	int32;56	CnsExpression.Redirection.cs:215:9
+577	ExplodVar(8210,0,bindtime)	int32	0	active:78	int32;0	CnsExpression.Redirection.cs:215:9
+578	ExplodVar(8210,0,drawpal.group)	int32	0	active:79	int32;0	CnsExpression.Redirection.cs:215:9
+579	ExplodVar(8210,0,drawpal.index)	int32	0	active:80	int32;0	CnsExpression.Redirection.cs:215:9
+580	ExplodVar(8210,0,facing)	int32	0	active:81	int32;1	CnsExpression.Redirection.cs:215:9
+581	ExplodVar(8210,0,friction x)	int32	0	active:82	float32;0.75	CnsExpression.Redirection.cs:215:9
+582	ExplodVar(8210,0,friction y)	int32	0	active:83	float32;0.5	CnsExpression.Redirection.cs:215:9
+583	ExplodVar(8210,0,friction z)	int32	0	active:84	float32;0.25	CnsExpression.Redirection.cs:215:9
+584	ExplodVar(8210,0,id)	int32	0	active:85	int32;8210	CnsExpression.Redirection.cs:215:9
+585	ExplodVar(8210,0,ignorehitpause)	int32	0	active:86	int32;0	CnsExpression.Redirection.cs:215:9
+586	ExplodVar(8210,0,layerno)	int32	0	active:87	int32;1	CnsExpression.Redirection.cs:215:9
+587	ExplodVar(8210,0,pausemovetime)	int32	0	active:88	int32;3	CnsExpression.Redirection.cs:215:9
+588	ExplodVar(8210,0,pos x)	float32	0	active:89	float32;-5	CnsExpression.Redirection.cs:215:9
+589	ExplodVar(8210,0,pos y)	float32	0	active:90	float32;-29	CnsExpression.Redirection.cs:215:9
+590	ExplodVar(8210,0,pos z)	float32	0	active:91	float32;4	CnsExpression.Redirection.cs:215:9
+591	ExplodVar(8210,0,removetime)	int32	0	active:92	int32;19	CnsExpression.Redirection.cs:215:9
+592	ExplodVar(8210,0,scale x)	int32	0	active:93	float32;1.25	CnsExpression.Redirection.cs:215:9
+593	ExplodVar(8210,0,scale y)	int32	0	active:94	float32;0.75	CnsExpression.Redirection.cs:215:9
+594	ExplodVar(8210,0,sprpriority)	int32	0	active:95	int32;6	CnsExpression.Redirection.cs:215:9
+595	ExplodVar(8210,0,time)	int32	0	active:96	int32;1	CnsExpression.Redirection.cs:215:9
+596	ExplodVar(8210,0,vel x)	float32	0	active:97	float32;2	CnsExpression.Redirection.cs:215:9
+597	ExplodVar(8210,0,vel y)	float32	0	active:98	float32;-1	CnsExpression.Redirection.cs:215:9
+598	ExplodVar(8210,0,vel z)	float32	0	active:99	float32;0.53125	CnsExpression.Redirection.cs:215:9
+599	ExplodVar(8210,0,xshear)	float32	0	active:100	float32;0.375	CnsExpression.Redirection.cs:215:9
+600	ProjVar(8310,0,accel x)	main.UndefinedFormatter	(Undefined)	active:101	float32;0.125	CnsExpression.Redirection.cs:159:9
+601	ProjVar(8310,0,accel y)	main.UndefinedFormatter	(Undefined)	active:102	float32;-0.25	CnsExpression.Redirection.cs:159:9
+602	ProjVar(8310,0,accel z)	main.UndefinedFormatter	(Undefined)	active:103	float32;0.375	CnsExpression.Redirection.cs:159:9
+603	ProjVar(8310,0,animelem)	main.UndefinedFormatter	(Undefined)	active:104	int32;2	CnsExpression.Redirection.cs:159:9
+604	(ProjVar(8310,0,attr) = S, NP)	main.UndefinedFormatter	(Undefined)	active:105	int32;1	CnsExpression.Redirection.cs:159:9
+605	ProjVar(8310,0,drawpal.group)	main.UndefinedFormatter	(Undefined)	active:106	int32;0	CnsExpression.Redirection.cs:159:9
+606	ProjVar(8310,0,drawpal.index)	main.UndefinedFormatter	(Undefined)	active:107	int32;0	CnsExpression.Redirection.cs:159:9
+607	ProjVar(8310,0,facing)	main.UndefinedFormatter	(Undefined)	active:108	float32;1	CnsExpression.Redirection.cs:159:9
+608	(ProjVar(8310,0,guardflag) = M)	main.UndefinedFormatter	(Undefined)	active:109	int32;1	CnsExpression.Redirection.cs:159:9
+609	ProjVar(8310,0,highbound)	main.UndefinedFormatter	(Undefined)	active:110	int32;115	CnsExpression.Redirection.cs:159:9
+610	(ProjVar(8310,0,hitflag) = H)	main.UndefinedFormatter	(Undefined)	active:111	int32;1	CnsExpression.Redirection.cs:159:9
+611	ProjVar(8310,0,lowbound)	main.UndefinedFormatter	(Undefined)	active:112	int32;-155	CnsExpression.Redirection.cs:159:9
+612	ProjVar(8310,0,pausemovetime)	main.UndefinedFormatter	(Undefined)	active:113	int32;3	CnsExpression.Redirection.cs:159:9
+613	ProjVar(8310,0,pos x)	main.UndefinedFormatter	(Undefined)	active:114	float32;-2.5	CnsExpression.Redirection.cs:159:9
+614	ProjVar(8310,0,pos y)	main.UndefinedFormatter	(Undefined)	active:115	float32;-30.5	CnsExpression.Redirection.cs:159:9
+615	ProjVar(8310,0,pos z)	main.UndefinedFormatter	(Undefined)	active:116	float32;4.625	CnsExpression.Redirection.cs:159:9
+616	ProjVar(8310,0,angle)	main.UndefinedFormatter	(Undefined)	active:117	float32;28	CnsExpression.Redirection.cs:159:9
+617	ProjVar(8310,0,anim)	main.UndefinedFormatter	(Undefined)	active:118	int32;7342	CnsExpression.Redirection.cs:159:9
+618	ProjVar(8310,0,projcancelanim)	main.UndefinedFormatter	(Undefined)	active:119	int32;7345	CnsExpression.Redirection.cs:159:9
+619	ProjVar(8310,0,projedgebound)	main.UndefinedFormatter	(Undefined)	active:120	int32;91	CnsExpression.Redirection.cs:159:9
+620	ProjVar(8310,0,projhitanim)	main.UndefinedFormatter	(Undefined)	active:121	int32;7344	CnsExpression.Redirection.cs:159:9
+621	ProjVar(8310,0,projhits)	main.UndefinedFormatter	(Undefined)	active:122	int32;3	CnsExpression.Redirection.cs:159:9
+622	ProjVar(8310,0,projhitsmax)	main.UndefinedFormatter	(Undefined)	active:123	int32;3	CnsExpression.Redirection.cs:159:9
+623	ProjVar(8310,0,projid)	main.UndefinedFormatter	(Undefined)	active:124	int32;8310	CnsExpression.Redirection.cs:159:9
+624	ProjVar(8310,0,projlayerno)	main.UndefinedFormatter	(Undefined)	active:125	int32;1	CnsExpression.Redirection.cs:159:9
+625	ProjVar(8310,0,projmisstime)	main.UndefinedFormatter	(Undefined)	active:126	int32;0	CnsExpression.Redirection.cs:159:9
+626	ProjVar(8310,0,projpriority)	main.UndefinedFormatter	(Undefined)	active:127	int32;4	CnsExpression.Redirection.cs:159:9
+627	ProjVar(8310,0,projremanim)	main.UndefinedFormatter	(Undefined)	active:128	int32;7346	CnsExpression.Redirection.cs:159:9
+628	ProjVar(8310,0,projremove)	main.UndefinedFormatter	(Undefined)	active:129	int32;1	CnsExpression.Redirection.cs:159:9
+629	ProjVar(8310,0,projremovetime)	main.UndefinedFormatter	(Undefined)	active:130	int32;2	CnsExpression.Redirection.cs:159:9
+630	ProjVar(8310,0,scale x)	main.UndefinedFormatter	(Undefined)	active:131	float32;1.25	CnsExpression.Redirection.cs:159:9
+631	ProjVar(8310,0,scale y)	main.UndefinedFormatter	(Undefined)	active:132	float32;0.75	CnsExpression.Redirection.cs:159:9
+632	ProjVar(8310,0,shadow b)	main.UndefinedFormatter	(Undefined)	active:133	int32;89	CnsExpression.Redirection.cs:159:9
+633	ProjVar(8310,0,shadow g)	main.UndefinedFormatter	(Undefined)	active:134	int32;57	CnsExpression.Redirection.cs:159:9
+634	ProjVar(8310,0,shadow r)	main.UndefinedFormatter	(Undefined)	active:135	int32;23	CnsExpression.Redirection.cs:159:9
+635	ProjVar(8310,0,projsprpriority)	main.UndefinedFormatter	(Undefined)	active:136	int32;6	CnsExpression.Redirection.cs:159:9
+636	ProjVar(8310,0,projstagebound)	main.UndefinedFormatter	(Undefined)	active:137	int32;153	CnsExpression.Redirection.cs:159:9
+637	ProjVar(8310,0,angle x)	main.UndefinedFormatter	(Undefined)	active:138	float32;-17	CnsExpression.Redirection.cs:159:9
+638	ProjVar(8310,0,xshear)	main.UndefinedFormatter	(Undefined)	active:139	float32;0.375	CnsExpression.Redirection.cs:159:9
+639	ProjVar(8310,0,angle y)	main.UndefinedFormatter	(Undefined)	active:140	float32;36	CnsExpression.Redirection.cs:159:9
+640	ProjVar(8310,0,remvelocity x)	main.UndefinedFormatter	(Undefined)	active:141	float32;7.5	CnsExpression.Redirection.cs:159:9
+641	ProjVar(8310,0,remvelocity y)	main.UndefinedFormatter	(Undefined)	active:142	float32;4.25	CnsExpression.Redirection.cs:159:9
+642	ProjVar(8310,0,remvelocity z)	main.UndefinedFormatter	(Undefined)	active:143	float32;-1.75	CnsExpression.Redirection.cs:159:9
+643	ProjVar(8310,0,supermovetime)	main.UndefinedFormatter	(Undefined)	active:144	int32;8	CnsExpression.Redirection.cs:159:9
+644	ProjVar(8310,0,teamside)	main.UndefinedFormatter	(Undefined)	active:145	int32;1	CnsExpression.Redirection.cs:159:9
+645	ProjVar(8310,0,time)	main.UndefinedFormatter	(Undefined)	active:146	int32;1	CnsExpression.Redirection.cs:159:9
+646	ProjVar(8310,0,vel x)	main.UndefinedFormatter	(Undefined)	active:147	float32;1.96875	CnsExpression.Redirection.cs:159:9
+647	ProjVar(8310,0,vel y)	main.UndefinedFormatter	(Undefined)	active:148	float32;-0.875	CnsExpression.Redirection.cs:159:9
+648	ProjVar(8310,0,vel z)	main.UndefinedFormatter	(Undefined)	active:149	float32;0.25	CnsExpression.Redirection.cs:159:9
+649	ProjVar(8310,0,velmul x)	main.UndefinedFormatter	(Undefined)	active:150	float32;0.75	CnsExpression.Redirection.cs:159:9
+650	ProjVar(8310,0,velmul y)	main.UndefinedFormatter	(Undefined)	active:151	float32;0.5	CnsExpression.Redirection.cs:159:9
+651	ProjVar(8310,0,velmul z)	main.UndefinedFormatter	(Undefined)	active:152	float32;0.25	CnsExpression.Redirection.cs:159:9
+652	NumExplod(8210)	int32	0	-	-	CnsExpression.cs:1177:42
+653	NumProj	int32	0	-	-	CnsExpression.cs:550:52
+654	NumProjID(8310)	int32	0	-	-	CnsExpression.cs:592:13
+655	PalFXVar(add.b)	int32	0	-	-	CnsExpression.cs:771:34
+656	PalFXVar(add.g)	int32	0	-	-	CnsExpression.cs:771:34
+657	PalFXVar(add.r)	int32	0	-	-	CnsExpression.cs:771:34
+658	PalFXVar(all.add.b)	int32	0	-	-	CnsExpression.cs:771:34
+659	PalFXVar(all.add.g)	int32	0	-	-	CnsExpression.cs:771:34
+660	PalFXVar(all.add.r)	int32	0	-	-	CnsExpression.cs:771:34
+661	PalFXVar(all.color)	float32	256	-	-	CnsExpression.cs:771:34
+662	PalFXVar(all.hue)	float32	0	-	-	CnsExpression.cs:771:34
+663	PalFXVar(all.invertall)	int32	0	-	-	CnsExpression.cs:771:34
+664	PalFXVar(all.invertblend)	int32	0	-	-	CnsExpression.cs:771:34
+665	PalFXVar(all.mul.b)	int32	256	-	-	CnsExpression.cs:771:34
+666	PalFXVar(all.mul.g)	int32	256	-	-	CnsExpression.cs:771:34
+667	PalFXVar(all.mul.r)	int32	256	-	-	CnsExpression.cs:771:34
+668	PalFXVar(all.time)	int32	0	-	-	CnsExpression.cs:771:34
+669	PalFXVar(bg.add.b)	int32	0	-	-	CnsExpression.cs:771:34
+670	PalFXVar(bg.add.g)	int32	0	-	-	CnsExpression.cs:771:34
+671	PalFXVar(bg.add.r)	int32	0	-	-	CnsExpression.cs:771:34
+672	PalFXVar(bg.color)	float32	256	-	-	CnsExpression.cs:771:34
+673	PalFXVar(bg.hue)	float32	0	-	-	CnsExpression.cs:771:34
+674	PalFXVar(bg.invertall)	int32	0	-	-	CnsExpression.cs:771:34
+675	PalFXVar(bg.mul.b)	int32	256	-	-	CnsExpression.cs:771:34
+676	PalFXVar(bg.mul.g)	int32	256	-	-	CnsExpression.cs:771:34
+677	PalFXVar(bg.mul.r)	int32	256	-	-	CnsExpression.cs:771:34
+678	PalFXVar(bg.time)	int32	0	-	-	CnsExpression.cs:771:34
+679	PalFXVar(color)	float32	256	-	-	CnsExpression.cs:771:34
+680	PalFXVar(hue)	float32	0	-	-	CnsExpression.cs:771:34
+681	PalFXVar(invertall)	int32	0	-	-	CnsExpression.cs:771:34
+682	PalFXVar(invertblend)	int32	0	-	-	CnsExpression.cs:771:34
+683	PalFXVar(mul.b)	int32	256	-	-	CnsExpression.cs:771:34
+684	PalFXVar(mul.g)	int32	256	-	-	CnsExpression.cs:771:34
+685	PalFXVar(mul.r)	int32	256	-	-	CnsExpression.cs:771:34
+686	PalFXVar(time)	int32	0	-	-	CnsExpression.cs:771:34
+687	SpriteVar(height)	float32	70	-	-	CnsExpression.Redirection.cs:303:44;CnsExpression.Redirection.cs:308:32
+688	SpriteVar(image)	int32	0	-	-	CnsExpression.Redirection.cs:301:39;CnsExpression.Redirection.cs:308:32
+689	SpriteVar(width)	float32	30	-	-	CnsExpression.Redirection.cs:302:43;CnsExpression.Redirection.cs:308:32
+690	SpriteVar(xoffset)	float32	15	-	-	CnsExpression.Redirection.cs:304:45;CnsExpression.Redirection.cs:308:32
+691	SpriteVar(yoffset)	float32	70	-	-	CnsExpression.Redirection.cs:305:45;CnsExpression.Redirection.cs:308:32
+692	AnimElemVar(alphadest)	int32	0	-	-	CnsExpression.Redirection.cs:281:33;CnsExpression.Redirection.cs:290:29
+693	AnimElemVar(alphasource)	int32	255	-	-	CnsExpression.Redirection.cs:281:88;CnsExpression.Redirection.cs:290:29
+694	AnimElemVar(angle)	float32	0	-	-	CnsExpression.Redirection.cs:282:29;CnsExpression.Redirection.cs:290:29
+695	AnimElemVar(group)	int32	0	-	-	CnsExpression.Redirection.cs:283:29;CnsExpression.Redirection.cs:290:29
+696	AnimElemVar(hflip)	int32	0	-	-	CnsExpression.Redirection.cs:284:29;CnsExpression.Redirection.cs:290:29
+697	AnimElemVar(image)	int32	0	-	-	CnsExpression.Redirection.cs:283:59;CnsExpression.Redirection.cs:290:29
+698	AnimElemVar(numclsn1)	int32	0	-	-	CnsExpression.Redirection.cs:287:32;CnsExpression.Redirection.cs:290:29
+699	AnimElemVar(numclsn2)	int32	1	-	-	CnsExpression.Redirection.cs:287:77;CnsExpression.Redirection.cs:290:29
+700	AnimElemVar(time)	int32	7	-	-	CnsExpression.Redirection.cs:283:89;CnsExpression.Redirection.cs:290:29
+701	AnimElemVar(vflip)	int32	0	-	-	CnsExpression.Redirection.cs:284:69;CnsExpression.Redirection.cs:290:29
+702	AnimElemVar(xoffset)	int32	0	-	-	CnsExpression.Redirection.cs:285:31;CnsExpression.Redirection.cs:290:29
+703	AnimElemVar(xscale)	float32	1	-	-	CnsExpression.Redirection.cs:286:30;CnsExpression.Redirection.cs:290:29
+704	AnimElemVar(yoffset)	int32	0	-	-	CnsExpression.Redirection.cs:285:65;CnsExpression.Redirection.cs:290:29
+705	AnimElemVar(yscale)	float32	1	-	-	CnsExpression.Redirection.cs:286:82;CnsExpression.Redirection.cs:290:29
+706	ClsnVar(clsn2,0,back)	float32	-10	-	-	CnsExpression.Redirection.cs:264:9
+707	ClsnVar(clsn2,0,top)	float32	-22	-	-	CnsExpression.Redirection.cs:264:9
+708	ClsnVar(clsn2,0,front)	float32	10	-	-	CnsExpression.Redirection.cs:264:9
+709	ClsnVar(clsn2,0,bottom)	float32	0	-	-	CnsExpression.Redirection.cs:264:9
+710	DrawPal(group)	int32	0	-	-	CnsExpression.cs:664:33
+711	DrawPal(index)	int32	0	-	-	CnsExpression.cs:664:33
+712	Anim	int32	0	-	-	CnsExpression.cs:1377:28
+713	AnimElemNo(0)	int32	2	-	-	CnsExpression.cs:1106:13
+714	AnimElemTime(2)	int32	4	-	-	CnsExpression.cs:1117:42
+715	AnimExist(7341)	int32	0	-	-	CnsExpression.cs:1125:13
+716	AnimTime	int32	-13	-	-	CnsExpression.cs:1377:68
+717	AnimLength	int32	23	-	-	CnsExpression.cs:1378:34
+718	AnimPlayerNo	int32	1	-	-	CnsExpression.cs:1380:36
+719	SpritePlayerNo	int32	1	-	-	CnsExpression.cs:1381:38
+720	PrevAnim	int32	0	-	-	CnsExpression.cs:1379:32
+721	SelfAnimExist(7341)	int32	0	-	-	CnsExpression.cs:1125:13
+722	InCustomAnim	int32	0	-	-	CnsExpression.cs:1382:36
+723	PalNo	int32	1	-	-	CnsExpression.cs:1305:29
+724	Var(58)	int32	2	-	-	CnsExpression.cs:754:59
+725	GameTime	int32	12	-	-	CnsExpression.cs:1301:32
+726	Var(58)+7	int32	9	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+727	7-Var(58)	int32	5	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+728	Var(58)*6	int32	12	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+729	11/Var(58)	int32	5	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+730	11%Var(58)	int32	1	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+731	2**Var(58)	int32	4	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+732	-Var(58)	int32	-2	-	-	CnsExpression.cs:525:13;CnsExpression.cs:754:59
+733	~Var(58)	int32	-3	-	-	CnsExpression.cs:516:25;CnsExpression.cs:754:59
+734	!(Var(58)-2)	int32	1	-	-	CnsExpression.cs:346:9;CnsExpression.cs:505:13;CnsExpression.cs:754:59
+735	Var(58)&2	int32	2	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+736	Var(58)|2	int32	2	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+737	Var(58)^2	int32	0	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+738	(Var(58)>1)^^(Var(58)<3)	int32	0	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+739	Var(58)>=2	int32	1	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+740	Var(58)>2	int32	0	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+741	Var(58)<=2	int32	1	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+742	Var(58)<2	int32	0	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+743	Var(58)=2	int32	1	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+744	Var(58)!=2	int32	0	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59
+745	Var(58)=[1,3]	int32	1	-	-	CnsExpression.cs:272:9;CnsExpression.cs:754:59
+746	Var(58)=[1,3)	int32	1	-	-	CnsExpression.cs:272:9;CnsExpression.cs:754:59
+747	Var(58)=(1,3]	int32	1	-	-	CnsExpression.cs:272:9;CnsExpression.cs:754:59
+748	Var(58)=(1,3)	int32	1	-	-	CnsExpression.cs:272:9;CnsExpression.cs:754:59
+749	Abs(Var(58)-2)	int32	0	-	-	CnsExpression.cs:1061:13;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+750	Exp(Var(58)-2)	float32	1	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+751	Ln(Var(58))	float32	0.6931472	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:754:59
+752	Log(2,Var(58)+1)	float32	1.5849625	-	-	CnsExpression.Math.cs:58:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+753	Cos((Var(58)-2)*1.0)	float32	1	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+754	Sin((Var(58)-2)*1.0)	float32	0	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+755	Tan((Var(58)-2)*1.0)	float32	0	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+756	Acos((Var(58)-2)*0.5)	float32	1.5707964	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+757	Asin((Var(58)-2)*0.5)	float32	0	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+758	Atan(Var(58)-2)	float32	0	-	-	CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+759	Atan2(Var(58)-2,-1)	float32	3.1415927	-	-	CnsExpression.cs:1031:13;CnsExpression.cs:346:9;CnsExpression.cs:525:13;CnsExpression.cs:754:59
+760	Ceil(Var(58)-2.25)	int32	0	-	-	CnsExpression.cs:1086:13;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+761	Floor(Var(58)-2.25)	int32	-1	-	-	CnsExpression.cs:1086:13;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+762	Float(Var(58))	float32	2	-	-	CnsExpression.cs:1098:42;CnsExpression.cs:754:59
+763	Max(Var(58),2)	float32	2	-	-	CnsExpression.cs:459:9;CnsExpression.cs:754:59
+764	Min(Var(58),2)	float32	2	-	-	CnsExpression.cs:459:9;CnsExpression.cs:754:59
+765	Round(-Var(58)-0.5,0)	float32	-2	-	-	CnsExpression.cs:1046:13;CnsExpression.cs:346:9;CnsExpression.cs:525:13;CnsExpression.cs:754:59
+766	Clamp(2*Var(58),3,5)	float32	4	-	-	CnsExpression.Math.cs:99:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+767	Sign(Var(58)-2)	int32	0	-	-	CnsExpression.cs:1075:13;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+768	Rad((Var(58)-2)*90)	float32	0	-	-	CnsExpression.Math.cs:26:31;CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+769	Deg((Var(58)-2)*1.0)	float32	0	-	-	CnsExpression.Math.cs:25:31;CnsExpression.Math.cs:36:9;CnsExpression.cs:346:9;CnsExpression.cs:754:59
+770	Lerp(-5,11,Var(58)-1.5)	float32	3	-	-	CnsExpression.Math.cs:99:9;CnsExpression.cs:346:9;CnsExpression.cs:525:13;CnsExpression.cs:754:59
+771	Const240p(Var(58)*120)	float32	240	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59;CnsExpression.cs:844:42
+772	Const480p(Var(58)*120)	float32	120	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59;CnsExpression.cs:844:42
+773	Const720p(Var(58)*120)	float32	60	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59;CnsExpression.cs:844:42
+774	Const1080p(Var(58)*120)	float32	40	-	-	CnsExpression.cs:346:9;CnsExpression.cs:754:59;CnsExpression.cs:844:42
+775	E	float32	2.7182817	-	-	CnsExpression.cs:1018:45
+776	Pi	float32	3.1415927	-	-	CnsExpression.cs:1017:46
+777	IfElse(Var(58)=2,(Var(50):=7),(Var(50):=19))	int32	7	-	-	CnsExpression.cs:346:9;CnsExpression.cs:421:13;CnsExpression.cs:754:59;CnsExpression.cs:756:42
+778	Cond(Var(58)=2,(Var(52):=7),(Var(52):=19))	int32	7	-	-	CnsExpression.cs:346:9;CnsExpression.cs:432:9;CnsExpression.cs:754:59;CnsExpression.cs:756:42
+779	LocalCoord X	int32	320	-	-	CnsExpression.cs:873:32
+780	LocalCoord Y	int32	240	-	-	CnsExpression.cs:873:32
+781	Facing	int32	1	-	-	CnsExpression.cs:1363:30
+782	Pos X	float32	-18	-	-	CnsExpression.Redirection.cs:314:30
+783	Pos Y	float32	0	-	-	CnsExpression.Redirection.cs:315:30
+784	Pos Z	float32	0	-	-	CnsExpression.Redirection.cs:316:30
+785	Vel X	float32	0	-	-	CnsExpression.Redirection.cs:317:30
+786	Vel Y	float32	0	-	-	CnsExpression.Redirection.cs:318:30
+787	Vel Z	float32	0	-	-	CnsExpression.Redirection.cs:319:30
+788	ScreenPos X	float32	142	-	-	CnsExpression.Redirection.cs:320:36
+789	ScreenPos Y	float32	210	-	-	CnsExpression.Redirection.cs:321:36
+790	P2Dist X	float32	36	-	-	CnsExpression.cs:980:36
+791	P2Dist Y	float32	0	-	-	CnsExpression.cs:980:36
+792	P2Dist Z	float32	0	-	-	CnsExpression.cs:980:36
+793	P2BodyDist X	float32	12	-	-	CnsExpression.cs:987:29
+794	P2BodyDist Y	float32	0	-	-	CnsExpression.cs:988:29
+795	P2BodyDist Z	float32	0	-	-	CnsExpression.cs:989:29
+796	FrontEdge	float32	160	-	-	CnsExpression.cs:1294:36
+797	BackEdge	float32	-160	-	-	CnsExpression.cs:1294:36
+798	FrontEdgeDist	int32	163	-	-	CnsExpression.cs:1291:42
+799	BackEdgeDist	int32	127	-	-	CnsExpression.cs:1291:42
+800	FrontEdgeBodyDist	int32	163	-	-	CnsExpression.cs:1291:42
+801	BackEdgeBodyDist	int32	127	-	-	CnsExpression.cs:1291:42
+802	StageFrontEdgeDist	int32	323	-	-	CnsExpression.cs:1285:42
+803	StageBackEdgeDist	int32	287	-	-	CnsExpression.cs:1285:42
+804	TopBoundDist	float32	0	-	-	CnsExpression.cs:1280:42
+805	BotBoundDist	float32	0	-	-	CnsExpression.cs:1280:42
+806	TopBoundBodyDist	float32	0	-	-	CnsExpression.cs:1280:42
+807	BotBoundBodyDist	float32	0	-	-	CnsExpression.cs:1280:42
+808	LeftEdge	float32	-160	-	-	CnsExpression.cs:1294:36
+809	RightEdge	float32	160	-	-	CnsExpression.cs:1294:36
+810	TopEdge	float32	-210	-	-	CnsExpression.cs:1294:36
+811	BottomEdge	float32	30	-	-	CnsExpression.cs:1294:36
+812	GameWidth	float32	320	-	-	CnsExpression.cs:1341:33
+813	GameHeight	float32	240	-	-	CnsExpression.cs:1342:34
+814	ScreenWidth	float32	320	-	-	CnsExpression.cs:1340:35
+815	ScreenHeight	float32	240	-	-	CnsExpression.cs:1340:89
+816	CameraPos X	float32	-0	-	-	CnsExpression.Redirection.cs:322:36
+817	CameraPos Y	float32	0	-	-	CnsExpression.Redirection.cs:323:36
+818	CameraZoom	float32	1	-	-	CnsExpression.cs:1338:34
+819	ZoomVar(scale)	float32	1	-	-	CnsExpression.cs:918:33
+820	ZoomVar(pos.x)	float32	0	-	-	CnsExpression.cs:919:33
+821	ZoomVar(pos.y)	float32	0	-	-	CnsExpression.cs:920:33
+822	ZoomVar(lag)	float32	0	-	-	CnsExpression.cs:921:31
+823	ZoomVar(time)	int32	0	-	-	CnsExpression.cs:922:32
+824	GroundAngle	float32	0	-	-	CnsExpression.cs:966:56
+825	GroundLevel	float32	0	-	-	CnsExpression.cs:967:59
+826	Angle	float32	0	-	-	CnsExpression.cs:1324:29
+827	XAngle	float32	0	-	-	CnsExpression.cs:1325:30
+828	YAngle	float32	0	-	-	CnsExpression.cs:1326:30
+829	Scale X	float32	1	-	-	CnsExpression.cs:955:29
+830	Scale Y	float32	1	-	-	CnsExpression.cs:956:29
+831	Scale Z	float32	1	-	-	CnsExpression.cs:957:29
+832	Offset X	float32	0	-	-	CnsExpression.cs:874:35
+833	Offset Y	float32	0	-	-	CnsExpression.cs:874:35
+834	XShear	float32	0	-	-	CnsExpression.cs:1311:30
+835	Alpha Source	int32	255	-	-	CnsExpression.cs:852:42
+836	Alpha Dest	int32	0	-	-	CnsExpression.cs:853:40
+837	"FightScreenVar(info.name) = ""bout34"""	int32	0	-	-	CnsExpression.FightScreen.cs:26:88;CnsExpression.Teams.cs:62:35
+838	"FightScreenVar(info.author) = ""bout34"""	int32	0	-	-	CnsExpression.FightScreen.cs:27:97;CnsExpression.Teams.cs:62:35
+839	FightScreenVar(info.localcoord.x)	int32	320	-	-	CnsExpression.FightScreen.cs:30:41
+840	FightScreenVar(info.localcoord.y)	int32	240	-	-	CnsExpression.FightScreen.cs:31:41
+841	FightScreenVar(round.callfight.time)	int32	1	-	-	CnsExpression.FightScreen.cs:39:44
+842	FightScreenVar(round.ctrl.time)	int32	2	-	-	CnsExpression.FightScreen.cs:32:39
+843	FightScreenVar(round.over.hittime)	int32	3	-	-	CnsExpression.FightScreen.cs:33:42
+844	FightScreenVar(round.over.time)	int32	15	-	-	CnsExpression.FightScreen.cs:34:39
+845	FightScreenVar(round.over.waittime)	int32	10	-	-	CnsExpression.FightScreen.cs:35:43
+846	FightScreenVar(round.over.wintime)	int32	3	-	-	CnsExpression.FightScreen.cs:36:42
+847	FightScreenVar(round.slow.time)	int32	0	-	-	CnsExpression.FightScreen.cs:37:39
+848	FightScreenVar(round.start.waittime)	int32	1	-	-	CnsExpression.FightScreen.cs:38:44
+849	FightScreenVar(time.framespercount)	int32	60	-	-	CnsExpression.FightScreen.cs:40:43
+850	FightScreenState(fightdisplay)	int32	0	-	-	CnsExpression.FightScreen.cs:15:40;CnsExpression.FightScreen.cs:20:35
+851	FightScreenState(kodisplay)	int32	0	-	-	CnsExpression.FightScreen.cs:16:37;CnsExpression.FightScreen.cs:20:35
+852	FightScreenState(rounddisplay)	int32	0	-	-	CnsExpression.FightScreen.cs:14:40;CnsExpression.FightScreen.cs:20:35
+853	FightScreenState(windisplay)	int32	0	-	-	CnsExpression.FightScreen.cs:17:38;CnsExpression.FightScreen.cs:20:35
+854	GameVar(introtime)	int32	0	-	-	CnsExpression.cs:899:37
+855	GameVar(outrotime)	int32	0	-	-	CnsExpression.cs:900:37
+856	GameVar(slowtime)	int32	0	-	-	CnsExpression.cs:904:36
+857	IntroState	int32	0	-	-	CnsExpression.cs:1337:34
+858	OutroState	int32	0	-	-	CnsExpression.cs:1337:80
+859	FightTime	int32	10	-	-	CnsExpression.cs:1301:69
+860	RoundTime	int32	10	-	-	CnsExpression.cs:1301:107
+861	StageTime	int32	10	-	-	CnsExpression.cs:1339:33
+862	TicksPerSecond	int32	60	-	-	CnsExpression.cs:1300:38
+863	TimeElapsed	int32	7	-	-	CnsExpression.cs:1361:81
+864	TimeRemaining	int32	5933	-	-	CnsExpression.cs:1361:37
+865	TimeTotal	int32	7	-	-	CnsExpression.cs:1362:33
+866	RoundNo	int32	1	-	-	CnsExpression.cs:1358:31
+867	RoundState	int32	2	-	-	CnsExpression.cs:1336:34
+868	Alive	int32	1	-	-	CnsExpression.cs:1306:29
+869	ConsecutiveWins	int32	0	-	-	CnsExpression.cs:1343:39
+870	DecisiveRound	int32	0	-	-	CnsExpression.cs:1360:37
+871	DrawGame	int32	0	-	-	CnsExpression.cs:1350:32
+872	Lose	int32	0	-	-	CnsExpression.cs:1347:28
+873	LoseKO	int32	0	-	-	CnsExpression.cs:1348:30
+874	LoseTime	int32	0	-	-	CnsExpression.cs:1349:32
+875	MatchNo	int32	1	-	-	CnsExpression.cs:1344:31
+876	MatchOver	int32	0	-	-	CnsExpression.cs:1336:73
+877	RoundsExisted	int32	0	-	-	CnsExpression.cs:1358:75
+878	RoundsWon	int32	0	-	-	CnsExpression.cs:1351:33
+879	Score	float32	0	-	-	CnsExpression.cs:1371:29
+880	ScoreTotal	float32	0	-	-	CnsExpression.cs:1371:75
+881	Win	int32	0	-	-	CnsExpression.cs:1346:27
+882	WinClutch	int32	0	-	-	CnsExpression.cs:1352:33
+883	WinHyper	int32	0	-	-	CnsExpression.cs:1355:32
+884	WinKO	int32	0	-	-	CnsExpression.cs:1356:29
+885	WinPerfect	int32	0	-	-	CnsExpression.cs:1353:34
+886	WinSpecial	int32	0	-	-	CnsExpression.cs:1354:34
+887	WinTime	int32	0	-	-	CnsExpression.cs:1357:31
+888	CanRecover	int32	0	-	-	CnsExpression.cs:1322:34
+889	ComboCount	int32	0	-	-	CnsExpression.cs:1367:74
+890	FirstAttack	int32	0	-	-	CnsExpression.cs:1365:71
+891	GuardCount	int32	0	-	-	CnsExpression.cs:1367:34
+892	HitCount	int32	0	-	-	CnsExpression.cs:1366:32
+893	UniqHitCount	int32	0	-	-	CnsExpression.cs:1366:72
+894	HitFall	int32	0	-	-	CnsExpression.cs:1306:71
+895	HitOver	int32	1	-	-	CnsExpression.cs:1331:31
+896	HitPauseTime	int32	0	-	-	CnsExpression.cs:1328:36
+897	HitShakeOver	int32	1	-	-	CnsExpression.cs:1331:84
+898	HitOverridden	int32	0	-	-	CnsExpression.cs:1312:37
+899	InGuardDist	int32	0	-	-	CnsExpression.cs:1332:35
+900	MoveCountered	int32	0	-	-	CnsExpression.cs:1329:79
+901	MoveContact	int32	0	-	-	CnsExpression.cs:1329:35
+902	MoveGuarded	int32	0	-	-	CnsExpression.cs:1330:79
+903	MoveHit	int32	0	-	-	CnsExpression.cs:1328:75
+904	MoveReversed	int32	0	-	-	CnsExpression.cs:1330:36
+905	ReceivedDamage	int32	0	-	-	CnsExpression.cs:1370:38
+906	ReceivedHits	int32	0	-	-	CnsExpression.cs:1369:36
+907	HitByAttr(S, NA)	int32	1	-	-	CnsExpression.cs:671:33
+908	(HitDefAttr = S, NA)	int32	0	-	-	CnsExpression.HitDefAttr.cs:14:35;CnsExpression.cs:675:102
+909	(ReversalDefAttr = S, NA)	int32	0	-	-	CnsExpression.HitDefAttr.cs:14:35;CnsExpression.cs:674:79
+910	Life	int32	60	-	-	CnsExpression.cs:1302:28
+911	LifeMax	int32	60	-	-	CnsExpression.cs:1302:59
+912	Power	int32	0	-	-	CnsExpression.cs:1304:29
+913	PowerMax	int32	3000	-	-	CnsExpression.cs:1304:62
+914	RedLife	int32	60	-	-	CnsExpression.cs:1302:93
+915	Attack	float32	100	-	-	CnsExpression.cs:1307:30
+916	AttackMul	float32	1	-	-	CnsExpression.cs:1307:85
+917	Defence	float32	100	-	-	CnsExpression.cs:1308:31
+918	DefenceMul	float32	1	-	-	CnsExpression.cs:1310:34
+919	Dizzy	int32	0	-	-	CnsExpression.cs:1313:29
+920	DizzyPoints	int32	60	-	-	CnsExpression.cs:1315:35
+921	DizzyPointsMax	int32	60	-	-	CnsExpression.cs:1316:38
+922	GuardBreak	int32	0	-	-	CnsExpression.cs:1314:34
+923	GuardPoints	int32	60	-	-	CnsExpression.cs:1317:35
+924	GuardPointsMax	int32	60	-	-	CnsExpression.cs:1318:38
+925	StandBy	int32	0	-	-	CnsExpression.cs:1364:31
+926	AILevel	int32	0	-	-	CnsExpression.cs:1334:31
+927	AILevelF	float32	0	-	-	CnsExpression.cs:1334:84
+928	GameVar(hidebars)	int32	0	-	-	CnsExpression.cs:901:36
+929	GameVar(pausetime)	int32	0	-	-	CnsExpression.cs:902:37
+930	GameVar(superpausetime)	int32	0	-	-	CnsExpression.cs:903:42
+931	GameVar(persistlife)	int32	0	-	-	CnsExpression.cs:905:39
+932	GameVar(persistmusic)	int32	0	-	-	CnsExpression.cs:906:40
+933	GameVar(persistrounds)	int32	0	-	-	CnsExpression.cs:907:41
+934	PauseTime	int32	0	-	-	CnsExpression.cs:1327:33
+935	IsAsserted(Invisible)	int32	0	-	-	CnsExpression.cs:703:33
+936	IsAsserted(GlobalNoShadow)	int32	0	-	-	CnsExpression.cs:703:33
+937	(AnimElem = 1)	int32	0	-	-	CnsExpression.cs:1152:17;CnsExpression.cs:1170:28;CnsExpression.cs:346:9
+938	(TimeMod = 3, 2)	int32	0	-	-	CnsExpression.LegacyComparisons.cs:17:38;CnsExpression.LegacyComparisons.cs:91:29
+939	(P2, ID)	int32	57	-	-	CnsExpression.Redirection.cs:11:72;CnsExpression.Redirection.cs:79:38;CnsExpression.cs:1376:26
+940	"P1Name = ""hit confirm"""	int32	1	-	-	CnsExpression.Teams.cs:62:35;CnsExpression.cs:606:91

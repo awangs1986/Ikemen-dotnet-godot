@@ -1,0 +1,321 @@
+package main
+
+// Only the fixed actor table, literal operands, AIR lookup, and disabled subsystems
+// are adapted. The callers and lifecycle are the pinned engine functions.
+const (
+	Space_none        = -1
+	ASF_nodestroyself = 400 + iota
+	ASF_nomakedust
+)
+
+type lifeCamera struct {
+	XMin, XMax, Scale float32
+	ScreenPos         [2]float32
+}
+
+func (lifeCamera) GroundLevel() float32 { panic("screen space") }
+
+type lifeWorld struct {
+	oldTickCount                                      int
+	tickCountF, lastTick, nextAddTime, oldNextAddTime float32
+	frameStepFlag, paused                             bool
+	charSoundChannels                                 [2]silent
+	chartexts                                         [2][]*int
+	explodDrawOrder                                   []*Explod
+	matchTime                                         int32
+}
+type silent struct{}
+
+func (silent) SetSize(n int) {
+	if n != 0 {
+		panic("nonzero channels")
+	}
+}
+
+type lifeActor struct {
+	targets, children []int32
+	preserve          bool
+	makeDustSpacing   int
+	sizeWidth         [2]float32
+	mhv               struct{ sparkxy [2]float32 }
+	hitdef            HitDef
+}
+type sparkDef struct {
+	reversal_attr, sparkno, guard_sparkno int32
+	sparkno_ffx, guard_sparkno_ffx        string
+	sparkangle, guard_sparkangle          float32
+	sparkscale, guard_sparkscale          [2]float32
+	sparkxy                               [2]float32
+}
+
+func (*Char) asf(n int) bool {
+	if n != ASF_nodestroyself && n != ASF_nomakedust {
+		panic(n)
+	}
+	return false
+}
+func (c *Char) setCSF(n int) {
+	if n != CSF_destroy {
+		panic(n)
+	}
+	c.dead = true
+}
+func (*Char) remapPal(*PalFX, [2]int32, [2]int32) { panic("palette remap") }
+func (*Char) removeText(int32, int32)             { panic("text") }
+func (*Char) destroy()                            { panic("helper at reset") }
+func newPalFXDef() *PalFXDef                      { return &PalFXDef{} }
+func (*PalFX) refresh()                           {}
+func (c *Char) getAnimSprite(id int32, owner, sprites int, library string, pal bool) *Animation {
+	if owner != c.playerNo || sprites != c.playerNo {
+		panic("foreign sprite")
+	}
+	if library == "f" && id == 120 {
+		return c.getSelfAnimSprite(4731, "", pal)
+	}
+	return c.getSelfAnimSprite(id, library, pal)
+}
+func (palFX) runSub(*Char, *PalFXDef, byte, []BytecodeExp) { panic("palette change") }
+func (explod) parseInterpolation(*Char, *Explod, byte, []BytecodeExp, *PalFXDef) bool {
+	panic("interpolation")
+}
+func RandF(float32, float32) float32            { panic("unexpected RNG") }
+func (*System) isValidCustomShader(string) bool { panic("shader") }
+func contactSpark(c, getter *Char, hd *HitDef, proj *Projectile, hitResult int32) {
+	isProjectile := proj != nil
+	posDiff := [3]float32{}
+	if isProjectile {
+		// __DIFF__
+	}
+	// __SPARK__
+	// __HIT__
+	// __GUARD__
+}
+
+type Command struct {
+	Who, Kind                                 string
+	T, Id, Action, X, Y, V, Bind, Life, Value int32
+}
+type EffectsCase struct {
+	Name, Impact string
+	Commands     []Command
+}
+type EffectRow struct {
+	T         int32
+	P1, P2, H string
+	Contact   int32
+	Items     [][]int64
+	Warnings  []string
+}
+
+func execute(c *Char, o Command) {
+	var bytes StateControllerBase
+	args := func(tag byte, values ...int32) {
+		xs := []BytecodeExp{}
+		for _, x := range values {
+			xs = append(xs, lit(x))
+		}
+		bytes.add(tag, xs)
+	}
+	switch o.Kind {
+	case "emit":
+		bytes.add(explod_anim, []BytecodeExp{nil, lit(o.Action)})
+		args(explod_id, o.Id)
+		args(explod_postype, PT_P1)
+		args(explod_pos, o.X, o.Y)
+		args(explod_velocity, o.V, 0)
+		args(explod_bindtime, o.Bind)
+		args(explod_removetime, o.Life)
+		args(explod_sprpriority, o.Value)
+		explod(bytes).Run(c, nil)
+	case "dust":
+		args(makeDust_spacing, o.Value)
+		args(makeDust_pos, o.X, o.Y)
+		args(makeDust_pos2, o.X+8, o.Y+1)
+		makeDust(bytes).Run(c, nil)
+	case "release":
+		args(explodBindTime_id, o.Id)
+		args(explodBindTime_time, o.Value)
+		explodBindTime(bytes).Run(c, nil)
+	case "deadline":
+		args(explod_id, o.Id)
+		args(modifyexplod_index, 0)
+		args(explod_removetime, o.Value)
+		modifyExplod(bytes).Run(c, nil)
+	case "remove":
+		args(removeExplod_id, o.Id)
+		args(removeExplod_index, o.Value)
+		removeExplod(bytes).Run(c, nil)
+	case "destroy":
+		args(destroySelf_removeexplods, o.Value)
+		if !destroySelf(bytes).Run(c, nil) {
+			panic("failed DestroySelf")
+		}
+	case "x":
+		c.pos[0] = float32(o.X)
+		c.interPos = c.pos
+	case "shot":
+		emit(c, Shot{T: o.T, Id: 72, Anim: 4732, Time: 5, Hits: 1, Priority: 1, X: 100, Y: -10, Vx: 2})
+	case "ko":
+		// The caller handles the settlement edge separately, not a frame set by this rig.
+	default:
+		panic(o.Kind)
+	}
+}
+func queries(c *Char, t int32) string {
+	s := fmt.Sprintf("%d:%d:%d:%d", t, c.id, c.numExplod(-1), c.numExplod(71))
+	for i := 0; i < 2; i++ {
+		e := c.getSingleExplod(71, i, false)
+		if e == nil {
+			break
+		}
+		s += fmt.Sprintf(":%d:%d:%d:%d", e.time, e.bindtime, e.removetime, e.sprpriority)
+	}
+	return s
+}
+func dustTick(c *Char) {
+	// __DUST__
+}
+func life(sc EffectsCase) []EffectRow {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -320, 320, 1
+	sys.gameWidth = 320
+	sys.cfg.Debug.ConsoleRows = 15
+	sys.cfg.Config.ExplodMax = 512
+	sys.cfg.Config.ProjectileMax = 256
+	actor := func(slot int, id int32, facing float32) *Char {
+		c := &Char{}
+		c.id, c.name, c.localscl, c.playerNo = id, "Robot Duelist", 1, slot
+		c.localcoord, c.facing, c.pos[0], c.pctime = 320, facing, -52*facing, -1
+		c.interPos = c.pos
+		c.anim = c.getSelfAnimSprite(0, "", true)
+		c.clsnBaseScale = [2]float32{1, 1}
+		// Start before the six neutral prelude ticks; spacing uses the real actor increment.
+		return c
+	}
+	p, q, h := actor(0, 56, 1), actor(1, 57, -1), actor(0, 58, 1)
+	h.name, h.ss.no, h.helperIndex = "FXMaker", 4738, 1
+	sys.chars[0], sys.chars[1] = []*Char{p}, []*Char{q}
+	sys.charList.idMap = map[int32]*Char{56: p, 57: q}
+	helper := false
+	for _, o := range sc.Commands {
+		if o.Who == "helper" {
+			helper = true
+		}
+	}
+	if helper {
+		sys.chars[0] = append(sys.chars[0], h)
+		sys.charList.idMap[58] = h
+	}
+	serial := map[*Explod]int64{}
+	ids := [2]int64{}
+	remember := func(idx int, start int) {
+		group := sys.explods[idx]
+		for i := start; i < len(group); i++ {
+			serial[group[i]] = ids[idx]
+			ids[idx]++
+		}
+	}
+	rows := []EffectRow{}
+	sys.nextAddTime, sys.oldNextAddTime, sys.oldTickCount = 1, 1, -1
+	for t := int32(0); t <= 17; t++ {
+		if t != 0 && !sys.addFrameTime(1) {
+			panic("normal speed failed")
+		}
+		if sys.tickCount != int(t) || !sys.tickFrame() || !sys.tickNextFrame() {
+			panic("bad tick fence")
+		}
+		if t < 6 {
+			dustTick(p)
+			dustTick(q)
+			continue
+		}
+		sys.matchTime = t
+		row := EffectRow{T: t, Items: [][]int64{}}
+		visit := func(c *Char, who string) string {
+			if c.dead {
+				return ""
+			}
+			for _, o := range sc.Commands {
+				if o.T != t || o.Who != who {
+					continue
+				}
+				n := len(sys.explods[c.playerNo])
+				execute(c, o)
+				remember(c.playerNo, n)
+				if c.dead {
+					return ""
+				}
+			}
+			return queries(c, t)
+		}
+		row.P1 = visit(p, "root")
+		row.P2 = visit(q, "p2")
+		if helper {
+			row.H = visit(h, "helper")
+		}
+		for _, c := range []*Char{p, q, h} {
+			dustTick(c)
+			advance(c)
+		}
+		sys.projectileUpdate()
+		for _, shot := range sys.projs[0] {
+			if shot.hits > 0 && shot.owner() != nil &&
+				sys.clsnOverlap(shot.anim.CurrentFrame().Clsn1, shot.clsnScale, [2]float32{shot.pos[0], shot.pos[1]}, shot.facing, 0,
+					[][4]float32{{-10, -22, 10, 0}}, [2]float32{1, 1}, [2]float32{52, 0}, -1, 0) {
+				if sc.Impact == "" {
+					panic("unexpected contact")
+				}
+				hd := &shot.hitdef
+				hd.sparkno, hd.guard_sparkno, hd.sparkxy = 4731, 4730, [2]float32{3, -2}
+				hd.sparkscale, hd.guard_sparkscale = [2]float32{1, 1}, [2]float32{1, 1}
+				row.Contact = 1
+				if sc.Impact == "guard" {
+					row.Contact = 2
+				}
+				n := len(sys.explods[0])
+				contactSpark(p, q, hd, shot, row.Contact)
+				remember(0, n)
+				contact(p, shot, row.Contact)
+			}
+			shot.tick()
+			sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+			shot.cueDraw()
+		}
+		sys.explodUpdate()
+		for slot, group := range sys.explods {
+			for _, e := range group {
+				sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+				e.cueDraw()
+				at := submissions(false, slot, 0, e.id, e.time-1)
+				row.Items = append(row.Items, []int64{int64(slot + 1), serial[e], int64(e.id), int64(e.animNo), int64(at.Age), int64(at.Element),
+					int64(at.At[0]), int64(at.At[1]), int64(e.sprpriority), int64(e.layerno), int64(e.ownerId)})
+			}
+		}
+		row.Warnings = append([]string{}, sys.consoleText...)
+		rows = append(rows, row)
+	}
+	if sc.Name == "round" {
+		if p.numExplod(71) != 1 {
+			panic("missing persistent object")
+		}
+		sys.clearPlayerAssets(0, false)
+		if p.numExplod(71) != 0 || len(sys.explods[0]) != 0 {
+			panic("stale objects at reset")
+		}
+		rows = append(rows, EffectRow{T: -1, P1: queries(p, -1), Items: [][]int64{}})
+	}
+	return rows
+}
+func main() {
+	var cases []EffectsCase
+	if err := json.NewDecoder(os.Stdin).Decode(&cases); err != nil {
+		panic(err)
+	}
+	result := map[string][]EffectRow{}
+	for _, sc := range cases {
+		result[sc.Name] = life(sc)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		panic(err)
+	}
+}

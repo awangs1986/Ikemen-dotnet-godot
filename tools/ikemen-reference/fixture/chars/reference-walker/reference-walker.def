@@ -1,0 +1,17 @@
+[Info]
+name = "Reference Walker"
+displayname = "Reference Walker"
+mugenversion = 1.0
+author = "FengOfFight reference fixture contributors"
+localcoord = 320,240
+
+[Files]
+cmd = walker.cmd
+cns = walker.cns
+st = walker.cns
+stcommon = common.cns
+sprite = walker.sff
+anim = walker.air
+
+[Palette Keymap]
+a = 1

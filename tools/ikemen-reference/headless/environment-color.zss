@@ -1,0 +1,17 @@
+[Statedef -3]
+if RoundState = 2 && !IsHelper {
+    var(55) := var(55) + 1;
+    if TeamSide = 1 && var(55) = 2 {
+        EnvColor {}
+    }
+    if TeamSide = 2 && var(55) = 4 {
+        EnvColor { time: -1; value: 1, 2, 3 }
+        EnvColor { under: 1; value: 250 + var(55), -12, 300; time: 2 }
+    }
+    if TeamSide = 1 && var(55) = 7 {
+        EnvColor { time: -2; value: 10, 20, 30 }
+    }
+    if TeamSide = 2 && var(55) = 9 {
+        EnvColor { time: 0 }
+    }
+}

@@ -1,0 +1,43 @@
+[Data]
+life = 1000
+power = 3000
+attack = 100
+defence = 100
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 12
+ground.front = 12
+air.back = 12
+air.front = 12
+height = 24
+
+[Velocity]
+walk.fwd = 2.75
+walk.back = -2
+
+[Movement]
+yaccel = 0.44
+stand.friction = 0.85
+crouch.friction = 0.82
+
+[Statedef 0]
+type = S
+movetype = I
+physics = N
+anim = 0
+ctrl = 1
+velset = 0,0
+
+[Statedef 20]
+type = S
+movetype = I
+physics = N
+anim = 20
+ctrl = 1
+
+[State 20, walk]
+type = VelSet
+trigger1 = 1
+x = const(velocity.walk.fwd.x)

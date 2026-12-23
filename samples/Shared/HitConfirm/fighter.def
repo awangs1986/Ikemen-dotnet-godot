@@ -1,0 +1,18 @@
+[Info]
+name = "Hit Confirm"
+displayname = "Hit Confirm"
+author = "FengOfFight contributors"
+mugenversion = 1.0
+localcoord = 320,240
+
+[Files]
+cmd = fighter.cmd
+cns = body.cns
+st = moves.cns
+st1 = body.cns
+st2 = guard.cns
+st3 = jump.cns
+stcommon = common.cns
+anim = moves.air
+sprite = trainingdummy.sff
+sound = trainingdummy.snd

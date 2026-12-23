@@ -1,0 +1,148 @@
+package main
+
+// Real source phrases are inserted by check_cpu_effect_space.py. The duel
+// uses a flat stage, a still camera and standing actors whose positions are
+// separately checked in their own units. Not a full Go engine or a renderer.
+type operand float32
+
+func (o operand) evalF(*Char) float32 { return float32(o) }
+
+const (
+	projectile_velocity = iota
+	projectile_accel
+	projectile_remvelocity
+	projectile_offset
+	explod_pos
+	explod_velocity
+	explod_accel
+)
+
+func spawn(c, crun *Char, p *Projectile, e *Explod) {
+	// __SPAWN_SCALE__
+	var offx, offy, offz float32
+	apply := func(key int, exp ...operand) {
+		switch key {
+		// __SPAWN_OPS__
+		default:
+			panic(key)
+		}
+	}
+	apply(projectile_velocity, -3, 1, 2)
+	apply(projectile_accel, 2, -0.5, 1)
+	apply(projectile_remvelocity, 1, 0, 5)
+	apply(projectile_offset, 6, -32, 2)
+	apply(explod_pos, 4, -26, 3)
+	apply(explod_velocity, 2, -1, 1)
+	apply(explod_accel, -1, 0.5, 2)
+	p.setAllPos(launcher(crun, [3]float32{offx, offy, offz}, &p.facing, p.localscl))
+	commitFacing(crun, p)
+	positionEffect(crun, e)
+}
+
+func launcher(c *Char, pos [3]float32, dstFacing *float32, localscl float32) (p [3]float32) {
+	// __LAUNCH__
+	return
+}
+func commitFacing(c *Char, p *Projectile) {
+	// __FACING__
+}
+func positionEffect(c *Char, e *Explod) {
+	// __ORIGIN__
+	// __PLACEMENT__
+}
+
+func replace(c, crun *Char) {
+	// __UPDATE_SCALE__
+	eachProj := func(f func(*Projectile)) {
+		for _, p := range crun.getMultipleProjs(75, -1, false) {
+			f(p)
+		}
+	}
+	eachExpl := func(f func(*Explod)) {
+		for _, e := range crun.getMultipleExplods(81, -1, false) {
+			f(e)
+		}
+	}
+	paramLock := func() bool { return false } // modern Ikemen actors
+	apply := func(key int, exp ...operand) {
+		switch key {
+		// __UPDATE_OPS__
+		default:
+			panic(key)
+		}
+	}
+	apply(projectile_velocity, 2, 0, -1)
+	apply(projectile_accel, -1, 0.5, 2)
+	apply(explod_velocity, -2, 0, 2)
+	apply(explod_accel, 1, -0.5, -1)
+}
+
+type spaceFrame struct {
+	Tick                                                                   int
+	Launch, Before, Pos, After, Acceleration, Effect, Speed, Force, Visual [3]float32
+	Owner, Caller, Direction, Face, PreDirection                           float32
+	Requests                                                               []Submission
+}
+
+func sample(slot, width int) []spaceFrame {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -160, 160, 1
+	sys.gameWidth = 320
+	for i := 0; i < 2; i++ {
+		c := &Char{}
+		c.playerNo = i
+		c.id = int32(i + 56)
+		c.localscl = 1
+		if i == 1 {
+			c.localscl = 320 / float32(width)
+		}
+		c.facing = float32(1 - 2*i)
+		c.pos[0] = -52 * c.facing / c.localscl
+		sys.chars[i] = []*Char{c}
+	}
+	c, r := sys.chars[1-slot][0], sys.chars[slot][0]
+	p := &Projectile{id: 75, playerno: slot, ownerId: r.id, localscl: r.localscl, localcoord: 320 / r.localscl,
+		facing: 1, anim: idle(), velmul: [3]float32{1, 1, 1}, scale: [2]float32{1, 1}, hits: 1,
+		// __PRIORITY__
+		totalhits: 1, removetime: 30, heightbound: [2]int32{-1000, 1000}, depthbound: 999}
+	e := &Explod{id: 81, playerno: slot, ownerId: r.id, localscl: r.localscl, localcoord: 320 / r.localscl,
+		facing: 1, relativef: 1, vfacing: 1, anim: idle(), space: Space_stage, postype: PT_P1, palfx: &PalFX{},
+		friction: [3]float32{1, 1, 1}, scale: [2]float32{1, 1}, removetime: 30}
+	sys.projs[slot] = []*Projectile{p}
+	sys.explods[slot] = []*Explod{e}
+	spawn(c, r, p, e)
+	ret := []spaceFrame{}
+	for t := 6; t <= 14; t++ {
+		if t == 10 {
+			replace(c, r)
+		}
+		row := spaceFrame{Tick: t, Launch: p.pos, Before: p.velocity, Acceleration: p.accel,
+			Effect: e.pos, Speed: e.velocity, Force: e.accel, Owner: r.localscl, Caller: c.localscl, Face: r.facing, PreDirection: p.facing}
+		for i := range row.Effect {
+			row.Effect[i] += e.relativePos[i] + e.offset[i]
+		}
+		p.update()
+		p.tick()
+		p.cueDraw()
+		row.Pos, row.After, row.Direction = p.pos, p.velocity, p.facing
+		row.Requests = append(row.Requests, submissions(true, slot, 0, p.id, p.time))
+		age := e.time
+		e.update()
+		e.cueDraw()
+		row.Visual = e.interPos
+		row.Requests = append(row.Requests, submissions(false, slot, 0, e.id, age))
+		ret = append(ret, row)
+	}
+	return ret
+}
+func main() {
+	d := map[string][]spaceFrame{}
+	for _, w := range []int{320, 640} {
+		for s := 1; s <= 2; s++ {
+			d[fmt.Sprintf("%d-%d", s, w)] = sample(2-s, w)
+		}
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(d); err != nil {
+		panic(err)
+	}
+}

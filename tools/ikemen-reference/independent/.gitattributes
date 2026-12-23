@@ -1,0 +1,4 @@
+inputs/*.json text eol=lf
+fixture/* text eol=lf
+evidence/*.json text eol=lf
+third-party/** -text

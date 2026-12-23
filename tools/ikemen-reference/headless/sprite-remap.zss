@@ -1,0 +1,28 @@
+[Statedef -3]
+if RoundState = 2 && !IsHelper {
+    var(55) := var(55) + 1;
+    if TeamSide = 1 {
+        if var(55) = 2 {
+            RemapSprite { preset: "Trail" }
+        }
+        if var(55) = 3 {
+            RemapSprite { preset: "trail"; reset: var(55) - 3 }
+        }
+        if var(55) = 4 {
+            RemapSprite { dest: 0, var(55) - 2; source: 0, 0; preset: "Trail"; reset: var(55) = 4 }
+        }
+        if var(55) = 5 {
+            RemapSprite { preset: "TRAIL"; reset: var(55) - 5 }
+            RemapSprite { source: 0; dest: 0, 3 }
+        }
+        if var(55) = 6 {
+            RemapSprite { redirectid: EnemyNear, ID; source: 0, 0; dest: 0, var(55) - 3 }
+        }
+        if var(55) = 7 {
+            RemapSprite { reset: var(55) % 2 }
+        }
+    }
+    if TeamSide = 2 && var(55) = 8 {
+        RemapSprite { reset: var(55) >= 8 }
+    }
+}

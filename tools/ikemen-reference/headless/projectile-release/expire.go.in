@@ -1,0 +1,214 @@
+package main
+
+// The compiler and renderer are deliberately absent. Feed integer clocks, the authored
+// finite AIR actions in the fixture, and an ID map with a destroyed helper still
+// present. The pinned playerID, warnChar and appendToConsole make the decisions.
+const CSF_destroy = 29
+
+type expiryActor struct {
+	name string
+	ss   struct{ no int32 }
+	dead bool
+}
+type expiryWorld struct {
+	tickCount   int32
+	consoleText []string
+	cfg         struct{ Debug struct{ ConsoleRows int } }
+	charList    struct{ idMap map[int32]*Char }
+}
+
+func (c *Char) csf(flag int) bool {
+	if flag != CSF_destroy {
+		panic("unexpected character flag")
+	}
+	return c.dead
+}
+func (c *Char) getSelfAnimSprite(action int32, library string, _ bool) *Animation {
+	if library != "" {
+		panic(library)
+	}
+	var lengths []int32
+	switch action {
+	case 4730:
+		lengths = []int32{3, 5}
+	case 4731:
+		lengths = []int32{2, 1}
+	case 4732, 4733:
+		lengths = []int32{1, 2, 5}
+	case 4734:
+		lengths = []int32{30}
+	case 4799:
+		return nil
+	default:
+		panic(action)
+	}
+	a := &Animation{number: action, newframe: true, start_scale: [2]float32{1, 1}}
+	for idx, d := range lengths {
+		a.frames = append(a.frames, AnimFrame{Number: int32(idx), Time: d, Xscale: 1, Yscale: 1})
+		a.totaltime += d
+	}
+	switch action {
+	case 4732:
+		a.frames[1].Clsn1 = [][4]float32{{-7, -6, 7, 6}}
+	case 4733:
+		a.frames[1].Clsn2 = [][4]float32{{-3, -4, 3, 4}}
+	case 4734:
+		a.frames[0].Clsn2 = [][4]float32{{-3, -4, 3, 4}}
+	}
+	a.looptime = a.totaltime
+	return a
+}
+
+// Integer-only adapter for the valid literal IDs in this test.
+type BytecodeValue int32
+
+func (v BytecodeValue) IsUndefined() bool { return false }
+func (v BytecodeValue) ToI() int32        { return int32(v) }
+func BytecodeInt(n int32) BytecodeValue   { return BytecodeValue(n) }
+func BytecodeUndefined() BytecodeValue    { panic("undefined lookup") }
+func readings(c *Char) string {
+	return fmt.Sprintf("%d:%d:%d:%d:%d:%d", len(c.getMultipleProjs(72, -1, false)),
+		c.projContactTime(72), c.projHitTime(72), c.projGuardedTime(72), c.projCancelTime(72), c.projContactTime(77))
+}
+func advance(c *Char) {
+	// __INCREMENT__
+}
+func contact(c *Char, p *Projectile, hitResult int32) {
+	// __CONTACT__
+}
+func launch(c *Char, removal int32, path string) {
+	p := &Projectile{id: 72, playerno: 0, animNo: 4730, remanim: removal, hitanim: -1, cancelanim: removal, remove: true,
+		facing: 1, removefacing: 1, localscl: 1, localcoord: 320, anim: c.getSelfAnimSprite(4730, "", true),
+		velocity: [3]float32{1, 0, 0}, remvelocity: [3]float32{2, 0, 0}, velmul: [3]float32{1, 1, 1}, scale: [2]float32{1, 1},
+		hits: 1, totalhits: 1, removetime: 2, sprpriority: 3, heightbound: [2]int32{-240, 1}}
+	// __OWNER__
+	p.setAllPos([3]float32{-38, -50, 0})
+	p.priority, p.priorityPoints = 1, 1
+	p.clsnScale = [2]float32{1, 1}
+	p.hitdef.attack_depth = [2]float32{4, 4}
+	if path == "hit" || path == "guard" {
+		p.animNo, p.removetime, p.hitanim, p.cancelanim, p.remanim = 4732, 5, removal, -1, -1
+		p.anim = c.getSelfAnimSprite(4732, "", true)
+		p.velocity[0] = 2
+		p.setAllPos([3]float32{48, -10, 0})
+	}
+	if path == "cancel" {
+		p.animNo, p.removetime, p.hitanim, p.cancelanim, p.remanim = 4733, 5, -1, removal, -1
+		p.anim = c.getSelfAnimSprite(4733, "", true)
+		p.setAllPos([3]float32{-2, -50, 0})
+		opp := *p
+		opp.id, opp.playerno, opp.ownerId, opp.animNo, opp.removetime, opp.facing, opp.removefacing = 73, 1, 57, 4734, 6, -1, -1
+		opp.cancelanim = -1
+		opp.anim = c.getSelfAnimSprite(4734, "", true)
+		opp.velocity, opp.remvelocity = [3]float32{}, [3]float32{}
+		opp.setAllPos([3]float32{0, -50, 0})
+		sys.projs[1] = []*Projectile{&opp}
+	}
+	sys.projs[0] = append(sys.projs[0], p)
+}
+
+type Sample struct {
+	T              int32
+	Marker, Helper string
+	History        []string
+	Draws          [][9]int32
+	Contacts       []bool
+}
+
+func runExpiry(path, mode string, animation int32, rows int) []Sample {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -160, 160, 1
+	sys.gameWidth = 320
+	sys.cfg.Debug.ConsoleRows = rows
+	root := &Char{}
+	root.id, root.name, root.localscl = 56, "Robot Duelist", 1
+	helper := &Char{}
+	helper.id, helper.name, helper.localscl = 58, "ShotMaker", 1
+	helper.ss.no, helper.helperIndex, helper.ownProjectile = 4738, 1, mode != "borrow"
+	sys.chars[0] = []*Char{root}
+	other := &Char{}
+	other.id, other.name, other.localscl, other.playerNo = 57, "Robot Duelist", 1, 1
+	root.pctime, other.pctime, helper.pctime = -1, -1, -1
+	sys.chars[1] = []*Char{other}
+	sys.charList.idMap = map[int32]*Char{56: root, 57: other}
+	if mode != "root" {
+		sys.chars[0] = append(sys.chars[0], helper)
+		sys.charList.idMap[58] = helper
+	}
+	var output []Sample
+	for t := int32(6); t <= 16; t++ {
+		sys.tickCount = t
+		row := Sample{T: t, Draws: make([][9]int32, 0), Contacts: []bool{}}
+		if t == 6 && mode == "root" {
+			launch(root, animation, path)
+		}
+		// Same authored execution order as the fixture: root marker, then
+		// helper state. This test doesn't claim a general action scheduler.
+		row.Marker = fmt.Sprintf("R45:%d:%d:%s", t, t, readings(root))
+		sys.appendToConsole(row.Marker)
+		if mode != "root" {
+			if t == 6 {
+				launch(helper, animation, path)
+			}
+			if t == 7 && mode == "orphan" {
+				helper.dead = true
+			}
+			if !helper.dead {
+				row.Helper = fmt.Sprintf("H45:%d:%d:%s", t, helper.id, readings(helper))
+			}
+		}
+		advance(root)
+		if mode != "root" && !helper.dead {
+			advance(helper)
+		}
+		sys.projectileUpdate()
+		for slot, group := range sys.projs {
+			for index, p := range group {
+				p.tradeDetection(slot, index)
+			}
+		}
+		// Stationary target only; the authored guard posture chooses hitResult.
+		// This is not a reimplementation of the full HitDef evaluator.
+		for _, p := range sys.projs[0] {
+			if p.hits <= 0 || p.owner() == nil {
+				continue
+			}
+			if sys.clsnOverlap(p.anim.CurrentFrame().Clsn1, p.clsnScale, [2]float32{p.pos[0], p.pos[1]}, p.facing, 0,
+				[][4]float32{{-10, -22, 10, 0}}, [2]float32{1, 1}, [2]float32{52, 0}, -1, 0) {
+				result := int32(1)
+				if path == "guard" {
+					result = 2
+				}
+				contact(p.owner(), p, result)
+				row.Contacts = append(row.Contacts, result == 2)
+			}
+		}
+		for slot, group := range sys.projs {
+			for _, p := range group {
+				p.tick()
+				sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+				p.cueDraw()
+				draw := submissions(true, 0, 0, p.id, p.time)
+				row.Draws = append(row.Draws, [9]int32{int32(slot + 1), p.id, p.time, int32(p.status), p.anim.number, draw.Element, p.hits, int32(draw.At[0]), int32(draw.At[1])})
+			}
+		}
+		row.History = append([]string{}, sys.consoleText...)
+		output = append(output, row)
+	}
+	return output
+}
+func main() {
+	m := map[string][]Sample{}
+	for _, path := range []string{"timeout", "hit", "guard", "cancel"} {
+		for _, mode := range []string{"root", "helper", "orphan", "borrow"} {
+			for _, removal := range []int32{4731, -1, 4799} {
+				for _, rows := range []int{15, 2, 0} {
+					m[fmt.Sprintf("%s-%s-%d-%d", path, mode, removal, rows)] = runExpiry(path, mode, removal, rows)
+				}
+			}
+		}
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(m); err != nil {
+		panic(err)
+	}
+}

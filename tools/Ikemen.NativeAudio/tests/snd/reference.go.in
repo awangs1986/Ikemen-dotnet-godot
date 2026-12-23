@@ -1,0 +1,132 @@
+// Source-method comparison only. The sealed job inserts the fixed game methods.
+package main
+
+import (
+    "archive/zip"
+    "bytes"
+    "crypto/sha256"
+    "encoding/binary"
+    "encoding/json"
+    "fmt"
+    "io"
+    "os"
+    "sort"
+    "strings"
+    "github.com/gopxl/beep/v2"
+    "github.com/gopxl/beep/v2/wav"
+)
+
+type Error string
+func (e Error) Error() string { return string(e) }
+func chk(e error) { if e != nil { panic(e) } }
+func findActiveSnd(string) *Snd { return nil }
+
+var logs []string
+type sink struct{}
+var sys sink
+func (sink) appendToConsole(s string) { logs=append(logs,s) }
+func LogMessage(s string,args ...any) { logs=append(logs,fmt.Sprintf(s,args...)) }
+
+type member struct { *bytes.Reader }
+func (member) Close() error { return nil }
+var archived map[string][]byte
+
+func OpenFile(name string) (io.ReadSeekCloser,error) {
+    if strings.HasPrefix(name,"banks.zip/") {
+        data,ok:=archived[strings.TrimPrefix(name,"banks.zip/")]
+        if !ok { return nil,fmt.Errorf("Unknown ZIP member") }
+        return member{bytes.NewReader(data)},nil
+    }
+    return os.Open("banks/"+name)
+}
+
+// INSERT_PINNED_METHODS
+
+type Cue struct {
+    Group, Number int32
+    Count, Read, Channels, Bits, Rate int
+    Wave, Samples, Trouble string
+}
+type Bank struct {
+    Path, Digest, Failure string
+    Cues []Cue
+    Warnings []string
+    Selection map[string]string
+}
+
+func readCue(gn [2]int32,s *Sound) (out Cue) {
+    out.Group, out.Number = gn[0],gn[1]
+    if s==nil {out.Trouble="disabled";return}
+    out.Wave=fmt.Sprintf("%x",sha256.Sum256(s.wavData))
+    out.Channels=s.format.NumChannels
+    out.Bits=8*s.format.Precision
+    out.Rate=int(s.format.SampleRate)
+    out.Count=s.length
+    h:=sha256.New()
+    r:=s.GetStreamer()
+    if c,ok:=r.(io.Closer);ok {defer c.Close()}
+    var block [512][2]float64
+    var buffer [512][2]float32
+    for {
+        n,ok:=r.Stream(block[:])
+        for i:=0;i<n;i++ {buffer[i]=[2]float32{float32(block[i][0]),float32(block[i][1])}}
+        if n!=0 {chk(binary.Write(h,binary.LittleEndian,buffer[:n]))}
+        out.Read+=n
+        if out.Read>8000000 {panic("Unbounded WAV decode")}
+        if n==0||!ok {break}
+    }
+    if err:=r.Err();err!=nil {out.Trouble=err.Error()}
+    out.Samples=fmt.Sprintf("%x",h.Sum(nil))
+    return
+}
+
+func inspect(path,hash string) Bank {
+    logs=[]string{}
+    out:=Bank{Path:path,Digest:hash,Cues:[]Cue{},Selection:map[string]string{}}
+    bank,err:=LoadSnd(path)
+    out.Warnings=logs
+    if err!=nil {out.Failure=err.Error();return out}
+    for gn:=range bank.table {out.Cues=append(out.Cues,readCue(gn,bank.Get(gn)))}
+    sort.Slice(out.Cues,func(i,j int) bool{
+        a,b:=out.Cues[i],out.Cues[j]
+        if a.Group==b.Group {return a.Number<b.Number}
+        return a.Group<b.Group
+    })
+    if strings.Contains(path,"test/") {
+        for _,limit:=range []uint32{1,2,3} {
+            sound,err:=loadFromSnd(path,7,3,limit)
+            state:="absent"
+            if err!=nil {state="rejected"} else if sound!=nil {state=fmt.Sprintf("%x",sha256.Sum256(sound.wavData))}
+            out.Selection[fmt.Sprint(limit)]=state
+        }
+    }
+    return out
+}
+func main() {
+    pins:=map[string]string{}
+    data,err:=os.ReadFile("banks.json");chk(err)
+    chk(json.Unmarshal(data,&pins))
+    zipFile,err:=zip.OpenReader("banks.zip");chk(err)
+    defer zipFile.Close()
+    archived=map[string][]byte{}
+    for _,item:=range zipFile.File {
+        file,err:=item.Open();chk(err)
+        raw,err:=io.ReadAll(io.LimitReader(file,64<<20));chk(err);chk(file.Close())
+        if fmt.Sprintf("%x",sha256.Sum256(raw))!=pins[item.Name] {panic("ZIP digest")}
+        archived[item.Name]=raw
+    }
+    names:=[]string{}
+    for name:=range pins {names=append(names,name)}
+    if len(names)!=88||len(archived)!=88 {panic("Bank count")}
+    sort.Strings(names)
+    rows:=[]Bank{}
+    for _,name:=range names {
+        raw,err:=os.ReadFile("banks/"+name);chk(err)
+        if !bytes.Equal(raw,archived[name]) {panic("Loose bytes")}
+        for _,prefix:=range []string{"","banks.zip/"} {
+            rows=append(rows,inspect(prefix+name,pins[name]))
+        }
+    }
+    f,err:=os.OpenFile("evidence/original.json",os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600);chk(err)
+    chk(json.NewEncoder(f).Encode(rows));chk(f.Close())
+}

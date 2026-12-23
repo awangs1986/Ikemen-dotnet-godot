@@ -1,0 +1,11 @@
+{
+  "cells": [
+    { "characterId": 0 }, {}, { "characterId": 1, "hidden": 2 }, { "characterId": 2, "skip": true }, { "characterId": 3 },
+    {}, { "characterId": 4, "hidden": 1 }, {}, { "characterId": 5, "hidden": 3 }, { "random": true },
+    { "characterId": 6 }, {}, {}, { "characterId": 7, "skip": true }, {},
+    { "characterId": 8 }, {}, { "characterId": 6 }, { "characterId": 9 }, {}
+  ],
+  "rows": 4,
+  "columns": 5,
+  "reserved": [3, 6]
+}

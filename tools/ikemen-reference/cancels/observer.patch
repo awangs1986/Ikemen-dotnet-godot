@@ -1,0 +1,20 @@
+--- a/src/char.go
++++ b/src/char.go
+@@ -11923,6 +11923,7 @@
+ 	if c.minus != 3 || c.csf(CSF_destroy) || c.scf(SCF_disabled) {
+ 		return
+ 	}
++	observeCancelStart(c)
+ 	// Run state -4
+ 	c.minus = -4
+ 	if sb, ok := c.gi().states[-4]; ok {
+--- a/src/input.go
++++ b/src/input.go
+@@ -2895,6 +2895,7 @@
+ 		for j := range cl.Commands[i] {
+ 			cl.Commands[i][j].Step(cl.Buffer, ai, isHelper, hpbuf, pausebuf, extratime)
+ 			if cl.Commands[i][j].completeframe {
++				observeCancelCompletion(cl, cl.Commands[i][j].name)
+ 				cl.Commands[i][j].Clear(false)           // Clear this specific command
+ 				completed[cl.Commands[i][j].name] = true // Track completed names
+ 				cl.Commands[i][j].completeframe = false

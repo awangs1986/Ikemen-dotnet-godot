@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "t43-arcade-pause-returning-profile",
+  "entry": "game",
+  "seed": 1729,
+  "arguments": [
+    "-windowed",
+    "-nojoy",
+    "-nosound"
+  ],
+  "ui_from_startup": true,
+  "prevent_frame_skip": true,
+  "input": [
+    {
+      "domain": "ui",
+      "tick": 285,
+      "players": [
+        16,
+        0
+      ]
+    },
+    {
+      "domain": "ui",
+      "tick": 335,
+      "players": [
+        16,
+        0
+      ]
+    },
+    {
+      "domain": "ui",
+      "tick": 385,
+      "players": [
+        16,
+        0
+      ]
+    },
+    {
+      "domain": "ui",
+      "tick": 435,
+      "players": [
+        16,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 110,
+      "players": [
+        32,
+        0
+      ]
+    },
+    {
+      "domain": "battle",
+      "tick": 400,
+      "players": [
+        8192,
+        0
+      ]
+    },
+    {
+      "domain": "pause",
+      "tick": 20,
+      "players": [
+        16,
+        0
+      ]
+    }
+  ],
+  "limits": {
+    "battle": 9500,
+    "ui": 4000,
+    "postmatch": 3500,
+    "pause": 120
+  },
+  "stop": {
+    "domain": "battle",
+    "tick": 480
+  },
+  "observe_match_lineup": true,
+  "observe_helpers": true
+}

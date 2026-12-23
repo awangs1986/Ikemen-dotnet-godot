@@ -1,0 +1,144 @@
+# ticket | relation | upstream identifiers | implementation landmarks (stem:symbol) | bound of claim
+T39 partial isUIKeyAction GodotInputSource:MatchesPress,VersusMode:HandleMenuInput Uses configured menu actions; no arbitrary Lua action predicate.
+T39 partial getKey GodotScreenpackKeyboardMenu:HandleCapture Actual key editor route, not a general last-key slot.
+T39 partial getKeyText,getClipboardString GodotScreenpackMenu:EditText Text edit/paste only; physical layout and system clipboard not exercised.
+T39 partial resetKey GodotScreenpackKeyboardMenu:FinishCapture Capture scope only.
+T39 native setDefaultConfig DesktopInputDefaults:Apply,DesktopKeyboardConfiguration:RestoreProfile Key defaults and profile restoration only.
+T39 native setKeyConfig DesktopKeyboardConfiguration:Assign,DesktopConfiguration:Save,DefaultInputBindings:RefreshDesktop Accepted and cancelled edits in key-configuration.json.
+T39 partial getJoystickPresent,getJoystickGUID GodotScreenpackKeyboardMenu:PollGamepad,DesktopKeyboardConfiguration:UpdateGuid Device identity needs hardware confirmation.
+T39 partial getJoystickKey GodotScreenpackKeyboardMenu:PollGamepad Controller capture route, not a raw SDL index guarantee.
+T39 partial commandAdd,commandGetState FighterCommandSet:Load,FighterCommandBuffer:InputTime,GodotInputSource:MatchesPress Authored commands and direct UI keys are distinct paths.
+T39 partial getInput,getInputTime GodotInputSource:ReadBits,FighterCommandBuffer:InputTime Raw sampled bitset and command history differ by consumer.
+T39 partial remapInput,getRemapInput,resetRemapInput VersusBattle:RouteSynchronizedInput,LocalVersusFlow:Controller Match/controller selection, not a global mutable remap table.
+T39 partial setLastInputController ArcadeCampaign:CompleteChallengerBout,ArcadeFlow:FinishChallenger Transfers challenger winner to playerSlot; no common last-controller API proven.
+T39 partial getLastInputController VersusMode:ConfirmingPlayer,ArcadeFlow:MatchesCampaignPress Explicit initiating player in menu and continue; other consumers unverified.
+T39 partial resetTokenGuard VersusMode.Replay:FinishReplay Replay return suppression; warning and text entry not demonstrated.
+T51 partial addHotkey GodotFightDebugKeys:HandleInput,VersusBattle:HandleDebugInput,VersusMode:_Input Fixed C# cases only; source has 44 registered callback strings.
+T41 partial toggleDebugDisplay GodotFightClipboard:HandleInput,DesktopDebugClipboardSelection:Cycle Clipboard cycling only.
+T41 native toggleClsnDisplay,toggleWireframeDisplay DesktopFightDebugState:HandleDisplayInput,DesktopFightDebugState:ApplyDisplay Internal display state only; no pixel evidence.
+T41 missing togglePlayer - No verified Ctrl+Alt+1..9 player-disable route on pinned tree.
+T41 native toggleMaxPowerMode DesktopFightDebugState:ToggleMaximumPower,FightingMatch.Debug:SetDebugMaximumPower Debug keys gated on a local live match.
+T41 native toggleLifebarDisplay DesktopFightDebugState:ToggleHud,FightingMatch.Debug:SetDebugLifebarHidden No rendered HUD claim.
+T51 native clearConsole GodotFightDebugKeys:HandleInput,FightingMatch.Debug:ClearDebugConsole F8 local adapter only, see console.json; script helper fullAll not an F8 input.
+T51 partial printConsole FightingMatch:AppendConsoleLine Queue primitive only; exact skipped launchFight warning unverified.
+T41 partial loadDebugFont DesktopDebugDisplaySettings:Load,GodotFightClipboard:Draw Native fixed overlay style only.
+T41 partial loadDebugInfo,loadDebugStatus GodotFightClipboard:Present,DesktopDebugClipboardSelection:Current Four registered functions and status callback are not a generic extension surface.
+T41 missing togglePause,frameStep - Pause-menu ownership is not a debug freeze or a single-frame step.
+T41 missing saveState,loadState - Core snapshots alone do not prove a debug F9/F10 key route.
+T41 missing reload - No verified debug refresh/reload route.
+T41 partial setGameSpeed,setAccel FightingMatch.Debug:SetDebugAcceleration,DesktopGameplayOptions:ApplyDebugAcceleration Shared timing ownership; no isolated speed patch is a product result.
+T41 partial getGameSpeed FightingMatch.Debug:ReadScriptDebugMode Read-only logic rate visibility, no proof of global mutation.
+T41 missing getGameFPS - No live frame-rate overlay proved.
+T39 native toggleFullscreen GodotDesktopFullscreen:Set Request, not the real OS outcome.
+T39 native toggleVSync GodotDesktopBootstrap:SetVSync,GodotFightDebugKeys:HandleInput Request, not a real swap chain.
+T52 native loadStoryboard ScreenpackStoryboard:Load Existing stock storyboard reader only.
+T52 native runStoryboard DesktopStoryboardSequence:Advance,ScreenpackStoryboard:Advance Scheduled sequence; absolute startup-clock discrepancy remains.
+T52 partial storyboardCanceled DesktopStoryboardSequence:HandleInput,DesktopStoryboardSequence:HandlePress Cancel path, not all route-level return flags.
+T50 native sndPlay GodotScreenpackMenuSound:Play Menu sound requests only.
+T50 partial sndStop,clearAllSound GodotScreenpackMenuSound:StopPlayingVoices,GodotDesktopMusic:Stop Voice families have separate ownership.
+T50 missing waveNew,wavePlay - Character select and stage-attached preview are not established by motif cue playback.
+T50 native playBgm GodotDesktopMusic:Play Track request only.
+T50 native updateVolume GodotDesktopMusic:RefreshVolume Logical gain path only.
+T50 native stopBgm GodotDesktopMusic:Stop Track stop path only.
+T38 partial fileExists,searchFile,loadFile DesktopMotifFile:Resolve,DesktopMotifFile:Read Screenpack path scope only; not arbitrary script filesystem operations.
+T52 partial getDirectoryFiles VersusMode.Replay:OpenReplayMenu Replay enumeration only.
+T53 partial jsonDecode TimeAttackRun:Read Narrow saved-statistics JSON loader.
+T37 native saveGameOption DesktopStartup:SaveConfigurationChanges,DesktopConfiguration:Save Startup configuration writer, not global serialization.
+T52 partial panicError VersusMode:Fail Local diagnostic exit; no generic Lua panic.
+T55 partial enterNetPlay,connected DesktopNetplaySession:Connect,DesktopNetplaySession:Connected Registration only, no network connection attempted.
+T55 partial netLoadingReady,synchronize DesktopNetplaySession:PollLoadingReady,DesktopNetplaySession:Synchronize Offline audit only.
+T55 partial getSessionWarning VersusMode.Netplay:HandleNetplayInput Warning path only.
+T55 partial exitNetPlay VersusMode.Netplay:FinishNetplay,DesktopNetplaySession:Dispose No network or physical peer.
+T54 partial replayRecord PublicReplayWriter:WriteSync,PublicReplayWriter:WriteFrame Replay stream primitives only.
+T54 partial replayStop,exitReplay VersusMode.Replay:FinishReplay Stream closure and exit token path are separate.
+T54 partial enterReplay PublicReplayReader:ReadSync,VersusMode.Replay:StartReplayBattle Playback path only.
+T52 partial getRuntimeOS DesktopStartup:PlatformName Host OS naming does not prove Android filtering.
+T39 partial esc VersusMode:_Input,VersusMode.Pause:HandleMatchPause Escape handling depends on the active surface.
+T52 partial shutdown VersusMode:QuitAfterQuickMatch Exit scope restricted to quick-match path.
+T37 native getCommandLineFlags,getCommandLineValue DesktopCommandLine:Parse,DesktopStartup:ReadPlan Startup argument parser and effective launch plan.
+T37 native loadGameOption DesktopConfiguration:Load Configuration settings; per-key parity still open on T39.
+T53 native modifyGameOption DesktopConfiguration:SetOption,DesktopGameplayOptions:Adjust In-memory setting and owned mutations, not an arbitrary Lua write.
+T39 partial setPlayers DesktopInputDefaults:Resize Key/profile count only.
+T52 native loadMotif DesktopMotifFile:Read,ScreenpackMenus:Load Resolve, parse and generate the menu.
+T52 partial motifIsInherited DesktopMotifFile:ResolveEntry Inherited field lookup only, not all flag semantics.
+T52 native loadFightScreen ScreenpackAssets:ReadStartupFightDefinition,ScreenpackAssets:ResolveFightDefinition Startup Fight definition, not pixels.
+T53 native addChar,addStage SelectRoster:LoadAtStartup,SelectRoster:Load Parse selection DEF with stage roster; order matters.
+T53 partial getCharName,getCharInfo SelectRoster:Load,LocalVersusFlow:AdvanceCharacters Native roster fields; not every returned metadata key checked.
+T53 partial getStageInfo SelectRoster:Load,LocalVersusFlow:OpenStageSelection Menu-stage selection only.
+T53 partial getCharAttachedInfo SelectRoster:Load Roster parsing not a complete attached-character dictionary.
+T46 partial getRandom CombatRandom:Next,RosterRandomPreview:Advance Selection and battle consume different streams.
+T53 native validatePal RosterPaletteSelection:Validate Existing palette selection.
+T53 partial clearSelected LocalVersusFlow:Cancel,LocalVersusFlow:BeginTeamSelection Reset scope depends on the current selection mode.
+T46 native setTeamMode LocalVersusFlow:SetSelectionTeam,ArcadeCampaign:SelectTeam Player/team slot assignment.
+T53 native selectChar LocalVersusFlow:AdvanceCharacters,ArcadeCampaign:SelectPlayer Human and campaign choices.
+T53 partial selectStage,getStageNo LocalVersusFlow:OpenStageSelection,LocalVersusFlow:StartSelectedMatch Stage choice; not generic lookup.
+T52 native getMovelist ScreenpackCommandList:Load Command-list content only.
+T46 partial resetGameParams MatchDefinition:Start Creates a fresh match; no global scripting state reset implied.
+T53 native loadStart,loading,loadCancel VersusMatchLoading:IsReady,VersusMatchLoading:Dispose,LocalVersusFlow:CancelLoading Async lifecycle only; timing differences separate.
+T53 native game QuickVersusMatch:LoadMatch,VersusMode:StartLoadedBattle,FightingMatch.Rounds:ReadRecordedMatchResult Game dispatch and recorded result only.
+T46 partial setCom,setAILevel,resetAILevel FighterStateMachine:SetAiLevel,FighterStateMachine:ReadAiLevel Fighter level primitives do not prove Ctrl+digit route or controller ownership.
+T46 partial setGameMode,setHomeTeam,setMatchNo MatchDefinition:MatchModeContext,VersusMode:StartLoadedBattle Typed context not a global setter.
+T46 partial setWinCount,setConsecutiveWins,getConsecutiveWins FightingMatch.Rounds:UpdateMatchWinCounts,FightingMatch.Rounds:WinStreaks,FightingMatch.Rounds:WinCounts Recorded match counters, not generic mutable stats.
+T46 partial setTimeFramesPerCount,setRoundTime,getRoundTime MatchDefinition:InitialTimeTicks,FightingMatch:ReadRoundTimer Time initialization and read; no timing parity claim.
+T41 partial setTime FightingMatch.Debug:ExpireDebugTimer,FightingMatch.Debug:RefillDebugMatch F5 expiration and Space refill only.
+T46 partial setMatchWins,setMatchMaxDrawGames FightingMatch:RequiredWins,FightingMatch.Rounds:DecideRound Limits and actual decision, not arbitrary script writeback.
+T46 native roundStart FightingMatch.Rounds:NextRound,FightingMatch.Rounds:BeginRoundAnnouncements Round boundary only.
+T52 partial setFightScreenElements,setMotifElements DesktopFightDebugState:ApplyDisplay,VersusBattle:SetPauseHudHidden Live visibility subset only.
+T52 partial setFightScreenTimer,setFightScreenScore FightingMatch.Rounds:RecordFinishedFightTimer,FightingMatch.Rounds:ReadRoundResult Existing result fields, no author-supplied display override inferred.
+T41 native resetRound FightingMatch.Debug:RequestDebugRoundReset,GodotFightDebugKeys:HandleInput Local F4 only; no shift-reload.
+T53 partial endMatch VersusMode.Pause:QuitPausedQuickMatch,VersusBattle:BeginPausedExit Exit outcome timing remains under test.
+T46 native getWinnerTeam FightingMatch.Rounds:WinnerTeam,FightingMatch.Rounds:ReadRecordedMatchResult Read from actual recorded result.
+T53 partial getGameStats,getGameStatsJson,setGameStatsJson,resetGameStats FightingMatch.Rounds:ReadRecordedMatchResult,ArcadeCampaign:RecordResult,TimeAttackRun:SaveResult Result aggregation only; not arbitrary challenger serialization.
+T53 partial setCredits,getCredits ArcadeFlow:CommitCampaignFighter,ArcadeCampaign:ContinuesRemaining Arcade continues are derived from credits settings.
+T53 native continued ArcadeCampaign:ResolveContinue Continue resolution.
+T53 native computeRanking,runHiscore TimeAttackRun:WouldRank,TimeAttackRun:ReadPublishedTable,ArcadeFlow.Results:ShowRanking Published and live rows differ; long-run memory blocker retained.
+T41 partial setLife,setRedLife FightingMatch.Debug:SetDebugLife,FighterStateMachine.Debug:SetDebugLife Stock debug kill actions only.
+T41 partial setPower,setGuardPoints,setDizzyPoints FightingMatch.Debug:FillDebugMeters,FighterStateMachine.Debug:FillDebugMeters Refill/maximum actions only.
+T41 partial removeDizzy FighterStateMachine.Debug:ClearDebugDizzy Debug-only clear.
+T42 partial mapSet FighterStateMachine:SetCharacterMap Typed character map only; trainingReset hook not demonstrated.
+T41 partial selfState FightingMatch.Debug:RequestDebugStanding,FighterStateMachine.Debug:RequestDebugStanding Debug stand shortcut only.
+T52 partial animNew,animGetLength ScreenpackSprites:Load,GodotScreenpackSprite:AnimationLength Existing AIR materialization and duration only.
+T49 partial batchDraw GodotScreenpackSelectView:Advance,GodotScreenpackSelectView:QueueDraw Native select draw plan, not proof of identical batching.
+T49 partial animSetFacing GodotScreenpackSprite:Draw,GodotScreenpackProjection:Draw Facing/projection parameters, not pixels.
+T52 native animLoadPalettes,animPrepare SelectPortraits:PreparePreview,SelectPortraits:LoadDeclaredPalettes Character portrait selection only.
+T52 partial animSetColorPalette GodotScreenpackSelectView:SetPaletteState,GodotScreenpackSelectView:DrawPortrait Existing palette path only.
+T49 partial animSetLocalcoord,animSetPos,animAddPos,animSetScale,animSetWindow ScreenpackSelectLayout:ReadSprite,ScreenpackSelectLayout:GetPortraitPosition,GodotScreenpackSprite:Draw Position and crop, no per-setter equivalence.
+T49 partial animSetLayerno GodotScreenpackSprite:DrawLayer,GodotScreenpackSelectView:OrderedPortraitParent Layer selection not a general layer stack.
+T49 partial animSetAngle,animSetXAngle,animSetYAngle,animSetXShear,animSetProjection,animSetFocalLength GodotScreenpackProjection:Draw,GodotScreenpackSprite:Draw Transform site only; individual axes and projection policy must be checked.
+T49 missing animSetVelocity,animSetFriction,animSetAccel,animSetMaxDist,animApplyVel - Storyboard motion cannot stand in for the mutable selection portrait in start.f_animGet.
+T52 partial animReset,animUpdate,animDraw ScreenpackSprites:Sample,GodotScreenpackSprite:DrawAnimation,GodotScreenpackMenu:Advance Tick sample and draw plan, not full cursor lifecycle.
+T49 partial textImgAddPos,textImgSetWindow GodotScreenpackText:Draw,GodotScreenpackSelectView:DrawText Text layout/request only.
+T49 partial textImgReset,textImgDraw GodotScreenpackMenu:RefreshRows,GodotScreenpackText:Draw Native draw request only.
+T52 partial textImgSetText,textImgAddText GodotScreenpackMenu:EditText,GodotScreenpackMenu:RefreshValue Dialog/menu field value only.
+T49 partial textImgSetAlign,textImgSetColor GodotScreenpackText:Draw Text styling only.
+T49 native textImgGetTextWidth GodotScreenpackText:Measure Actual measurement boundary, font set still limited.
+T49 partial rectSetWindow,rectDraw,rectUpdate GodotScreenpackMenu:ShowInfoBox,GodotScreenpackMenu:RefreshRows Native menu boxes only; mutable rect callback not verified.
+T52 partial bgDraw,bgReset GodotScreenpackBackdrop:Advance,GodotScreenpackBackdrop:DrawPass Menu background instance stepping; reset parity unverified.
+T52 partial refresh VersusMode:_PhysicsProcess,GodotScreenpackMenu:Advance Real menu refresh ownership; known absolute timing residual.
+T49 partial clearColor GodotScreenpackFade:DrawColor Color fill only, not a full framebuffer-clear equivalence.
+T52 native fadeInInit,fadeOutInit,fadeActive VersusMode:StartMenuFade,ScreenpackTitleFades:IsActive,ScreenpackTitleFades:Advance Menu fade transition ownership.
+T52 partial fadeSkip VersusMode:AdvanceMenuFade No generic skip guarantee.
+T52 native queueCharPreload,queueStagePreload ScreenpackSelectionAssets:RegisterCharacter,ScreenpackSelectionAssets:RegisterStage Native preloader registration.
+T52 native getCharPreloadStatus,getStagePreloadStatus ScreenpackSelectionAssets:CharacterPending,ScreenpackSelectionAssets:StagePending Native readiness flags only.
+T52 partial preloading VersusMode.Preload:SelectionPreloadReady Aggregate startup gate only.
+T52 native animGetPreloadedCharData,animGetPreloadedStageData ScreenpackSelectionAssets:Character,ScreenpackSelectionAssets:Stage Prepared typed preview only.
+T41 partial player,playerId FightingMatch:FindPlayer,DesktopDebugClipboardSelection:Current Live frame lookup, not Lua cursor lifetime.
+T41 partial id,playerNo FightingMatch:FighterFrame,FighterStateMachine:ScriptId Local helper and slot identities; no generic selected player.
+T41 partial name,displayName FighterStateMachine:LiveDisplayName,FighterStateMachine:NameLowercase,FightingMatch:LiveDisplayName Original letter case and redirected names require separate checks.
+T41 partial stateNo,inCustomState,getStateOwnerName,getStateOwnerPlayerNo FighterStateMachine:StateNumber,FighterStateMachine:StateOwner,FighterStateMachine:ExecutingStateOwner Runtime owner versus current executing owner; not a general Lua cursor.
+T41 partial stateType,moveType,physics,time,ctrl FighterStateMachine:StateType,FighterStateMachine:MoveType,FighterStateMachine:Physics,FighterStateMachine:StateTime,FighterStateMachine:Control Actor properties, not post-action debug callback evidence.
+T46 partial aiLevel FighterStateMachine:ReadAiLevel Level primitive, not keyboard toggle.
+T41 partial anim,animPlayerNo,animLength,getAnimElemCount,getAnimTimeSum FighterStateMachine:Animation,FighterStateMachine:AnimationPlayerNumber,AirActionTable:TotalTime,AirCursor:TotalTime Timing sources only; negative values and redirects unverified.
+T41 partial animElemNo,animElemTime AirCursor:ElementNumber,AirCursor:ElementTime Actual AIR cursor; not debug callback timing.
+T41 partial animElemVar,spriteVar CnsExpression.Redirection:ReadAnimationElementVariable,CnsExpression.Redirection:ReadSpriteVariable CNS adapters only.
+T49 partial clamp LocalVersusFlow.Cooperative:UpdateCooperativePortraits,GodotScreenpackSelectView:SetSinglePortraitPriority,GodotScreenpackSelectView:DrawFace Single-priority member path; clamping the authored index itself is unverified.
+T41 partial life,lifeMax,redLife FightingMatch:FighterFrame,FightingMatch:MaximumLife,FighterStateMachine.RedLife:RedLife Life values not all redirections.
+T41 partial power,powerMax FightingMatch:PowerMeter,FighterStateMachine:AuthoredPower Team-shared and direct meters have different sources.
+T41 partial dizzyPoints,dizzyPointsMax,guardPoints,guardPointsMax FighterStateMachine.Stun:DizzyPoints,FighterStateMachine.Stun:DizzyPointsMax,FighterStateMachine.Stun:GuardPoints,FighterStateMachine.Stun:GuardPointsMax Actor meter state only.
+T41 partial attack,defence FighterStateMachine:AuthoredAttack,FighterStateMachine:AuthoredDefense Base stats do not prove the final active multiplier.
+T53 partial gameMode,matchNo MatchDefinition:MatchModeContext,VersusBattle:ModeName Typed current context, not every menu entry.
+T53 partial gameOption DesktopConfiguration:GetValue,DesktopGameplayOptions:Get Original spelling, fallbacks and conditional values differ by call site.
+T41 partial fightScreenVar CnsExpression.FightScreen:ReadFightScreenVar CNS adapter only; not a generic Lua getter.
+T41 partial debugMode FightingMatch.Debug:ReadScriptDebugMode,CnsExpression:ReadDebugMode Six selector compile contract only; host rates remain gated.
+T41 partial roundTime,timeElapsed,timeRemaining FightingMatch:ReadRoundTimer,FightingMatch.Rounds:ElapsedMatchTicks,FighterStateMachine:TimeRemaining Runtime time sources, not full host-phase parity.
+T41 partial ticksPerSecond DesktopGameplayOptions:MatchTicksPerSecond,FightingMatch.Debug:ReadScriptDebugMode Logic rate versus physical refresh rate.

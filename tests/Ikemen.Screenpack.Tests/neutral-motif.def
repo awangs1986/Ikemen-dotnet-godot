@@ -1,0 +1,41 @@
+[Info]
+name = Harbor test theme
+localcoord = 320,240
+[Files]
+spr =
+snd =
+fight = fight.def
+font0 =
+font1 =
+font2 =
+font3 =
+[Title Info]
+title.text = Harbor
+menu.title.uppercase = 1
+menu.itemname.harborpractice.settings.view = View instruments
+menu.itemname.harborpractice.single = Basic practice
+menu.itemname.harborpractice = Practice room
+menu.itemname.harborpractice.settings = Settings
+menu.itemname.harborhidden.child = Hidden descendent
+menu.itemname.harborhidden =
+menu.itemname.harborwharf = Wharf
+menu.itemname.harborwharf = Wharf ignored
+menu.itemname.harborpractice.back = Go to harbor
+menu.itemname.harborlookout = Lookout
+menu.itemname.harbororphan.hidden = Without a parent
+[Option Info]
+title.text = Adjustable controls
+menu.title.uppercase = 0
+menu.itemname.quaydisplay = Display
+menu.itemname.quaydisplay.gles32 = Hidden device
+menu.itemname.quayinput = Input
+menu.itemname.quaydisplay.back = Close display
+menu.itemname.quayinput.back = Close input
+[fr.Title Info]
+title.text = Quai
+menu.itemname.harborpractice_single = Entraînement
+menu.itemname.harborlookout = ""
+menu.itemname.harborbalcony = Balcon
+[FR.Option Info]
+title.text = Commandes réglables
+menu.itemname.quaydisplay = Affichage

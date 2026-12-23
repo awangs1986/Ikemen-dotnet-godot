@@ -1,0 +1,120 @@
+package main
+
+// Selector, assignment, update and stable prune are taken verbatim from
+// the pinned sources. This harness supplies only the authored command
+// constants, one stationary hurt box and a non-rendering submission sink.
+type AuditShot struct {
+	Instance, Id, Status, Age, Hits int32
+	Position                        [3]float32
+	Contact                         bool
+	Draw                            Submission
+}
+type AuditTick struct {
+	Tick   int
+	Query  []int32
+	Before []int32
+	Shots  []AuditShot
+}
+
+func rename(c *Char, id int32, index int, replacement int32) {
+	projs := c.getMultipleProjs(id, index, true)
+	if len(projs) != 1 {
+		panic("unexpected ModifyProjectile selection")
+	}
+	eachProj := func(f func(*Projectile)) {
+		for _, p := range projs {
+			f(p)
+		}
+	}
+	exp := []value{value(replacement)}
+	const projectile_projid = 1
+	switch projectile_projid {
+	// __ID_CASE__
+	}
+}
+func pruneCase(name string, hit bool) []AuditTick {
+	sys = System{xmin: -160, xmax: 160}
+	sys.cam.XMin, sys.cam.XMax, sys.cam.Scale = -160, 160, 1
+	sys.gameWidth = 320
+	populate()
+	sys.projs[1] = nil
+	c := sys.chars[0][0]
+	serial := map[*Projectile]int32{}
+	for i, p := range sys.projs[0] {
+		serial[p] = int32(i)
+		p.hits, p.totalhits, p.removetime, p.remove = 1, 1, 10, true
+		p.hitanim, p.remanim, p.cancelanim = -1, -1, -1
+		p.velocity[0], p.sprpriority = float32(1+i), 3
+		p.clsnScale = [2]float32{1, 1}
+		p.setAllPos([3]float32{float32(-38 + i), -50, 0})
+		if hit && i == 1 {
+			p.animNo = 4722
+			p.setAllPos([3]float32{48, -10, 0})
+			a := &Animation{totaltime: 13, looptime: 13, newframe: true, start_scale: [2]float32{1, 1}}
+			for _, d := range []int32{1, 2, 10} {
+				a.frames = append(a.frames, AnimFrame{Number: 0, Time: d, Xscale: 1, Yscale: 1})
+			}
+			a.frames[1].Clsn1 = [][4]float32{{-7, -6, 7, 6}}
+			p.anim = a
+		}
+	}
+	var log []AuditTick
+	for tick := 6; tick <= 14; tick++ {
+		if tick == 7 {
+			switch name {
+			case "retire":
+				rename(c, 72, -1, -7)
+			case "keep-zero":
+				rename(c, 72, -1, 0)
+			case "rescue":
+				rename(c, 72, -1, -7)
+				rename(c, -1, 1, 73)
+			case "select-second":
+				rename(c, 71, 1, -1)
+			default:
+				panic("unregistered case")
+			}
+		}
+		row := AuditTick{Tick: tick}
+		for _, p := range sys.projs[0] {
+			row.Before = append(row.Before, p.id)
+		}
+		if tick < 13 {
+			row.Query = append(row.Query, c.numProj())
+			for _, id := range []int32{71, 72, 73, 0} {
+				row.Query = append(row.Query, int32(len(c.getMultipleProjs(id, -1, false))))
+			}
+			for _, index := range []int{0, 1} {
+				row.Query = append(row.Query, c.getSingleProj(-1, index, false).id)
+			}
+		}
+		sys.projectileUpdate()
+		for _, p := range sys.projs[0] {
+			current := p.anim.CurrentFrame()
+			if p.isActive() && p.hits > 0 {
+				p.contactflag = sys.clsnOverlap(current.Clsn1, p.clsnScale, [2]float32{p.pos[0], p.pos[1]}, p.facing, 0,
+					[][4]float32{{-10, -22, 10, 0}}, [2]float32{1, 1}, [2]float32{52, 0}, -1, 0)
+			}
+			contact := p.contactflag
+			p.tick()
+			sys.spriteList, sys.shadowList, sys.reflectionList = nil, nil, nil
+			p.cueDraw()
+			draw := submissions(true, 0, int(serial[p]), p.id, p.time)
+			row.Shots = append(row.Shots, AuditShot{serial[p], p.id, int32(p.status), p.time, p.hits, p.pos, contact, draw})
+		}
+		log = append(log, row)
+	}
+	return log
+}
+func main() {
+	out := map[string][]AuditTick{}
+	for _, name := range []string{"retire", "keep-zero", "rescue", "select-second"} {
+		out[name] = pruneCase(name, false)
+		if name != "select-second" {
+			out["hit-"+name] = pruneCase(name, true)
+		}
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(out); err != nil {
+		panic(err)
+	}
+}

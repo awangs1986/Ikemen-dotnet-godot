@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Description>Godot .NET input, presentation, and audio adapters for the Ikemen fighting engine.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../docs/reusable-2d.md" Pack="true" PackagePath="README.md" />
+    <PackageReference Include="FFmpeg.AutoGen" Version="7.1.1" />
+    <PackageReference Include="GodotSharp" Version="4.7.2" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
+    <PackageReference Include="NLayer" Version="3.0.1" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <ProjectReference Include="../Ikemen.Core/Ikemen.Core.csproj" />
+    <None Update="licenses/ffmpeg-autogen-LICENSE.txt" Pack="true" PackagePath="licenses/ffmpeg-autogen-LICENSE.txt"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Update="licenses/*meltysynth-LICENSE.txt;licenses/nlayer-LICENSE.txt;licenses/nvorbis-LICENSE.txt" Pack="true" PackagePath="licenses/"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

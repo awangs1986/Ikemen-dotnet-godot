@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "same-slot-helper-contacts",
+  "entry": "engine",
+  "seed": 1729,
+  "arguments": ["-windowed", "-nojoy", "-config", "reference/config.ini"],
+  "input": [],
+  "limits": {"battle": 12, "ui": 0},
+  "prevent_frame_skip": true,
+  "observe_helpers": true
+}

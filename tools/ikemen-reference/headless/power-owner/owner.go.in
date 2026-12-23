@@ -1,0 +1,201 @@
+// CPU driver for pinned Char.powerOwner and PowerAdd/PowerSet.Run.
+// See src/THIRD-PARTY-NOTICES.txt. No rendering, command VM or match loop.
+package main
+
+import (
+	"encoding/binary"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"unsafe"
+)
+
+type Char struct {
+	playerNo, teamside, helperIndex, helperType int
+	id                                          int32
+	name                                        string
+	ss                                          struct{ no int32 }
+	power, powerMax                             int32
+}
+type System struct {
+	cfg struct {
+		Options struct {
+			Team       struct{ PowerShare bool }
+			Simul, Tag struct{ LoseOnKO bool }
+		}
+		Debug struct{ ConsoleRows int }
+	}
+	curRoundTime, tickCount int
+	tmode                   [2]int
+	aiLevel                 [MaxSimul * 2]int
+	chars                   [][]*Char
+	workBe                  []BytecodeExp
+	intro                   int32
+	maxPowerMode            bool
+	consoleText             []string
+	charList                struct {
+		enemyNearChanged bool
+		idMap            map[int32]*Char
+	}
+}
+
+var sys System
+
+type StateControllerBase []byte
+type BytecodeExp []byte
+
+func (c *Char) enemyNearP2Clear() {}
+
+const (
+	MaxSimul     = 4
+	TM_Simul     = 2
+	TM_Tag       = 3
+	SCF_disabled = 4
+	SCF_ko       = 5
+	CSF_destroy  = 6
+)
+
+// No actor is destroyed, disabled or individually KO in this fixture.
+func (c *Char) scf(_ int) bool { return false }
+func (c *Char) csf(_ int) bool { return false }
+
+var evaluated int
+
+func (e BytecodeExp) evalI(_ *Char) int32 {
+	if len(e) != 5 {
+		panic("unexpected packet")
+	}
+	if e[0] == 1 {
+		evaluated++
+	}
+	return int32(binary.LittleEndian.Uint32(e[1:]))
+}
+func packet(tag, mark byte, val int32) StateControllerBase {
+	x := StateControllerBase{tag, 1, 5, 0, 0, 0, mark, 0, 0, 0, 0}
+	binary.LittleEndian.PutUint32(x[7:], uint32(val))
+	return x
+}
+
+// SELECTED
+type Scene struct {
+	Name, Route              string
+	Share, Simul, MoveParent bool
+	Slot, Side, Rows         int
+	Ops                      []int32
+}
+type Frame struct {
+	T        int
+	Power    []int32
+	Ended    bool
+	Log      string
+	Warnings []string
+}
+
+func run(q Scene) []Frame {
+	sys = System{chars: make([][]*Char, MaxSimul*2), curRoundTime: 99 * 60}
+	sys.cfg.Debug.ConsoleRows = q.Rows
+	sys.charList.idMap = make(map[int32]*Char)
+	if q.Simul {
+		sys.tmode[0] = TM_Simul
+	}
+	evaluated = 0
+	sys.cfg.Options.Team.PowerShare = q.Share
+	for j := 0; j < 3; j++ {
+		if j == 2 && !q.Simul {
+			continue
+		}
+		sys.chars[j] = []*Char{{playerNo: j, teamside: j % 2, powerMax: 3000}}
+	}
+	one, two, p := sys.chars[0][0], sys.chars[1][0], sys.chars[q.Slot-1][0]
+	h := &Char{playerNo: q.Slot - 1, teamside: 0, powerMax: 3000, helperIndex: 1}
+	sub := h
+	if q.MoveParent {
+		sub = p
+	}
+	p.id = 56
+	if q.Slot == 3 {
+		p.id = 57
+	}
+	p.name = "Robot Duelist"
+	h.id = 58
+	if q.Simul {
+		h.id = 59
+	}
+	sys.charList.idMap[p.id], sys.charList.idMap[h.id] = p, h
+	var rows []Frame
+	for t := 6; t <= 16; t++ {
+		sys.tickCount = t
+		// With fixed full life and no impacts the only post-round gate
+		// under test is a neutral root leaving its slot's team empty.
+		if sys.intro < 0 || sys.noActiveSide() {
+			sys.intro--
+		}
+		if t == 7 {
+			one.powerSet(110)
+			two.powerSet(220)
+			if q.Simul {
+				sys.chars[2][0].powerSet(330)
+			}
+		}
+		if t == 8 || t == 15 {
+			side := q.Side
+			if t == 15 {
+				side = 1
+			}
+			updateTeam(sub, side)
+		}
+		if t >= 9 && t <= 14 && q.Route != "disabled" && q.Route != "false" {
+			target := h.id
+			if q.Route == "root" {
+				target = p.id
+			}
+			if q.Route == "invalid" {
+				target = 99999
+			}
+			caller := p
+			isSet := t == 9
+			vr, rd := byte(powerAdd_value), byte(powerAdd_redirectid)
+			if isSet {
+				vr, rd = powerSet_value, powerSet_redirectid
+			}
+			var data StateControllerBase
+			if q.Route == "direct" {
+				caller = h
+			} else {
+				data = packet(rd, 0, target)
+			}
+			data = append(data, packet(vr, 1, q.Ops[t-9])...)
+			if isSet {
+				powerSet(data).Run(caller, nil)
+			} else {
+				powerAdd(data).Run(caller, nil)
+			}
+		}
+		part := int32(-1)
+		if q.Simul {
+			part = sys.chars[2][0].getPower()
+		}
+		line := ""
+		// A parent reads helpers before their state runs. For direct
+		// writes only the next parent read is a same-order observation.
+		if t >= 7 && (q.Route != "direct" || t < 9 || t > 14) {
+			line = fmt.Sprintf("%d:%d:%d:%d:%d:%d", p.teamside+1, h.teamside+1, p.getPower(), h.getPower(), two.getPower(), evaluated)
+		}
+		rows = append(rows, Frame{t, []int32{one.getPower(), two.getPower(), part, h.getPower()}, sys.intro < 0, line, append([]string{}, sys.consoleText...)})
+	}
+	return rows
+}
+func main() {
+	var scenes []Scene
+	if err := json.NewDecoder(os.Stdin).Decode(&scenes); err != nil {
+		panic(err)
+	}
+	answer := map[string][]Frame{}
+	for _, q := range scenes {
+		answer[q.Name] = run(q)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(answer); err != nil {
+		panic(err)
+	}
+}

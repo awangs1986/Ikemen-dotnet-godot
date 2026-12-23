@@ -1,0 +1,80 @@
+// Appended to the pinned, speaker-free Bgm.Open reference in place of its main.
+var observedMusic io.ReadSeekCloser
+var observedFont *os.File
+
+func exclusiveStatus(path string) int {
+    name, err := syscall.UTF16PtrFromString(path)
+    if err != nil { panic(err) }
+    handle, err := syscall.CreateFile(name, syscall.GENERIC_READ, 0, nil,
+        syscall.OPEN_EXISTING, syscall.FILE_ATTRIBUTE_NORMAL, 0)
+    if err != nil {
+        if code, ok := err.(syscall.Errno); ok { return int(code) }
+        panic(err)
+    }
+    if err := syscall.CloseHandle(handle); err != nil { panic(err) }
+    return 0
+}
+
+func ownership(path, physical, font string, muted bool) map[string]any {
+    messages = nil
+    sys.cmdFlags = map[string]bool{}
+    if muted { sys.cmdFlags["-nosound"] = true }
+    sys.cfg.Sound.SoundFont = font
+    sys.cfg.Sound.SampleRate = 48000
+    observedMusic, observedFont = nil, nil
+    b := newBgm()
+    before := []int{exclusiveStatus(physical), exclusiveStatus(font)}
+    b.Open(path, 1, 37, 77, 800, 199, 1, 4)
+    status := []int{exclusiveStatus(physical), exclusiveStatus(font)}
+    initial := capture(b)
+    diagnostic := append([]string{}, messages...)
+    music, bank := observedMusic, observedFont
+    closer := false
+    if wrapped, ok := b.streamer.(*SwapSeeker); ok {
+        _, closer = wrapped.ss.(io.Closer)
+    } else {
+        _, closer = b.streamer.(io.Closer)
+    }
+    b.Stop()
+    stopped := []int{exclusiveStatus(physical), exclusiveStatus(font)}
+    afterSwitch := stopped
+    if path != "tone.wav" {
+        b.Open("tone.wav", 1, 71, 100, 900, 173, 1, -1)
+        if b.streamer == nil || b.streamer.Len() != 24000 { panic("WAV control could not open") }
+        afterSwitch = []int{exclusiveStatus(physical), exclusiveStatus(font)}
+        if err := observedMusic.Close(); err != nil { panic(err) }
+    }
+    if music != nil && afterSwitch[0] == 32 {
+        if err := music.Close(); err != nil { panic(err) }
+    }
+    if bank != nil && afterSwitch[1] == 32 {
+        if err := bank.Close(); err != nil { panic(err) }
+    }
+    afterCleanup := []int{exclusiveStatus(physical), exclusiveStatus(font)}
+    observedMusic, observedFont = nil, nil
+    return map[string]any{
+        "path": path, "font": font, "muted": muted, "decoded": len(diagnostic) == 0,
+        "diagnostics": diagnostic, "source_type": fmt.Sprintf("%T", music),
+        "wrapped_decoder_closer": closer, "initial": initial,
+        "before": before, "after_open": status, "after_stop": stopped,
+        "after_switch": afterSwitch, "after_probe_cleanup": afterCleanup,
+    }
+}
+
+func main() {
+    if len(os.Args) != 1 { panic("unexpected argument") }
+    // Retain the observed input objects through the ownership checks. This
+    // distinguishes explicit close from eventual GC or process teardown.
+    encoder := json.NewEncoder(os.Stdout)
+    for _, muted := range []bool{true, false} {
+        for _, input := range [][3]string{
+            {"tone.mid", "tone.mid", "probe.sf2"},
+            {"pack.zip/tone.midi", "pack.zip", "probe.sf2"},
+            {"cut.mid", "cut.mid", "probe.sf2"},
+            {"tone.mid", "tone.mid", "damaged.sf2"},
+            {"tone.wav", "tone.wav", "probe.sf2"},
+        } {
+            if err := encoder.Encode(ownership(input[0], input[1], input[2], muted)); err != nil { panic(err) }
+        }
+    }
+}

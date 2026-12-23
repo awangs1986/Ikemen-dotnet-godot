@@ -1,0 +1,44 @@
+--- a/src/main.go
++++ b/src/main.go
+@@ -196,6 +196,8 @@
+ 	// This is where the window is born!
+ 	sys.luaLState = sys.init(int32(sys.gameWidth), int32(sys.gameHeight))
+ 	//defer sys.shutdown()
++
++	observerInit()
+ 
+ 	// Begin processing game using its lua scripts
+ 	if err := sys.luaLState.DoFile(sys.cfg.Config.System); err != nil {
+--- a/src/input.go
++++ b/src/input.go
+@@ -2683,9 +2683,9 @@
+ 				char.analogAxes = [6]float32{0, 0, 0, 0, 0, 0}
+ 			}
+ 		}
+-	} else if sys.replayFile != nil {
+-		buttons = sys.replayFile.readReplayInput(controller)
+-		rawAxes := sys.replayFile.readReplayInputAnalog(controller)
++	} else if replay := observerReplayInput(sys.replayFile); replay != nil {
++		buttons = replay.readReplayInput(controller)
++		rawAxes := replay.readReplayInputAnalog(controller)
+ 		axes = NormalizeAxes(&rawAxes)
+ 	} else if sys.netConnection != nil {
+ 		buttons = sys.netConnection.readNetInput(controller)
+--- a/src/system.go
++++ b/src/system.go
+@@ -2864,6 +2864,7 @@
+ 		}
+ 
+ 		// Run the main character logic
++		observerStartTick(s)
+ 		s.charList.action()
+ 
+ 		// The following must be placed after char action or they will lag behind 1 frame
+@@ -2975,6 +2976,7 @@
+ 		}
+ 	}
+ 
++	s.observerEndTick()
+ 	return
+ }
+ 

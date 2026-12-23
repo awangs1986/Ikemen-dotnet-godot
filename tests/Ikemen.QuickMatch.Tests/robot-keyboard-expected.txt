@@ -1,0 +1,133 @@
+table: 0xc000526c60 {
+  ["MatchTime"] => 247
+  ["RoundTime"] => 5940
+  ["WinSide"] => 0
+  ["LastRound"] => 2
+  ["Draws"] => 0
+  ["Wins"] => table: 0xc000526cc0 {
+                [1] => 2
+                [2] => 0
+              }
+  ["TeamModes"] => table: 0xc000526d20 {
+                     [1] => 0
+                     [2] => 0
+                   }
+  ["TotalScore"] => table: 0xc000526d80 {
+                      [1] => 0
+                      [2] => 0
+                    }
+  ["Rounds"] => table: 0xc000526de0 {
+                  [1] => table: 0xc000526e40 {
+                           ["Index"] => 1
+                           ["Timer"] => 143
+                           ["Score"] => table: 0xc000526ea0 {
+                                          [1] => 0
+                                          [2] => 0
+                                        }
+                           ["Fighters"] => table: 0xc000526f00 {
+                                             [1] => table: 0xc000526f60 {
+                                                      [1] => table: 0xc000526fc0 {
+                                                               ["Name"] => "Robot Duelist"
+                                                               ["ID"] => 56
+                                                               ["MemberNo"] => 0
+                                                               ["SelectNo"] => 0
+                                                               ["AILevel"] => 0
+                                                               ["PalNo"] => 1
+                                                               ["Life"] => 85
+                                                               ["LifeMax"] => 130
+                                                               ["WinQuote"] => -1
+                                                               ["Win"] => true
+                                                               ["WinKO"] => true
+                                                               ["WinTime"] => false
+                                                               ["WinPerfect"] => false
+                                                               ["WinClutch"] => false
+                                                               ["WinSpecial"] => false
+                                                               ["WinHyper"] => false
+                                                               ["DrawGame"] => false
+                                                               ["KO"] => false
+                                                               ["OverKO"] => false
+                                                             }
+                                                    }
+                                             [2] => table: 0xc000527020 {
+                                                      [1] => table: 0xc000527080 {
+                                                               ["Name"] => "Robot Duelist"
+                                                               ["ID"] => 57
+                                                               ["MemberNo"] => 0
+                                                               ["SelectNo"] => 0
+                                                               ["AILevel"] => 0
+                                                               ["PalNo"] => 2
+                                                               ["Life"] => 0
+                                                               ["LifeMax"] => 130
+                                                               ["WinQuote"] => -1
+                                                               ["Win"] => false
+                                                               ["WinKO"] => false
+                                                               ["WinTime"] => false
+                                                               ["WinPerfect"] => false
+                                                               ["WinClutch"] => false
+                                                               ["WinSpecial"] => false
+                                                               ["WinHyper"] => false
+                                                               ["DrawGame"] => false
+                                                               ["KO"] => true
+                                                               ["OverKO"] => true
+                                                             }
+                                                    }
+                                           }
+                         }
+                  [2] => table: 0xc0005270e0 {
+                           ["Index"] => 2
+                           ["Timer"] => 104
+                           ["Score"] => table: 0xc000527140 {
+                                          [1] => 0
+                                          [2] => 0
+                                        }
+                           ["Fighters"] => table: 0xc0005271a0 {
+                                             [1] => table: 0xc000527200 {
+                                                      [1] => table: 0xc000527260 {
+                                                               ["Name"] => "Robot Duelist"
+                                                               ["ID"] => 56
+                                                               ["MemberNo"] => 0
+                                                               ["SelectNo"] => 0
+                                                               ["AILevel"] => 0
+                                                               ["PalNo"] => 1
+                                                               ["Life"] => 130
+                                                               ["LifeMax"] => 130
+                                                               ["WinQuote"] => -1
+                                                               ["Win"] => true
+                                                               ["WinKO"] => true
+                                                               ["WinTime"] => false
+                                                               ["WinPerfect"] => true
+                                                               ["WinClutch"] => false
+                                                               ["WinSpecial"] => false
+                                                               ["WinHyper"] => false
+                                                               ["DrawGame"] => false
+                                                               ["KO"] => false
+                                                               ["OverKO"] => false
+                                                             }
+                                                    }
+                                             [2] => table: 0xc0005272c0 {
+                                                      [1] => table: 0xc000527320 {
+                                                               ["Name"] => "Robot Duelist"
+                                                               ["ID"] => 57
+                                                               ["MemberNo"] => 0
+                                                               ["SelectNo"] => 0
+                                                               ["AILevel"] => 0
+                                                               ["PalNo"] => 2
+                                                               ["Life"] => 0
+                                                               ["LifeMax"] => 130
+                                                               ["WinQuote"] => -1
+                                                               ["Win"] => false
+                                                               ["WinKO"] => false
+                                                               ["WinTime"] => false
+                                                               ["WinPerfect"] => false
+                                                               ["WinClutch"] => false
+                                                               ["WinSpecial"] => false
+                                                               ["WinHyper"] => false
+                                                               ["DrawGame"] => false
+                                                               ["KO"] => true
+                                                               ["OverKO"] => true
+                                                             }
+                                                    }
+                                           }
+                         }
+                }
+}

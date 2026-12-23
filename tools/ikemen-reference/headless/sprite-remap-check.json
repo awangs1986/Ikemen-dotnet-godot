@@ -1,0 +1,14 @@
+{
+  "assertion": "T42-A01",
+  "case": "sprite-remap-controller",
+  "exact": true,
+  "windows": [
+    {
+      "domain": "battle",
+      "phase": "sprite-selection",
+      "first": 0,
+      "last": 9,
+      "fields": ["/players", "/partners"]
+    }
+  ]
+}

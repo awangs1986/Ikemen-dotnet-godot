@@ -1,0 +1,13 @@
+[Statedef -3]
+CONTROL
+
+[State -3, inspect controls on the authored tick]
+type = PrintToConsole
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 11
+text = "ctrl-read %d %d %d"
+params = Ctrl, EnemyNear, Ctrl, Var(23)
+
+[State -3, restore before the second actual button press]
+type = CtrlSet
+trigger1 = RoundState = 2 && TeamSide = 2 && StateNo = 0 && GameTime = 15
+value = 1

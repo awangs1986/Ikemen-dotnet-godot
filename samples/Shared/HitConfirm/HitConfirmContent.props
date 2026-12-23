@@ -1,0 +1,14 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)fighter.def;$(MSBuildThisFileDirectory)fighter.cmd;$(MSBuildThisFileDirectory)body.cns;$(MSBuildThisFileDirectory)moves.cns;$(MSBuildThisFileDirectory)moves.air">
+      <LogicalName>fixture/chars/hit-confirm/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/guard/fighter/guard.cns;$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/movement/jump.cns;$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/fixture/chars/reference-walker/common.cns">
+      <LogicalName>fixture/chars/hit-confirm/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/independent/third-party/FightersParadise/assets/trainingdummy/trainingdummy.sff;$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/independent/third-party/FightersParadise/assets/trainingdummy/trainingdummy.snd;$(MSBuildThisFileDirectory)../../../tools/ikemen-reference/independent/third-party/FightersParadise/LICENSE">
+      <LogicalName>fixture/chars/hit-confirm/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)practice.def" LogicalName="fixture/stages/hit-confirm.def" />
+  </ItemGroup>
+</Project>

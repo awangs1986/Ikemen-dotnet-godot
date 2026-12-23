@@ -1,0 +1,58 @@
+[Info]
+name = "Reference Fight"
+localcoord = 320,240
+
+[Files]
+spr =
+snd =
+
+[Time]
+framespercount = 60
+
+[Round]
+match.wins = 1
+start.waittime = 1
+ctrl.time = 2
+callfight.time = 1
+
+[Lifebar]
+
+[Powerbar]
+
+[Guardbar]
+
+[Stunbar]
+
+[Face]
+
+[Name]
+
+[WinIcon]
+
+[Combo]
+
+[Action]
+
+[Timer]
+
+[Score]
+
+[Match]
+
+[AILevel]
+
+[WinCount]
+
+[Mode]
+
+[Simul Lifebar]
+
+[Turns Lifebar]
+
+[Simul Face]
+
+[Turns Face]
+
+[Simul Name]
+
+[Turns Name]

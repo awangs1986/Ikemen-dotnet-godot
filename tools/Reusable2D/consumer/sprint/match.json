@@ -1,0 +1,10 @@
+{
+  "player1": "chars/hit-confirm/robot.def",
+  "player2": "chars/hit-confirm/robot.def",
+  "stage": "stages/hit-confirm.def",
+  "fight": "reference/fight.def",
+  "roundTimeTicks": 170,
+  "matchWins": 1,
+  "player1Palette": 2,
+  "player2Palette": 1
+}

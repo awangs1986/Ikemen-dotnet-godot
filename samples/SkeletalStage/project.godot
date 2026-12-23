@@ -1,0 +1,22 @@
+config_version=5
+
+[application]
+config/name="Skeletal Stage"
+run/main_scene="res://SkeletalStage.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="SkeletalStage"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.075, 0.11, 0.14, 1)

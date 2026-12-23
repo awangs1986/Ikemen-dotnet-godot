@@ -1,0 +1,127 @@
+; Standing branches of Ikemen GO data/common1.cns.zss, expressed as original CNS fixture states.
+[Statedef 120]
+type = S
+movetype = I
+physics = S
+
+[State 120, begin guard]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 120
+
+[State 120, guard]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 130
+
+[State 120, stop]
+type = ChangeState
+trigger1 = Command != "holdback" || !InGuardDist
+value = 140
+
+[Statedef 130]
+type = S
+movetype = I
+physics = S
+
+[State 130, standing guard]
+type = ChangeAnim
+trigger1 = Anim != 130
+value = 130
+
+[State 130, stop]
+type = ChangeState
+trigger1 = Command != "holdback" || !InGuardDist
+value = 140
+
+[Statedef 140]
+type = S
+movetype = I
+physics = S
+ctrl = 1
+
+[State 140, guard end]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 140
+
+[Statedef 150]
+type = S
+movetype = H
+physics = N
+velset = 0,0
+
+[State 150, guard shake]
+type = ChangeAnim
+trigger1 = 1
+value = 150
+
+[State 150, guard push]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 151
+
+[Statedef 151]
+type = S
+movetype = H
+physics = S
+anim = 150
+
+[State 151, initial knockback]
+type = HitVelSet
+trigger1 = Time = 0
+x = 1
+
+[State 151, slide end]
+type = VelSet
+trigger1 = Time = GetHitVar(slidetime) || HitOver
+x = 0
+
+[State 151, restore control]
+type = CtrlSet
+trigger1 = Time = GetHitVar(ctrltime)
+value = 1
+
+[State 151, end guard reaction]
+type = ChangeState
+trigger1 = HitOver
+value = 130
+ctrl = 1
+
+[Statedef 5000]
+type = S
+movetype = H
+physics = N
+anim = 5000
+ctrl = 0
+velset = 0,0
+
+[State 5000, hit shake end]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 5001
+
+[Statedef 5001]
+type = S
+movetype = H
+physics = S
+anim = 5001
+
+[State 5001, hit knockback]
+type = HitVelSet
+trigger1 = Time = 0
+x = 1
+
+[State 5001, restore control]
+type = ChangeState
+trigger1 = HitOver
+value = 0
+ctrl = 1
+
+[Statedef 210]
+type = S
+movetype = I
+physics = N
+anim = 210
+ctrl = 0
+velset = 0,0

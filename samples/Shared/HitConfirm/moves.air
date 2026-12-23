@@ -1,0 +1,103 @@
+[Begin Action 0]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,6
+0,0,0,0,7
+LoopStart
+0,0,0,0,10
+
+[Begin Action 5]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,2
+
+[Begin Action 11]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+11,0,0,0,-1
+
+[Begin Action 12]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+11,0,0,0,2
+
+[Begin Action 20]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+20,0,0,0,2
+20,0,0,0,3
+20,0,0,0,4
+
+[Begin Action 40]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+40,0,0,0,2
+
+[Begin Action 50]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+40,0,0,0,2
+
+[Begin Action 52]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,2
+
+[Begin Action 120]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,1
+
+[Begin Action 130]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,-1
+
+[Begin Action 140]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,2
+
+[Begin Action 150]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+5000,0,0,0,-1
+
+[Begin Action 5000]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+5000,0,0,0,-1
+
+[Begin Action 5001]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+5000,0,0,0,-1
+
+[Begin Action 210]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,-1
+
+[Begin Action 200]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,2
+Clsn1: 1
+Clsn1[0] = 12,-20,32,-5
+200,0,0,0,1
+Clsn1: 1
+Clsn1[0] = 12,-20,32,-5
+200,0,0,0,1
+0,0,0,0,3
+
+[Begin Action 220]
+Clsn2Default: 1
+Clsn2[0] = -10,-22,10,0
+0,0,0,0,2
+Clsn1: 1
+Clsn1[0] = 12,-20,32,-5
+200,0,0,0,1
+Clsn1: 1
+Clsn1[0] = 12,-20,32,-5
+200,0,0,0,1
+0,0,0,0,3

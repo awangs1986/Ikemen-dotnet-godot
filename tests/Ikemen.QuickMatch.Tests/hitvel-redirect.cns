@@ -1,0 +1,52 @@
+[Statedef -3]
+[State -3, switch to real attack]
+type = ChangeState
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 6
+value = 777
+
+[State -3, place defender]
+type = PosSet
+trigger1 = RoundState = 2 && TeamSide = 2 && GameTime = 6
+x = 16
+
+[State -3, reset defender velocity before test]
+type = VelSet
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 12
+redirectid = EnemyNear, ID
+x = 0
+y = 0
+
+CONTROL
+
+[State -3, read actual velocity]
+type = PrintToConsole
+trigger1 = RoundState = 2 && TeamSide = 1 && GameTime = 12
+text = "hitvel-read %f %f %f %d"
+params = Vel X, EnemyNear, Vel X, EnemyNear, Vel Y, Var(23)
+
+[Statedef 777]
+type = S
+movetype = A
+physics = N
+anim = 200
+ctrl = 0
+velset = 0,0
+
+[State 777, place attacker]
+type = PosSet
+trigger1 = Time = 0
+x = -16
+
+[State 777, first contact]
+type = HitDef
+trigger1 = Time = 0
+id = 91
+attr = S, NA
+damage = 41,0
+hitflag = MAF
+pausetime = 0,0
+ground.hittime = 30
+ground.slidetime = 30
+ground.velocity = -2.5,0
+sparkno = -1
+hitsound = -1

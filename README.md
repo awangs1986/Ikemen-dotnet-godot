@@ -1,72 +1,75 @@
+# Ikemen GO for Godot .NET
 
-<p align="center">
-  <a href="https://ikemen-engine.github.io/">
-    <img src="https://github.com/user-attachments/assets/0dcd7ae1-5c9d-44e1-aa32-9ec4b9ed3952" style="width: 699px; alt="IKEMEN GO Logo"/>
-  </a>
-</p>
+A C# port of [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO) to **Godot 4.7.2 .NET**. Build a 2D fighting game with your own characters and rules, or run the desktop game against content from the [Ikemen GO v1.0.0 Windows release](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/v1.0.0).
 
-Ikemen GO is an open source fighting game engine that supports resources from the [M.U.G.E.N](https://en.wikipedia.org/wiki/Mugen_(game_engine)) engine, written in Google’s programming language, [Go](https://go.dev/). It is a complete rewrite of a prior engine known simply as Ikemen.
+This is an independent port. It targets the behavior of upstream v1.0.0, including the timing of input, movement, contact, hit pause, recovery and round results. The simulation runs in .NET 8 without a Godot scene tree. The Godot projects provide input, presentation, sound and game flow.
 
-## Features
-Ikemen GO aims for backwards-compatibility on par with M.U.G.E.N version 1.1 Beta, while simultaneously expanding on its features in a variety of ways.
+**Status:** In development. Windows x64 is the primary target. Compatibility varies by character, mode and media format. Full feature parity, hardware validation and macOS distribution are still open. Upstream releases on GitHub contain the original Go engine.
 
-This does not mean bug-for-bug emulation. Behavior may intentionally differ when matching M.U.G.E.N would mean preserving bugs, quirks, or unnecessarily limiting the engine.
+## Choose a starting point
 
-Refer to [our wiki](https://github.com/ikemen-engine/Ikemen-GO/wiki) to see a comprehensive list of new features that have been added in Ikemen GO.
+| I want to… | Start here |
+| --- | --- |
+| Play a small local match without downloading a game archive | [Sprite Duel](samples/SpriteDuel/) |
+| Run the port with the original theme, roster and stages | [Build and assemble the Windows game](docs/START-HERE.md) |
+| Create a game with different rules and a custom HUD | [Developer guide](docs/reusable-2d.md) |
+| Investigate a gameplay difference | [Compare a match tick by tick](docs/behavior.md) |
 
-## Installing
-Ready-to-use builds are available in the [releases section](https://github.com/ikemen-engine/Ikemen-GO/releases). Stable releases use tags such as `v1.0.0`, while release candidates use tags such as `v1.0.0-rc.1` and are marked as pre-releases. [Nightly builds](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/nightly) are updated after each commit to `develop` and may be less stable.
+## First match
 
-### System requirements
-| Platform | Minimum |
-|---|---|
-| Windows | Windows 10 (64-bit) |
-| macOS | macOS 13 Ventura (Apple Silicon) |
-| Linux | x86-64 with glibc 2.35+, e.g. Ubuntu 22.04, Debian 12, Fedora 36 |
-| Android | Android 13 (API 33, arm64) |
-| iOS / iPadOS | iOS 17 (arm64 device; no simulator) |
+Install [Godot 4.7.2 stable **.NET**](https://godotengine.org/download/archive/4.7.2-stable/) and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). The standard Godot editor cannot build the C# projects.
 
-A GPU supporting OpenGL 3.3, OpenGL ES 3.2 or Vulkan is required.
+```powershell
+git clone https://github.com/awangs1986/Ikemen-dotnet-godot.git
+cd Ikemen-dotnet-godot
+dotnet build samples/SpriteDuel/SpriteDuel.csproj
+```
 
-> Windows 7/8 and 32-bit Windows are no longer supported; use an older release if
-> you need them. Intel macOS builds are not currently published.
+Import [samples/SpriteDuel/project.godot](samples/SpriteDuel/project.godot) in the Godot .NET project manager and press **F5**. Walk into range before attacking. The two fighters share a keyboard.
 
-## Running
-Download the ZIP archive that matches your operating system and extract its contents to your preferred location.
+| Action | Player 1 | Player 2 |
+| --- | --- | --- |
+| Move | A / D | Left / Right |
+| Jump / crouch | W / S | Up / Down |
+| Light strike | F | J |
+| Sweep | H | L |
+| Block | Hold away from the opponent | Hold away from the opponent |
 
-On Windows, double-click `Ikemen_GO.exe`.
-On macOS or Linux, double-click `Ikemen_GO.command`.
-On Android, install `ikemen-go.apk` from the Android archive.
-On iOS / iPadOS, sideload `Ikemen_GO-<version>-ios.ipa` with [AltStore](https://altstore.io/) / [SideStore](https://sidestore.io/) (for updates, add the `altstore-source.json` link from the same release as a source) or [Sideloadly](https://sideloadly.io/), which sign it with your Apple ID. Free Apple IDs require refreshing the app every 7 days. Jailbroken and [TrollStore](https://github.com/opa334/TrollStore) devices can install it directly.
+Sprite Duel includes a small practice stage and two sprite fighters. The full game uses a different project, [InputInspector](samples/InputInspector/), and its own input profiles. The original full game archive is not bundled.
 
-## Developing
-These instructions are for those interested in developing the Ikemen GO engine itself. Instructions for creating custom stages, fonts, characters and other resources can be found in the community forum.
+## What the port implements
 
-### Building
-For setup and platform-specific steps, see [BUILDING.md](./BUILDING.md).
-It covers Windows, Linux, macOS, Android, and iOS.
+- **Combat:** buffered directional commands, character state controllers, hit and hurt boxes, blocking, throws, projectiles, helpers, team rules, round clocks and KO resolution.
+- **Content:** loaders for M.U.G.E.N-style DEF, CMD, CNS, AIR, SFF and SND data, plus stage and screenpack definitions.
+- **Game flow:** title and character selection, arcade campaigns, training, local versus, survival, results and replay menus.
+- **Playback and networking:** seeded matches, snapshots, replay readers and writers, delay-based netplay and rollback. See the [verification guide](docs/behavior.md) for the limits of a single successful run.
+- **Game development:** C# mode registration, per-match timing settings, sprite and HUD adapters, and a separate experimental skeletal presentation extension.
 
-### Debugging
-In order to run the compiled Ikemen GO executable, you will need to download the [engine dependencies](https://github.com/ikemen-engine/Ikemen-GO-Screenpack) and unpack them into the Ikemen-GO source directory. After that, you can use [Goland](https://www.jetbrains.com/go/) or [Visual Studio Code](https://code.visualstudio.com/) to debug.
+The port implements game behavior in C#. Some data still contains upstream names such as `reference/match.lua`. A registered mode can resolve that name directly to a C# factory. Arbitrary Lua mods are not supported by the game runtime. Go patches and Lua fixtures under the reference tools are for comparison with the original engine.
 
-## Troubleshooting
-If you run into any issues with Ikemen Go, you can report it on our [issue tracker](https://github.com/ikemen-engine/Ikemen-GO/issues). It is recommend to read [this page](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/CONTRIBUTING.md) before submitting a bug report.
+## How the pieces fit
 
-## References
-- [The original reposity of Ikemen GO.](https://osdn.net/users/supersuehiro/pf/ikemen_go/) This project was forked from this repository due to its original author seemingly abandoning the project.
+```text
+Game project  ──►  Ikemen.Godot  ──►  Godot 4.7.2 .NET
+     │                   │
+     └─────────────► Ikemen.Core ◄──  headless .NET tools
+```
 
-- [The default motif bundled with the engine.](https://github.com/ikemen-engine/Ikemen-GO-Screenpack) Note that this motif is licensed under CC-BY 3 rather than Ikemen GO's source, which is MIT.
+| Directory | Responsibility |
+| --- | --- |
+| [src/Ikemen.Core](src/Ikemen.Core/) | Character loading, commands, simulation, snapshots, replay and networking |
+| [src/Ikemen.Godot](src/Ikemen.Godot/) | Device sampling, sprite presentation, screenpacks, audio and video |
+| [src/Ikemen.WindowsLauncher](src/Ikemen.WindowsLauncher/) | Windows command-line entry point and content-root handling |
+| [samples](samples/) | Playable examples, the desktop game and shared presentation code |
+| [extensions](extensions/) | Optional extensions outside the core game loop |
+| [tests](tests/) and [tools](tools/) | Regression programs, content inspectors, reference fixtures and packaging tools |
 
-## Name
-"Ikemen" is an acronym of:
+## Contributing
 
-**い**つまでも **完**成しない **永**遠に **未**完成 **エン**ジン  
-**I**tsu made mo **K**ansei shinai **E**ien ni **M**ikansei **EN**gine
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a change. For a timing bug, include the input sequence and the first tick where the observed behavior diverges.
 
-## License
-Ikemen GO engine is under the MIT License.
-Bundled screenpack assets are under Creative Commons licenses.
-See [LICENCE.txt](LICENCE.txt) for more details.
-This program dynamically links FFmpeg (LGPL v2.1); the iOS build links it statically, and the full source of the engine and the iOS app is public so it can be relinked.
+## Credits and licensing
 
-The exact corresponding source for the FFmpeg build is provided on the [release page](https://github.com/ikemen-engine/Ikemen-GO/releases/latest) as `src_ffmpeg.tar.gz`. You may rebuild this application against a modified FFmpeg.
+This project builds on the work of Suehiro and the [Ikemen GO contributors](https://github.com/ikemen-engine/Ikemen-GO/graphs/contributors). The reference source is [Ikemen GO v1.0.0](https://github.com/ikemen-engine/Ikemen-GO/tree/81c6da71d689625e20db79586815b695da00dd6d). The Godot engine is developed by the [Godot community](https://godotengine.org/).
+
+See [LICENCE.txt](LICENCE.txt), [upstream notices](src/Ikemen.Core/THIRD-PARTY-NOTICES.txt), [dependency licenses](src/Ikemen.Godot/licenses/) and [asset credits](docs/credits.md). Game content has its own terms. Check the licenses of characters, stages, fonts, music, screenpacks and native libraries before redistributing a build.

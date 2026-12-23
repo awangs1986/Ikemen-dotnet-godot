@@ -1,0 +1,17 @@
+# Power publishes the value read by each fighter's RunOrder trigger.
+[Statedef -4]
+ignoreHitPause if RoundState = 2 {
+    PowerSet { value: RunOrder }
+    if TeamSide = 1 {
+        var(55) := var(55) + 1;
+        if var(55) = 1 {
+            ChangeAnim { value: 200 }
+            AssertSpecial { flag: RunLast }
+        }
+        if var(55) = 2 { AssertSpecial { flag: RunFirst; flag2: RunLast } }
+        if var(55) = 3 { AssertSpecial { redirectid: (Player(2), ID); flag: RunFirst } }
+        if var(55) = [3,4] { AssertSpecial { flag: AnimFreeze } }
+        if var(55) = 5 { ModifyPlayer { hitpausetime: 5 } }
+        if var(55) = 6 { AssertSpecial { flag: AnimateHitPause } }
+    }
+}
