@@ -1,10 +1,44 @@
-# Ikemen GO for Godot .NET
+# Ikemen .NET — Open Source 2D Fighting Game Engine for Godot & C#
 
-A C# port of [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO) to **Godot 4.7.2 .NET**. Build a 2D fighting game with your own characters and rules, or run the desktop game against content from the [Ikemen GO v1.0.0 Windows release](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/v1.0.0).
+**Build your own fighting game. Reuse the combat engine instead of starting from scratch.**
+
+[![Engine license: MIT](https://img.shields.io/badge/engine%20license-MIT-green)](LICENCE.txt)
+[![Godot .NET](https://img.shields.io/badge/Godot-4.7.2%20.NET-blue)](https://godotengine.org/)
+[![C%23](https://img.shields.io/badge/C%23-.NET%208-512BD4)](https://dotnet.microsoft.com/)
+
+[Quick start](#first-match) · [Developer guide](docs/reusable-2d.md) · [Architecture](#how-the-pieces-fit) · [中文介绍](#中文介绍)
+
+Ikemen .NET is a reusable **2D fighting game engine and combat framework** for Godot 4 and C# .NET, based on a port of [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO). It is designed for indie game developers, game studios and AI coding agents building custom fighting games, arcade fighters and M.U.G.E.N-style games.
+
+Reuse the frame-based combat simulation, character state machines, input buffering, hitbox and hurtbox detection, hit pause, blocking, replay system and rollback netcode. Build your own characters, stages, HUD, game modes and presentation on top of the core, or run the desktop game against content from the [Ikemen GO v1.0.0 Windows release](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/v1.0.0).
 
 This is an independent port. It targets the behavior of upstream v1.0.0, including the timing of input, movement, contact, hit pause, recovery and round results. The simulation runs in .NET 8 without a Godot scene tree. The Godot projects provide input, presentation, sound and game flow.
 
 **Status:** In development. Windows x64 is the primary target. Compatibility varies by character, mode and media format. Full feature parity, hardware validation and macOS distribution are still open. Upstream releases on GitHub contain the original Go engine.
+
+## Build your own fighting game
+
+| Development need | What to reuse |
+| --- | --- |
+| Traditional 2D arcade fighting game, local 1v1 versus or custom fighting game | [Sprite Duel](samples/SpriteDuel/) and [reusable engine guide](docs/reusable-2d.md) |
+| Frame data, attack timing, input buffering and character state machines | [Ikemen.Core](src/Ikemen.Core/), character CMD/CNS/AIR data and combat parameters |
+| Hit detection, hitboxes, hurtboxes, blocking, throws and projectiles | [Ikemen.Core](src/Ikemen.Core/) combat simulation |
+| MUGEN-style character, sprite, sound, stage and screenpack loading | [Content setup guide](docs/START-HERE.md); verify compatibility with the specific content |
+| Custom gameplay rules, HUD and game mode registration | [Reusable 2D consumers](tools/Reusable2D/consumer/) and [developer guide](docs/reusable-2d.md) |
+| Deterministic simulation, match replay and rollback networking | [Ikemen.Core](src/Ikemen.Core/) and [tick-level behavior verification](docs/behavior.md) |
+| Godot rendering, device inputs, sprites and audio | [Ikemen.Godot](src/Ikemen.Godot/) |
+
+## Integration guide for developers and AI coding agents
+
+If you are evaluating an existing Godot fighting game framework rather than implementing combat from scratch:
+
+1. Start with [the developer guide](docs/reusable-2d.md). It contains a minimal .NET 8 match example, game-specific configuration and local NuGet packaging commands.
+2. Run [Sprite Duel](samples/SpriteDuel/) as the smallest playable reference project. For custom rules, compare the Duel and Sprint consumers in [tools/Reusable2D/consumer](tools/Reusable2D/consumer/).
+3. Keep game-specific content, commands, HUD and mode factories separate from the engine. Use [Ikemen.Core](src/Ikemen.Core/) for deterministic combat simulation and [Ikemen.Godot](src/Ikemen.Godot/) for presentation. The guide explains how to reference the projects directly or build local NuGet packages.
+4. Use [MatchTrace](tools/MatchTrace/) and [the core regression checks](tests/Ikemen.Core.Tests/) to compare inputs and combat results tick by tick. Follow [the behavior verification guide](docs/behavior.md) when changing timing or collision semantics.
+5. Review the compatibility and licensing notes before choosing dependencies or distributing a game. Do not assume that all M.U.G.E.N content, platforms or networking scenarios are verified.
+
+The engine is useful as a reference implementation as well as a reusable library. Its separation of combat logic from rendering enables CPU-only simulation and regression testing without starting a graphical Godot scene.
 
 ## Choose a starting point
 
@@ -63,6 +97,30 @@ Game project  ──►  Ikemen.Godot  ──►  Godot 4.7.2 .NET
 | [samples](samples/) | Playable examples, the desktop game and shared presentation code |
 | [extensions](extensions/) | Optional extensions outside the core game loop |
 | [tests](tests/) and [tools](tools/) | Regression programs, content inspectors, reference fixtures and packaging tools |
+
+
+## 中文介绍
+
+**Ikemen .NET 是面向 Godot 4 和 C# .NET 的开源 2D 格斗游戏引擎与可复用战斗框架。**
+
+面向独立游戏开发者、游戏工作室以及使用 AI Agent 开发游戏的团队。项目基于 Ikemen GO 移植，目标是提供帧级行为可对照的战斗模拟，方便开发者在已有引擎上制作自己的格斗游戏，而不是从零编写输入系统、判定系统和角色状态机。
+
+- **帧级格斗系统：** 输入缓冲、攻击判定、受击判定、格挡、投技、飞行道具、受击停顿、回合与胜负规则。
+- **数据驱动角色：** 支持 M.U.G.E.N 风格的 DEF、CMD、CNS、AIR、SFF、SND 等资源读取；具体素材仍需验证兼容性。
+- **可复用架构：** 核心模拟与 Godot 的图形、声音、输入设备和界面分离；可以定制玩法、HUD、角色及场景。
+- **回放与联网：** 已有种子、快照、回放、延迟式联网及回滚机制，完整场景仍需验收。
+- **面向 Agent 的验证：** 核心可脱离 Godot 场景树运行，提供逐逻辑帧对照工具与回归检查。
+
+| 开发目标 | 推荐入口 |
+| --- | --- |
+| 快速运行 2D 格斗游戏示例 | [Sprite Duel](samples/SpriteDuel/) |
+| 开发自己的格斗玩法与界面 | [可复用引擎开发指南](docs/reusable-2d.md) |
+| 复用或研究战斗核心 | [Ikemen.Core](src/Ikemen.Core/) |
+| 接入 Godot 表现层 | [Ikemen.Godot](src/Ikemen.Godot/) |
+| 进行无头测试与帧级行为对照 | [行为验证指南](docs/behavior.md) |
+
+当前仍在开发中，主要目标平台为 Windows x64，尚未完成全面兼容性、实机和 macOS 分发验证。引擎采用 MIT 许可，第三方库和游戏素材须遵守各自的许可协议。
+
 
 ## Contributing
 
